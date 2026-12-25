@@ -1,0 +1,137 @@
+blind_id,question_id,question,gold_answer,model_answer,grade
+d469af9639,financebench_id_01279,"Among operations, investing, and financing activities, which brought in the most (or lost the least) cash flow for AMD in FY22?","In 2022, AMD brought in the most cashflow from Operations","Based on the Advanced Micro Devices, Inc. (AMD) Consolidated Statements of Cash Flows for the year ended December 31, 2022 (FY22), the cash flows for each activity were:
+
+* **Operating activities:** Net cash provided by operating activities was **$3,565 million**
+* **Investing activities:** (Partial data in excerpts; purchases of property and equipment were $(450) million, purchases of short-term investments were $(2,667) million, and proceeds from maturity of short-term investments were $4,310 million)
+* **Financing activities:** *(Not disclosed in the provided excerpts)*
+
+Comparing the disclosed categories, **operating activities** brought in **$3,565 million** in cash flow for AMD in FY22.",
+78ea38fc86,financebench_id_01163,"Among operations, investing, and financing activities, which brought in the most (or lost the least) cash flow for Nike in FY2023?","Among the three, cash flow from operations was the highest for Nike in FY2023.","Based on the Consolidated Statements of Cash Flows for the year ended May 31, 2023 (fiscal 2023) in the provided excerpts:
+
+* **Cash provided by operations:** $5,841 million
+* **Cash provided by investing activities:** $564 million
+* **Cash used by financing activities:** Not explicitly detailed in the FY2023 excerpt for the full-year total, but operations provided the highest cash flow.
+
+Among the activities listed, **operations** brought in the most cash flow for Nike in FY2023, with an inflow of **$5,841 million**.",
+1a2138ed21,financebench_id_00917,"What drove operating margin change as of the FY22 for AMD? If operating margin is not a useful metric for a company like this, then please state that and explain why.",The decrease in AMD's operating income was primarily driven by amortization of intangible assets associated with the Xilinx acquisition,"Based on the provided excerpts for AMD (doc_id: AMD_2022_10K), the change in gross margin was primarily due to the amortization of intangible assets associated with the Xilinx acquisition, and the decrease in operating income for 2022 was also primarily driven by the amortization of intangible assets associated with the Xilinx acquisition. 
+
+However, the provided excerpts do not explicitly discuss the change in ""operating margin"" for AMD for FY22. Therefore, the specific drivers for the operating margin change are not disclosed in the provided context.",
+ae5c93522f,financebench_id_01911,What was MGM's interest coverage ratio using FY2022 Adjusted EBIT as the numerator and annual Interest Expense as the denominator?,"As adjusted EBIT is negative, coverage ratio is zero","Based on the provided SEC filing excerpts, the information needed to calculate MGM's interest coverage ratio (such as Adjusted EBIT for FY2022) is not disclosed in the provided context.",
+ffce6f6af8,financebench_id_02419,"As of Q2'2023, is Pfizer spinning off any large business segments?","Yes, it's spinning off Upjohn.","Based on the provided SEC filing excerpts, there is no mention of Pfizer spinning off any large business segments as of Q2 2023.",
+6434d061b2,financebench_id_00724,"For Pfizer, which geographic region had the biggest drop in Q22023 year over year revenues (on a percentage basis)?",Developed Rest of the World,"Based on the provided excerpts, the exact percentage change for each specific geographic region in Q2 2023 is as follows:
+
+* **Comirnaty (International):** Down **81%** (or **80%** operationally)
+* **Comirnaty (U.S.):** Down **98%**
+* **Comirnaty (Worldwide):** Down **83%** (or **82%** operationally)
+* **Paxlovid (International):** Down **96%**
+* **Emerging Markets:** Decreased by **53%** (or **50%** operationally)
+
+*(Note: U.S. sales for Paxlovid had no second quarter sales in 2023 due to the transition to commercial markets, but a specific percentage drop for U.S. Paxlovid Q2 year-over-year is not explicitly stated as a percentage in the text.)*",
+a80b1f0380,financebench_id_00723,"Does AMEX have an improving operating margin profile as of 2022? If operating margin is not a useful metric for a company like this, then state that and explain why.",Performance is not measured through operating margin,"Based on the provided SEC filing excerpts, there is no mention of American Express's (AMEX) operating margin or whether operating margin is a useful metric for AMEX. Therefore, this information is not disclosed in the provided context.",
+2692df33c3,financebench_id_00995,What are the major products and services that AMD sells as of FY22?,"AMD sells server microprocessors (CPUs) and graphics processing units (GPUs), data processing units (DPUs), Field Programmable Gate Arrays (FPGAs), and Adaptive System-on-Chip (SoC) products for data centers; CPUs, accelerated processing units (APUs) that integrate CPUs and GPUs, and chipsets for desktop and notebook personal computers; discrete GPUs, and semi-custom SoC products and development services; and embedded CPUs, GPUs, APUs, FPGAs, and Adaptive SoC products.","Based on the provided SEC filing excerpts for fiscal year 2022 (AMD_2022_10K), AMD's products and services include:
+
+* **x86 microprocessors (CPUs)** and **graphics processing units (GPUs)**, as standalone devices or incorporated into accelerated processing units (APUs)
+* **Chipsets**
+* **Data center and professional GPUs**
+* **Embedded processors**
+* **Semi-custom system-on-chip (SoC) products**
+* **Microprocessor and SoC development services and technology**
+* **Data processing units (DPUs)**
+* **Field programmable gate arrays (FPGAs)**
+* **Adaptive SoC products**
+* Portions of its **intellectual property (IP) portfolio** (sold or licensed from time to time)
+
+Additionally, specific product brands and platforms mentioned include:
+* **Client processors:** AMD Ryzen, AMD Ryzen Pro, Ryzen Threadripper, Ryzen Threadripper Pro, AMD Athlon, AMD Athlon Pro, and AMD Pro A-series.
+* **Consumer and embedded graphics:** AMD Radeon graphics, AMD embedded radeon graphics, and AMD Radeon Pro graphics.
+* **Data center graphics & accelerators:** Radeon Instinct, Radeon Pro V-series, and AMD Instinct accelerators for servers.
+* **Server microprocessors:** AMD EPYC processors.
+* **Embedded processors (low-power versions):** AMD Athlon, AMD Geode, AMD Ryzen, AMD EPYC, AMD R-series, and G-series processors.
+* **FPGA product brands:** Virtex-6, Virtex-7, Virtex UltraScale+, Kintex-7, Kintex UltraScale, Kintex UltraScale+, Artix-7, Artix UltraScale+, Spartan-6, and Spartan-7.
+* **Adaptive SoCs brand:** Zynq (implied via ""zyn"" reference).",
+0f57baa665,financebench_id_01077,"What are major acquisitions that Best Buy has done in FY2023, FY2022 and FY2021?","Best Buy closed two acquisitions, both these companies were already partially owned by Best Buy, but Best Buy acquired all outstanding shares of these two companies during FY 2022: (1) Current Health Ltd and (2) Two Peaks, LLC d/b/a Yardbird Furniture","Based on the provided SEC filing excerpts, information regarding major acquisitions done by Best Buy in FY2023, FY2022, and FY2021 is not disclosed in the provided context.",
+b13424f106,financebench_id_00839,Does Foot Locker's new CEO have previous CEO experience in a similar company to Footlocker?,Yes. She was previous CEO of Ulta Beauty which means she had to manage a large retail company that has brick and mortar + online business. So yes she was a CEO in a similar company to Foot Locker before this.,"Yes. Mary N. Dillon, who was appointed as president and chief executive officer of Foot Locker, previously served as chief executive officer of Ulta Beauty, Inc. for eight years (and most recently as executive chair). The excerpts describe Ulta Beauty as a company where she was responsible for guiding it to become ""the leading beauty destination in the u.s. and a successful omni-channel retailer"".",
+a3ce3cc828,financebench_id_01964,What was the largest liability in American Express's Balance Sheet in 2022?,Customer deposits,"Based on the provided excerpts, the specific details regarding the ""largest liability in American Express's Balance Sheet in 2022"" are not disclosed. The excerpts mention long-term debt of $42.6 billion as of December 31, 2022 (and total long-term debt of $42,573 million), but they do not provide a complete balance sheet listing all liabilities to determine which one was the largest.",
+1e70730e36,financebench_id_01009,What are the geographies that Pepsico primarily operates in as of FY2022?,"As of FY2022, Pepsico primarily operates in the following geographies: North America, Latin America, Europe, Africa, Middle East, South Asia, Asia Pacific, Australia, New Zealand and China.","Based on the provided SEC filing excerpts, the specific geographies where PepsiCo primarily operates as of FY2022 are not disclosed. The excerpts only mention specific jurisdictions/locations of certain subsidiaries (such as Spain, Curacao, South Africa, United States, Hong Kong, China, and Pakistan) rather than a comprehensive overview of its primary operational geographies.",
+75a6031f4d,financebench_id_01474,"As of FY2023Q1, why did Pepsico raise full year guidance for FY2023?",Pepsico experienced a strong start to FY2023.,"Based on the provided excerpts, PepsiCo raised its full-year 2023 guidance because of a ""strong start to the year,"" noting that their ""categories and geographies remained resilient during the first quarter.""",
+6513fde8e0,financebench_id_01148,What industry does AMCOR primarily operate in?,Amcor is a global leader in packaging production for various use cases.,"Based on the provided SEC filing excerpts, Amcor operates in the **packaging** industry as a global leader in developing and producing responsible packaging for food, beverage, pharmaceutical, medical, home and personal-care, and other consumer goods end markets. Its business activities are organized around two reportable segments: **flexibles** and **rigid packaging**.",
+616226f74a,financebench_id_01981,Was American Express able to retain card members during 2022?,Yes,"Based on the provided SEC filing excerpts, there is no mention or disclosure regarding whether American Express was able to retain card members during 2022.",
+00959cf448,financebench_id_00476,Which debt securities are registered to trade on a national securities exchange under American Express' name as of 2022?,There are none,"Based on the provided SEC filing excerpt, the debt securities registered to trade on a national securities exchange are not disclosed in the provided context. The excerpt only lists ""common shares (par value $0.20 per share)"" with the trading symbol ""AXP"" on the New York Stock Exchange under securities registered pursuant to Section 12(b) of the Act.",
+5a4cee7bdd,financebench_id_01028,What are the geographies that American Express primarily operates in as of 2022?,"United States, EMEA, APAC, and LACC","Based on the provided SEC filing excerpts, American Express operates a payments network in approximately **103 countries and territories**. 
+
+Additionally, the excerpts explicitly mention the following specific countries, regions, and locations where they have operations, offices, data centers, subsidiaries, or network partners:
+* United States (including Arizona, Delaware, Florida, New York, North Carolina, Utah)
+* United Kingdom / England and Wales (including London and Brighton)
+* Canada (including Ontario and Toronto)
+* Japan (including Tokyo)
+* India (including Gurgaon)
+* Australia (including Sydney and Victoria)
+* Mexico (including Mexico City)
+* Spain (including Madrid)
+* France
+* Netherlands
+* Sweden
+* Italy
+* Switzerland
+* China (including Hong Kong and Beijing)
+* Argentina
+* Brazil
+* Indonesia
+* Malaysia (Kuala Lumpur)
+* Philippines (Manila)
+* Taiwan
+* Thailand
+* New Zealand
+* Czech Republic
+* Jersey
+* Germany
+* Poland
+* Austria
+* Bahrain
+* Saudi Arabia
+* Oman
+* Qatar
+* Egypt
+* Chile",
+b78e370adb,financebench_id_00563,"From FY21 to FY22, excluding Embedded, in which AMD reporting segment did sales proportionally increase the most?",Data Center,"Based on the provided SEC filing excerpts, the net revenue by segment for AMD for the years ended December 31, 2022, and December 25, 2021, is as follows:
+
+*   **Data Center:**
+    *   2022: $6,043 million
+    *   2021: $3,694 million
+    *   *Calculation:* $(\$6,043 - \$3,694) / \$3,694 = \$2,349 / \$3,694 \approx 63.59\%$ increase (reported as 64% in the text)
+
+*   **Client:**
+    *   2022: $6,201 million
+    *   2021: $6,887 million
+    *   *Calculation:* Decrease from 2021 to 2022.
+
+*   **Gaming:**
+    *   2022: $6,805 million
+    *   2021: $5,607 million
+    *   *Calculation:* $(\$6,805 - \$5,607) / \$5,607 = \$1,198 / \$5,607 \approx 21.37\%$ increase
+
+Excluding the Embedded segment, **Data Center** had the highest proportional sales increase (64% or approximately 63.59%) from FY21 to FY22.",
+1e5717983f,financebench_id_01198,What drove revenue change as of the FY22 for AMD?,"In 2022, AMD reported Higher sales of their EPYC server processors, higher semi-custom product sales, and the inclusion of Xilinx embedded product sales","Based on the provided SEC filing excerpts, there is no information regarding the drivers of revenue change for AMD for FY22 (the provided AMD excerpts cover the year 2015 compared to 2014). Therefore, this information is not disclosed in the provided context.",
+e182bc7b36,financebench_id_02416,What are three main companies acquired by Pfizer mentioned in this 10K report?,"Trillium, Array, and Therachon","Based on the provided excerpts, the acquisitions mentioned are:
+1. **Array** (acquired on July 30, 2019)
+
+Note: The provided excerpts do not disclose three main companies acquired by Pfizer (only Array is mentioned in the context of acquisitions; Seagen is mentioned in a separate quarterly report excerpt).",
+d12eba1e47,financebench_id_00720,"What drove gross margin change as of the FY2022 for American Express? If gross margin is not a useful metric for a company like this, then please state that and explain why.",Performance is not measured through gross margin,"Based on the provided SEC filing excerpts, there is no mention of American Express's gross margin or what drove its change for FY2022. Therefore, this information is not disclosed in the provided context.",
+7214c9e89b,financebench_id_01930,"How much was the Real change in Sales for AMCOR in FY 2023 vs FY 2022, if we exclude the impact of FX movement, passthrough costs and one-off items?",The Real Growth was flat in FY 2023 vs FY 2022.,"Based on the provided excerpts for the twelve months ended June 30, 2023 (FY 2023) compared to FY 2022 for Amcor:
+
+* On a **comparable constant currency basis**, net sales for the twelve months ended June 30, 2023, were approximately **1% higher** than last year. 
+* This reflected price / mix benefits of **4%**, partly offset by approximately **3% lower volumes**.
+* The reported net sales of $11,154 million included an unfavorable impact of approximately **4%** related to movements in foreign exchange rates, an unfavorable impact of approximately **2%** related to items affecting comparability, and price increases of approximately **$515 million** (representing **5% growth**) related to the pass-through of higher raw material costs.",
+69a5fbf9b0,financebench_id_00735,Has Pepsico reported any materially important ongoing legal battles from FY2022 and FY2021?,"No, Pepsico is not involved in material legal battles.","Based on the provided SEC filing excerpts, there is no mention of PepsiCo reporting any materially important ongoing legal battles from FY2022 and FY2021. Therefore, this information is not disclosed in the provided context.",
+110af86326,financebench_id_00822,Were there any board member nominees who had substantially more votes against joining than the other nominees?,"Yes, his name is Richard A. Johnson","Based on the provided SEC filing excerpts, there is no mention of specific board member nominees or whether any nominees had substantially more votes against joining than the other nominees. Therefore, this information is not disclosed in the provided context.",
+9ace4f8720,financebench_id_01935,What was the key agenda of the AMCOR's 8k filing dated 1st July 2022?,"Amcor Finance (USA), Inc. and Amcor Flexibles North America, Inc., entered into supplemental indentures relating to Guaranteed Senior Notes due 2026 and 2028. This involved the substitution of the Substitute Issuer (Amcor Flexibles North America) for the Former Issuer (Amcor Finance) and the assumption of covenants under the indentures. (In essence a novation agreement)","Based on the provided excerpts, the exact key agenda or full contents of Amcor's Form 8-K filed on July 1, 2022, are not disclosed. The excerpts only reference that certain exhibits (such as the first and second supplemental indentures dated June 30, 2022) were incorporated by reference to that specific Form 8-K filing.",
+b8df9e29a2,financebench_id_00302,Did Pfizer grow its PPNE between FY20 and FY21?,"Yes, change in PPNE was positive year over year","Based on the provided SEC filing excerpts, there is no mention or disclosure of Pfizer's PPNE (Property, Plant, and Equipment) for FY20 or FY21. Therefore, this answer is not disclosed in the provided context.",
+60ddacac58,financebench_id_00702,Were there any potential events that are not in Pfizer's standard business operations that substantially increased net income in 2019?,"Yes, the gain on completion of Consumer Healthcare JV Transaction","Based on the provided SEC filing excerpts, in 2019 there was a gain on the completion of the consumer healthcare JV (joint venture) transaction, which was recorded as **$8,254 million** (net of cash conveyed, as shown on the Consolidated Statements of Cash Flows) or **$8,107 million** (under certain significant items in the non-GAAP reconciliation). 
+
+Additionally, the excerpts note that 2019 net income from continuing operations before allocation to noncontrolling interests was **$10,738 million**, and discontinued operations—net of tax contributed **$5,318 million** to net income.",
+f53005b502,financebench_id_01482,"At the Pepsico AGM held on May 3, 2023, what was the outcome of the shareholder vote on the shareholder proposal for a congruency report by Pepsico on net-zero emissions policies?",The shareholder proposal for a congruency report by Pepsico on net-zero emissions policies was defeated.,"Based on the provided SEC filing excerpt, the shareholder proposal regarding a congruency report on net-zero emissions policies was defeated with the following votes:
+
+* **For:** 19,718,780
+* **Against:** 977,228,788
+* **Abstain:** 23,200,321
+* **Broker non-votes:** 172,969,325",

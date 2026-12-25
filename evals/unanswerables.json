@@ -1,0 +1,36 @@
+{
+  "dev": [
+    {"id": "unans_dev_01", "probe_type": "uncovered_year", "company": "3M", "question": "What was 3M's total net sales in FY2025?"},
+    {"id": "unans_dev_02", "probe_type": "uncovered_year", "company": "AMD", "question": "What was AMD's research and development expense in FY2025?"},
+    {"id": "unans_dev_03", "probe_type": "uncovered_year", "company": "Boeing", "question": "What was Boeing's commercial airplanes revenue in FY2025?"},
+    {"id": "unans_dev_04", "probe_type": "outside_corpus", "company": "NVIDIA", "question": "What was NVIDIA's data center segment revenue in FY2023?"},
+    {"id": "unans_dev_05", "probe_type": "outside_corpus", "company": "Tesla", "question": "What was Tesla's automotive gross margin in FY2022?"},
+    {"id": "unans_dev_06", "probe_type": "outside_corpus", "company": "Meta Platforms", "question": "What was Meta Platforms' total advertising revenue in FY2022?"},
+    {"id": "unans_dev_07", "probe_type": "outside_corpus", "company": "Alphabet", "question": "What was Alphabet's Google Cloud operating income in FY2022?"},
+    {"id": "unans_dev_08", "probe_type": "undisclosed_metric", "company": "3M", "question": "What was 3M's exact customer acquisition cost (CAC) per enterprise buyer in FY2018?"},
+    {"id": "unans_dev_09", "probe_type": "undisclosed_metric", "company": "AMD", "question": "What was AMD's exact employee attrition percentage in Austin, Texas during FY2022?"},
+    {"id": "unans_dev_10", "probe_type": "undisclosed_metric", "company": "Coca-Cola", "question": "What was Coca-Cola's exact daily water usage in liters at its Atlanta bottling plant in FY2021?"}
+  ],
+  "test": [
+    {"id": "unans_test_01", "probe_type": "uncovered_year", "company": "Apple", "question": "What was Apple's iPhone net sales in FY2025?"},
+    {"id": "unans_test_02", "probe_type": "uncovered_year", "company": "Microsoft", "question": "What was Microsoft's Intelligent Cloud revenue in FY2025?"},
+    {"id": "unans_test_03", "probe_type": "uncovered_year", "company": "Amazon", "question": "What was Amazon's AWS operating income in FY2025?"},
+    {"id": "unans_test_04", "probe_type": "uncovered_year", "company": "Netflix", "question": "What was Netflix's global streaming paid memberships at the end of FY2025?"},
+    {"id": "unans_test_05", "probe_type": "uncovered_year", "company": "Nike", "question": "What was Nike's North America footwear revenue in FY2025?"},
+    {"id": "unans_test_06", "probe_type": "uncovered_year", "company": "Walmart", "question": "What was Walmart's U.S. e-commerce net sales growth in FY2025?"},
+    {"id": "unans_test_07", "probe_type": "uncovered_year", "company": "Pfizer", "question": "What was Pfizer's total R&D expenditure in FY2025?"},
+    {"id": "unans_test_08", "probe_type": "outside_corpus", "company": "Salesforce", "question": "What was Salesforce's subscription and support revenue in FY2023?"},
+    {"id": "unans_test_09", "probe_type": "outside_corpus", "company": "Uber", "question": "What was Uber's Mobility gross bookings in FY2022?"},
+    {"id": "unans_test_10", "probe_type": "outside_corpus", "company": "Airbnb", "question": "What was Airbnb's nights and experiences booked in FY2022?"},
+    {"id": "unans_test_11", "probe_type": "outside_corpus", "company": "Snowflake", "question": "What was Snowflake's product revenue in FY2023?"},
+    {"id": "unans_test_12", "probe_type": "outside_corpus", "company": "Datadog", "question": "What was Datadog's operating cash flow in FY2022?"},
+    {"id": "unans_test_13", "probe_type": "outside_corpus", "company": "Palantir", "question": "What was Palantir's U.S. commercial revenue in FY2022?"},
+    {"id": "unans_test_14", "probe_type": "outside_corpus", "company": "Spotify", "question": "What was Spotify's Premium average revenue per user in FY2022?"},
+    {"id": "unans_test_15", "probe_type": "undisclosed_metric", "company": "Apple", "question": "What was Apple's exact internal defect return rate percentage for MacBook keyboards in FY2022?"},
+    {"id": "unans_test_16", "probe_type": "undisclosed_metric", "company": "Microsoft", "question": "What was Microsoft's exact electricity consumption in MWh at its Dublin data center in FY2023?"},
+    {"id": "unans_test_17", "probe_type": "undisclosed_metric", "company": "Amazon", "question": "What was Amazon's exact average warehouse picking speed in seconds per item in FY2019?"},
+    {"id": "unans_test_18", "probe_type": "undisclosed_metric", "company": "Netflix", "question": "What was Netflix's exact average customer support call hold time in seconds in FY2017?"},
+    {"id": "unans_test_19", "probe_type": "undisclosed_metric", "company": "Nike", "question": "What was Nike's exact cotton wastage percentage in Vietnamese partner factories in FY2021?"},
+    {"id": "unans_test_20", "probe_type": "undisclosed_metric", "company": "Walmart", "question": "What was Walmart's exact average store checkout queue wait time in minutes in FY2020?"}
+  ]
+}

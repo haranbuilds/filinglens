@@ -5,3 +5,6 @@ __pycache__/
 .env
 .model_cache/
 data/pdfs/
+
+.env
+results/.ckpt_*.jsonl

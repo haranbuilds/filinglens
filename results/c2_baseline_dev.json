@@ -1,0 +1,27 @@
+{
+  "git_sha": "83b2a65dff4d6ddd1dcb1146fbfde75c841b8b26",
+  "split": "dev",
+  "oracle": false,
+  "llm_model_id": "gemini-3.5-flash-lite",
+  "embedding_model_id": "BAAI/bge-base-en-v1.5",
+  "reranker_model_id": "ms-marco-MiniLM-L-12-v2",
+  "temperature": 0.0,
+  "chunk_config": {
+    "max_tokens": 384,
+    "pipeline_hash": "923c1fae7a4345754ddc351a83569b67bc56ed2db2b445813037c88e5d1582b1"
+  },
+  "prompt_hash": "7f75b580ce1759a5d5c27caaa7b840f864070d8126f7d1478741e4fdd864903b",
+  "counts": {
+    "total_answerable": 51,
+    "numeric_answerable": 42,
+    "non_numeric_answerable": 9,
+    "page_recall_at_5": "19/51 (37.3%)",
+    "page_mrr": 0.1866,
+    "numeric_accuracy": "12/42 (28.6%)",
+    "abstention_recall": "10/10 (100.0%)"
+  },
+  "latency_ms": {
+    "p50": 1627.3,
+    "p95": 3112.3
+  }
+}

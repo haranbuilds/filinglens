@@ -19,15 +19,22 @@
 
   api:
     build: .
+    dns:
+      - 8.8.8.8
+      - 1.1.1.1
     container_name: filinglens_api
     env_file: .env
     environment:
       DATABASE_URL: postgresql://postgres:postgres@db:5432/filinglens
     ports:
       - "8000:8000"
+    volumes:
+      - model_cache:/root/.cache
+      - model_cache:/tmp/flashrank
     depends_on:
       db:
         condition: service_healthy
 
 volumes:
   pgdata:
+  model_cache:
