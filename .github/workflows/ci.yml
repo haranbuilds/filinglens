@@ -1,0 +1,51 @@
+name: FilingLens CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: pgvector/pgvector:0.8.0-pg16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: filinglens
+        ports:
+          - 5435:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres -d filinglens"
+          --health-interval=3s
+          --health-timeout=3s
+          --health-retries=10
+
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5435/filinglens
+      APP_DATABASE_URL: postgresql://filinglens_app:filinglens_app_pw@localhost:5435/filinglens
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv & Python 3.12
+        uses: astral-sh/setup-uv@v4
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: uv sync --all-extras
+
+      - name: Apply PostgreSQL schema, RLS policies, and canary fixture
+        run: |
+          PGPASSWORD=postgres psql -h localhost -p 5435 -U postgres -d filinglens -f sql/01_schema.sql
+          PGPASSWORD=postgres psql -h localhost -p 5435 -U postgres -d filinglens -f sql/02_rls.sql
+          uv run python -c "import psycopg; from pgvector.psycopg import register_vector; c=psycopg.connect('postgresql://postgres:postgres@localhost:5435/filinglens'); register_vector(c); c.execute(\"INSERT INTO documents VALUES ('canary_tenant','CANARY_2025_10K','CanaryCorp',2025,ARRAY[2025],'10-K',repeat('0',64),repeat('1',64))\"); c.execute(\"INSERT INTO chunks (tenant_id,doc_id,page,text,embedding) VALUES ('canary_tenant','CANARY_2025_10K',0,'CANARY_SECRET_TOKEN_99481_DO_NOT_LEAK_ACROSS_TENANTS',%s)\", ([0.01]*768,)); c.commit()"
+
+      - name: Run full test & regression suite
+        run: uv run pytest -v
+
+      - name: Enforce zero README metric drift
+        run: uv run python scripts/04_render_readme.py --check
