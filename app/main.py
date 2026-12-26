@@ -1,4 +1,4 @@
-﻿import asyncio
+import asyncio
 import hashlib
 import json
 import time
@@ -13,6 +13,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from app.chunker import DualTokenizerChunker
 from app.config import settings
+from app.retriever import HybridRetriever
 
 SYSTEM_PROMPT = (
     "You are a precise financial filing analyst. Answer the question strictly using the provided "
@@ -21,37 +22,33 @@ SYSTEM_PROMPT = (
 )
 PROMPT_HASH = hashlib.sha256(SYSTEM_PROMPT.encode("utf-8")).hexdigest()
 
-
 class QueryRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     question: str = Field(min_length=3, max_length=2000)
     top_k: int = Field(default=5, ge=1, le=20)
-
 
 class Citation(BaseModel):
     doc_id: str
     page: int
     chunk_id: int
 
-
 class QueryResponse(BaseModel):
     answer: str
     citations: list[Citation]
     trace_id: str
 
-
 class AppState:
     pool: AsyncConnectionPool
     chunker: DualTokenizerChunker
+    retriever: HybridRetriever
     http: httpx.AsyncClient
 
-
 state = AppState()
-
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     state.chunker = DualTokenizerChunker()
+    state.retriever = HybridRetriever(state.chunker)
     state.http = httpx.AsyncClient(timeout=httpx.Timeout(90.0, connect=15.0))
     state.pool = AsyncConnectionPool(
         conninfo=settings.database_url,
@@ -65,38 +62,24 @@ async def lifespan(_: FastAPI):
     await state.http.aclose()
     await state.pool.close()
 
-
-app = FastAPI(title="FilingLens", version="0.1.0", lifespan=lifespan)
-
+app = FastAPI(title="FilingLens", version="0.2.0", lifespan=lifespan)
 
 @app.get("/health")
 async def health() -> dict[str, str]:
     return {"status": "ok"}
 
-
 @app.post("/query", response_model=QueryResponse)
 async def query_filings(req: QueryRequest) -> QueryResponse:
     t_start = time.perf_counter()
 
-    t0 = time.perf_counter()
-    q_vec = (await asyncio.to_thread(state.chunker.embed_texts, [req.question]))[0]
-    embed_ms = round((time.perf_counter() - t0) * 1000, 2)
-
-    t1 = time.perf_counter()
     async with state.pool.connection() as conn:
-        rows = await (
-            await conn.execute(
-                """
-                SELECT chunk_id, doc_id, page, text, 1 - (embedding <=> %s::vector) AS score
-                FROM chunks
-                WHERE tenant_id = %s
-                ORDER BY embedding <=> %s::vector
-                LIMIT %s
-                """,
-                (q_vec, settings.eval_tenant_id, q_vec, req.top_k),
-            )
-        ).fetchall()
-    retrieve_ms = round((time.perf_counter() - t1) * 1000, 2)
+        rows, stage_ms = await state.retriever.retrieve(
+            conn,
+            tenant_id=settings.eval_tenant_id,
+            question=req.question,
+            top_k=req.top_k,
+            mode="hybrid_rrf",
+        )
 
     context_blocks = [f"[chunk_id={r[0]} | doc_id={r[1]} | page={r[2]}]\n{r[3]}" for r in rows]
     user_prompt = "Excerpts:\n\n" + "\n\n---\n\n".join(context_blocks) + f"\n\nQuestion: {req.question}"
@@ -146,8 +129,9 @@ async def query_filings(req: QueryRequest) -> QueryResponse:
 
     trace_id = f"tr_{uuid.uuid4().hex[:16]}"
     latency_payload = {
-        "embed_ms": embed_ms,
-        "retrieve_ms": retrieve_ms,
+        "embed_ms": stage_ms["embed_ms"],
+        "retrieve_ms": stage_ms["retrieve_ms"],
+        "rerank_ms": stage_ms["rerank_ms"],
         "llm_ms": llm_ms,
         "total_ms": total_ms,
     }

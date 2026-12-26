@@ -17,6 +17,8 @@ dependencies = [
     "tokenizers>=0.20.3",
     "openai>=1.55.0",
     "httpx>=0.28.0",
+    "bm25s>=0.3.17",
+    "pystemmer>=3.2.1",
 ]
 
 [project.optional-dependencies]
