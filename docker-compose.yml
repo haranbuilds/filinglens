@@ -1,4 +1,4 @@
-﻿services:
+services:
   db:
     image: pgvector/pgvector:0.8.0-pg16
     container_name: filinglens_db
@@ -11,6 +11,7 @@
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ./sql/01_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./sql/02_rls.sql:/docker-entrypoint-initdb.d/02_rls.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d filinglens"]
       interval: 3s
@@ -26,6 +27,7 @@
     env_file: .env
     environment:
       DATABASE_URL: postgresql://postgres:postgres@db:5432/filinglens
+      APP_DATABASE_URL: postgresql://filinglens_app:filinglens_app_pw@db:5432/filinglens
     ports:
       - "8000:8000"
     volumes:

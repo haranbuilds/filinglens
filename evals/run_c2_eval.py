@@ -14,6 +14,7 @@ import pymupdf
 
 from app.chunker import compute_pipeline_hash
 from app.config import settings
+from app.security import mint_tenant_jwt
 from evals.grader import compute_retrieval_metrics, grade_numeric_answer, is_abstention
 
 SYSTEM_PROMPT = (
@@ -70,7 +71,8 @@ async def call_llm(client: httpx.AsyncClient, prompt: str) -> tuple[str, int, in
 async def post_query(client: httpx.AsyncClient, api_url: str, question: str) -> dict:
     for attempt in range(5):
         try:
-            r = await client.post(f"{api_url}/query", json={"question": question, "top_k": 5})
+            token = mint_tenant_jwt(settings.eval_tenant_id)
+            r = await client.post(f"{api_url}/query", headers={"Authorization": f"Bearer {token}"}, json={"question": question, "top_k": 5})
             if r.status_code < 500:
                 r.raise_for_status()
                 return r.json()

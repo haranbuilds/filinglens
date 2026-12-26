@@ -19,6 +19,7 @@ dependencies = [
     "httpx>=0.28.0",
     "bm25s>=0.3.17",
     "pystemmer>=3.2.1",
+    "pyjwt>=2.15.1",
 ]
 
 [project.optional-dependencies]
