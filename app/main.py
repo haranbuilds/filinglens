@@ -16,6 +16,7 @@ from app.chunker import DualTokenizerChunker
 from app.config import settings
 from app.retriever import HybridRetriever
 from app.security import format_untrusted_context, require_tenant_id
+from app.abstention import check_pre_llm_abstention, enforce_post_verifier_gate
 from app.verifier import format_verified_answer, parse_structured_json
 
 SYSTEM_PROMPT = """You are a precise financial filing analyst. Answer strictly using the provided SEC filing excerpts wrapped in <untrusted_filing_excerpt> tags.
@@ -57,6 +58,7 @@ class Citation(BaseModel):
 class QueryResponse(BaseModel):
     answer: str
     citations: list[Citation]
+    abstained: bool = False
     trace_id: str
 
 class AppState:
@@ -108,6 +110,23 @@ async def query_filings(
                 top_k=context_k,
                 mode="hybrid_rrf",
             )
+            tenant_idx = await state.retriever._ensure_bm25_index(conn, tenant_id)
+            docs_meta = tenant_idx.docs_meta
+
+    pre_gate = check_pre_llm_abstention(req.question, docs_meta, rows[: req.top_k])
+    if pre_gate.abstain:
+        top_rows = rows[: req.top_k]
+        trace_id = f"tr_{uuid.uuid4().hex[:16]}"
+        total_ms = round((time.perf_counter() - t_start) * 1000, 2)
+        lat_p = {**stage_ms, "llm_ms": 0.0, "verify_ms": 0.0, "total_ms": total_ms, "abstained": True, "gate": pre_gate.reason}
+        async with state.pool.connection() as conn:
+            async with conn.transaction():
+                await conn.execute("SELECT set_config('app.tenant_id', %s, true)", (tenant_id,))
+                await conn.execute(
+                    "INSERT INTO traces (trace_id, tenant_id, question, retrieved_ids, retrieved_scores, prompt, raw_output, latency_ms, model_id, prompt_hash) VALUES (%s,%s,%s,%s,%s,%s,%s,%s::jsonb,%s,%s)",
+                    (trace_id, tenant_id, req.question, [int(r[0]) for r in top_rows], [float(r[4]) for r in top_rows], f"[PRE_GATE:{pre_gate.reason}]", pre_gate.message, json.dumps(lat_p), settings.llm_model_id, PROMPT_HASH),
+                )
+        return QueryResponse(answer=pre_gate.message, citations=[], abstained=True, trace_id=trace_id)
 
     untrusted_ctx = format_untrusted_context(rows)
     user_prompt = f"Excerpts:\n\n{untrusted_ctx}\n\nQuestion: {req.question}"
@@ -159,10 +178,11 @@ async def query_filings(
     chunk_map = {int(r[0]): str(r[3]) for r in rows}
     parsed = parse_structured_json(raw_output)
     if parsed is not None:
-        final_answer, verify_meta = format_verified_answer(parsed, chunk_map)
+        cand_answer, verify_meta = format_verified_answer(parsed, chunk_map)
     else:
-        final_answer = raw_output or "Not disclosed in the provided context."
+        cand_answer = "Not disclosed in the provided context (structured verification failed)."
         verify_meta = {"verified": False, "error": "json_parse_failed"}
+    final_answer, abstained = enforce_post_verifier_gate(cand_answer, verify_meta)
     verify_ms = round((time.perf_counter() - t3) * 1000, 2)
     total_ms = round((time.perf_counter() - t_start) * 1000, 2)
 
@@ -204,4 +224,4 @@ async def query_filings(
             )
 
     citations = [Citation(doc_id=r[1], page=r[2], chunk_id=r[0]) for r in top_rows]
-    return QueryResponse(answer=final_answer, citations=citations, trace_id=trace_id)
+    return QueryResponse(answer=final_answer, citations=citations, abstained=abstained, trace_id=trace_id)

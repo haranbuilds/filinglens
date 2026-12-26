@@ -118,7 +118,7 @@ def extract_query_filters(question: str, available_docs: list[tuple[str, str, in
     if not cand_docs:
         return []
 
-    years = sorted({int(y) for y in re.findall(r"\b(20\d{2})\b", low)})
+    years = sorted({int(y) for y in re.findall(r"(?:fy\s*|\b)(20\d{2})\b", low)})
     qtr_m = re.search(r"\bq([1-4])\b|\b(first|second|third|fourth)\s+(?:fiscal\s+)?quarter\b", low)
     qtr_map = {"first": "Q1", "second": "Q2", "third": "Q3", "fourth": "Q4"}
     qtr_tag = f"Q{qtr_m.group(1)}" if (qtr_m and qtr_m.group(1)) else (qtr_map.get(qtr_m.group(2), "") if qtr_m else "")
