@@ -1,0 +1,11 @@
+{
+  "split_name": "test_v2_frozen",
+  "num_companies": 15,
+  "total_answerable": 175,
+  "numeric_answerable": 134,
+  "non_numeric_answerable": 41,
+  "total_unanswerable": 25,
+  "test_v2_jsonl_sha256": "04ca02c3850e22cc06270664bcc7b9331c9e89de9901c4cd48840328bd7f133e",
+  "test_v2_unanswerables_sha256": "f81c0ec031f0192c4e72fa477e93117e436326be3aec5678fbe50c95366cf782",
+  "dev_v2_ids_sha256": "c93725ca37f891d3246d785347a2d3a42de1fc3414a5807b29b5562a1b956add"
+}

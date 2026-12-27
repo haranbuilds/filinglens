@@ -1,0 +1,127 @@
+[
+  {
+    "id": "unans_v2_ooc_01",
+    "company": "Salesforce",
+    "question": "What was Salesforce's total revenue in FY2025?"
+  },
+  {
+    "id": "unans_v2_ooc_02",
+    "company": "Starbucks",
+    "question": "What was Starbucks' operating income in FY2025?"
+  },
+  {
+    "id": "unans_v2_ooc_03",
+    "company": "Uber",
+    "question": "What was Uber Technologies' free cash flow in FY2025?"
+  },
+  {
+    "id": "unans_v2_ooc_04",
+    "company": "Airbnb",
+    "question": "What was Airbnb's net income in FY2025?"
+  },
+  {
+    "id": "unans_v2_ooc_05",
+    "company": "Caterpillar",
+    "question": "What was Caterpillar's total assets in FY2025?"
+  },
+  {
+    "id": "unans_v2_ooc_06",
+    "company": "Goldman Sachs",
+    "question": "What was Goldman Sachs' net revenues in FY2025?"
+  },
+  {
+    "id": "unans_v2_ooc_07",
+    "company": "Morgan Stanley",
+    "question": "What was Morgan Stanley's diluted EPS in FY2025?"
+  },
+  {
+    "id": "unans_v2_ooc_08",
+    "company": "McDonald's",
+    "question": "What was McDonald's operating margin in FY2025?"
+  },
+  {
+    "id": "unans_v2_ooc_09",
+    "company": "IBM",
+    "question": "What was IBM's R&D expense in FY2025?"
+  },
+  {
+    "id": "unans_v2_ooc_10",
+    "company": "Qualcomm",
+    "question": "What was Qualcomm's gross profit in FY2025?"
+  },
+  {
+    "id": "unans_v2_ooc_11",
+    "company": "Texas Instruments",
+    "question": "What was Texas Instruments' capital expenditure in FY2025?"
+  },
+  {
+    "id": "unans_v2_ooc_12",
+    "company": "ServiceNow",
+    "question": "What was ServiceNow's subscription revenue in FY2025?"
+  },
+  {
+    "id": "unans_v2_ooc_13",
+    "company": "Honeywell",
+    "question": "What was Honeywell's operating cash flow in FY2025?"
+  },
+  {
+    "id": "unans_v2_ooc_14",
+    "company": "General Electric",
+    "question": "What was GE Aerospace's total revenue in FY2025?"
+  },
+  {
+    "id": "unans_v2_ooc_15",
+    "company": "Eli Lilly",
+    "question": "What was Eli Lilly's net income in FY2025?"
+  },
+  {
+    "id": "unans_v2_hard_01",
+    "company": "Apple Inc.",
+    "question": "What was Apple Inc.'s total net sales in FY2028?"
+  },
+  {
+    "id": "unans_v2_hard_02",
+    "company": "Alphabet Inc.",
+    "question": "What was Alphabet Inc.'s operating income in FY2028?"
+  },
+  {
+    "id": "unans_v2_hard_03",
+    "company": "Meta Platforms, Inc.",
+    "question": "What was Meta Platforms' net income in FY2028?"
+  },
+  {
+    "id": "unans_v2_hard_04",
+    "company": "NVIDIA Corporation",
+    "question": "What was NVIDIA's data center revenue in FY2028?"
+  },
+  {
+    "id": "unans_v2_hard_05",
+    "company": "Tesla, Inc.",
+    "question": "What was Tesla's automotive gross margin in FY2028?"
+  },
+  {
+    "id": "unans_v2_hard_06",
+    "company": "Visa Inc.",
+    "question": "What was Visa's net operating revenues in FY2028?"
+  },
+  {
+    "id": "unans_v2_hard_07",
+    "company": "Mastercard Incorporated",
+    "question": "What was Mastercard's operating income in FY2028?"
+  },
+  {
+    "id": "unans_v2_hard_08",
+    "company": "The Home Depot, Inc.",
+    "question": "What was Home Depot's net sales in FY2028?"
+  },
+  {
+    "id": "unans_v2_hard_09",
+    "company": "Cisco Systems, Inc.",
+    "question": "What was Cisco's product revenue in FY2028?"
+  },
+  {
+    "id": "unans_v2_hard_10",
+    "company": "Exxon Mobil Corporation",
+    "question": "What was Exxon Mobil's upstream earnings in FY2028?"
+  }
+]
