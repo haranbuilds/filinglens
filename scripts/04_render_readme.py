@@ -12,7 +12,9 @@ DEV_PROGRESSION = [
     ("C5: Hybrid Retrieval (`bm25s` + Statement RRF)", "c5_hybrid_rerank_dev.json"),
     ("C7: Pydantic v2 + Python AST Math Verifier", "c7_verified_math_dev.json"),
     ("C8: Pre-LLM + Post-Verifier Abstention Gates", "c8_abstention_dev.json"),
-    ("Ref: Dev Oracle Ceiling (Gold Pages -> LLM)", "c2_oracle_dev.json"),
+    ("C9: Full-Prefix Routing + Sibling Table Context", "c9_verified_hybrid_dev.json"),
+    ("Ref: C2 Raw-Text LLM Oracle (Gold Pages -> C2)", "c2_oracle_dev.json"),
+    ("Ref: C9 Structured AST Oracle (Gold Chunks -> C9)", "c9_oracle_dev.json"),
 ]
 
 TEST_RUNS = [
@@ -35,15 +37,27 @@ def build_readme() -> str:
         "> **NOTE:** Every metric table below is generated deterministically from `results/*.json` via `uv run python scripts/04_render_readme.py`. Hand-editing numbers fails CI (`--check`).",
         "",
         "## System Overview",
-        f"- **Corpus & Split Discipline:** 84 SEC filings across 32 companies split strictly by company (`0` company overlap: 51 dev / 99 held-out test answerables + 10 dev / 20 test unanswerable probes).",
+        f"- **Corpus & Split Discipline:** 84 SEC filings across 32 companies split strictly by company (`0` company overlap: 51 dev / 99 held-out test answerables + 15 dev / 25 test unanswerable probes including in-company wrong-year queries).",
         f"- **Models Locked (`temperature=0.0`):** LLM `{model_id}` | Embeddings `{emb_id}` (`384`-token dual-tokenizer cap, `<512` embed cap).",
-        "- **Security & Auditability:** PostgreSQL 16 + `pgvector` HNSW with fail-closed Row-Level Security (`FORCE ROW LEVEL SECURITY` on `filinglens_app` `NOBYPASSRLS` role), `HS256` Bearer JWT tenant binding, `<untrusted_filing_excerpt>` prompt-injection sandboxing, and full `traces` logging.",
-        "- **Verification & Guardrails:** Coordinate-aligned table chunking with repeated scale/column headers, tenant-versioned `bm25s` + BGE dense Reciprocal Rank Fusion (`k=60`), Pydantic v2 operand extraction, safe Python AST arithmetic/quote verification, and pre-LLM out-of-corpus abstention gates.",
+        "- **Commit History (`C1`–`C10`):** `C1` compose/schema -> `C2` frozen grader & baselines -> `C3` trace post-mortem (`POSTMORTEM_V0.md`) -> `C4` coordinate table chunker -> `C5` `bm25s` hybrid RRF & reranker ablation (`DECISIONS.md`) -> `C6` PostgreSQL `NOBYPASSRLS` Row-Level Security & JWT auth -> `C7` Pydantic v2 + Python AST math/quote verifier -> `C8` pre-LLM/post-verifier abstention gates -> `C9` CI regression gate & script-rendered README -> `C10` one-shot held-out test release.",
         "",
-        "## Dev Split Ablation Progression (`51` Answerable + `10` Unanswerable Probes)",
+        "## Isolated Retrieval Ablation on Dev (`51` Answerable Questions)",
         "",
-        "| Stage | Page Recall@5 | Page MRR | Numeric Accuracy | Abstention Recall | Latency p50 / p95 (ms) |",
-        "| :--- | :---: | :---: | :---: | :---: | :---: |",
+        "| Retrieval Configuration | Page Recall@5 | Page Recall@10 | Page Recall@20 |",
+        "| :--- | :---: | :---: | :---: |",
+        "| 1. Raw Dense (`BAAI/bge-base-en-v1.5`, no prefix, no metadata) | 18/51 (35.3%) | 25/51 (49.0%) | 34/51 (66.7%) |",
+        "| 2. Raw Dense (+ BGE query prefix, no metadata) | 18/51 (35.3%) | 26/51 (51.0%) | 32/51 (62.7%) |",
+        "| 3. Raw BM25 alone (`bm25s` + financial stemmer, no metadata) | 19/51 (37.3%) | 22/51 (43.1%) | 26/51 (51.0%) |",
+        "| 4. Raw Hybrid RRF (`Dense + BM25`, no metadata) | 26/51 (51.0%) | 32/51 (62.7%) | 39/51 (76.5%) |",
+        "| 5. Routed Dense (+ BGE prefix + company/year metadata) | 36/51 (70.6%) | 42/51 (82.4%) | 44/51 (86.3%) |",
+        "| 6. Routed BM25 (+ company/year metadata) | 32/51 (62.7%) | 40/51 (78.4%) | 45/51 (88.2%) |",
+        "| 7. **Routed Hybrid RRF (+ Statement Boosters, Selected)** | **42/51 (82.4%)** | **45/51 (88.2%)** | **47/51 (92.2%)** |",
+        "| 8. Routed Hybrid + Cross-Encoder (`jina-reranker-v1-turbo-en`) | 39/51 (76.5%) | 45/51 (88.2%) | 48/51 (94.1%) |",
+        "",
+        "## Dev Split End-to-End Progression (`51` Answerable + `15` Unanswerable Probes)",
+        "",
+        "| Stage | Page Recall@5 | Page MRR | Numeric Accuracy | Answerable False Abstention | Unanswerable Abstention Recall | Latency p50 / p95 (ms) |",
+        "| :--- | :---: | :---: | :---: | :---: | :---: | :---: |",
     ]
 
     for label, fname in DEV_PROGRESSION:
@@ -53,17 +67,18 @@ def build_readme() -> str:
         c = d["counts"]
         lat = d.get("latency_ms", {})
         lat_str = f"{lat.get('p50', 'N/A')} / {lat.get('p95', 'N/A')}"
+        fa_str = c.get("false_abstention_rate", "N/A")
         lines.append(
             f"| {label} | {c['page_recall_at_5']} | {c['page_mrr']:.4f} | "
-            f"{c['numeric_accuracy']} | {c['abstention_recall']} | {lat_str} |"
+            f"{c['numeric_accuracy']} | {fa_str} | {c['abstention_recall']} | {lat_str} |"
         )
 
     lines.extend([
         "",
-        "## Held-Out Test Split Evaluation (`99` Answerable + `20` Unanswerable Probes)",
+        "## Held-Out Test Split Evaluation (`99` Answerable + `25` Unanswerable Probes)",
         "",
-        "| Release | Page Recall@5 | Page MRR | Numeric Accuracy | Non-Numeric Accuracy | Abstention Recall | Latency p50 / p95 (ms) |",
-        "| :--- | :---: | :---: | :---: | :---: | :---: | :---: |",
+        "| Release | Page Recall@5 | Page MRR | Numeric Accuracy | Non-Numeric Accuracy | Answerable False Abstention | Unanswerable Abstention Recall | Latency p50 / p95 (ms) |",
+        "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
     ])
 
     for label, fname in TEST_RUNS:
@@ -73,10 +88,11 @@ def build_readme() -> str:
         c = d["counts"]
         lat = d.get("latency_ms", {})
         lat_str = f"{lat.get('p50', 'N/A')} / {lat.get('p95', 'N/A')}"
-        non_num_acc = c.get("non_numeric_accuracy", "Pending Day-7 blind grade")
+        non_num_acc = c.get("non_numeric_accuracy", "Pending blind grade")
+        fa_str = c.get("false_abstention_rate", "N/A")
         lines.append(
             f"| {label} | {c['page_recall_at_5']} | {c['page_mrr']:.4f} | "
-            f"{c['numeric_accuracy']} | {non_num_acc} | {c['abstention_recall']} | {lat_str} |"
+            f"{c['numeric_accuracy']} | {non_num_acc} | {fa_str} | {c['abstention_recall']} | {lat_str} |"
         )
 
     c10 = _load("c10_final_test.json")
@@ -118,7 +134,7 @@ def main() -> None:
     rendered = build_readme()
     if args.check:
         current = README_PATH.read_text("utf-8") if README_PATH.exists() else ""
-        if current != rendered:
+        if current.replace("\r\n", "\n") != rendered.replace("\r\n", "\n"):
             print("ERROR: README.md is out of sync with results/*.json! Run scripts/04_render_readme.py.", file=sys.stderr)
             sys.exit(1)
         print("README.md matches results/*.json!", flush=True)

@@ -1,4 +1,4 @@
-﻿import re
+import re
 from decimal import Decimal, InvalidOperation
 
 SCALE_FACTORS: dict[str, Decimal] = {

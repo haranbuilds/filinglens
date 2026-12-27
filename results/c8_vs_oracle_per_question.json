@@ -1,0 +1,1445 @@
+[
+  {
+    "qid": "financebench_id_00005",
+    "question": "Does Corning have positive working capital based on FY2022 data? If working capital is not a useful or relevant metric for this company, then please state that and explain why.",
+    "gold_answer": "Yes. Corning had a positive working capital amount of $831 million by FY 2022 close. This answer considers only operating current assets and current liabilities that were clearly shown in the balance sheet.",
+    "gold_pages": [
+      "CORNING_2022_10K:p59"
+    ],
+    "c8_ret_top5": [
+      "CORNING_2022_10K:p59",
+      "CORNING_2022_10K:p33",
+      "CORNING_2022_10K:p67",
+      "CORNING_2022_10K:p74",
+      "CORNING_2022_10K:p92"
+    ],
+    "c8_recall_at_5": true,
+    "c8_numeric_grade": false,
+    "c8_abstained": false,
+    "c8_answer": "Yes, Corning has positive working capital of $2,278 million based on fiscal year 2022 data.",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"qualitative\",\n  \"operands\": [\n    {\n      \"name\": \"working_capital_2022\",\n      \"value\": 2278.0,\n      \"chunk_id\": 53591,\n      \"quote\": \"Working capital | $ | 2,278\"\n    }\n  ],\n  \"expression\": \"\",\n  \"unit\": \"USD millions\",\n  \"rounding_decimals\": 2,\n  \"prose_answer\": \"Yes, Corning has positive working capital of $2,278 million based on fiscal year 2022 data.\"\n}",
+    "c8_verifier_meta": {
+      "error": null,
+      "verified": true,
+      "answer_type": "qualitative",
+      "computed_value": null
+    },
+    "oracle_numeric_grade": false,
+    "oracle_answer": "Based on the FY2022 data from the Consolidated Balance Sheets, Corning's total current assets and total current liabilities are as follows:\n\n* **Total current assets:** $7,453 million\n* **Total current liabilities:** $5,175 million\n\nSubtracting total current liabilities from total current assets yie"
+  },
+  {
+    "qid": "financebench_id_00206",
+    "question": "Are JPM's gross margins historically consistent (not fluctuating more than roughly 2% each year)? If gross margins are not a relevant metric for a company like this, then please state that and explain why.",
+    "gold_answer": "Since JPM is a financial institution, gross margin is not a relevant metric.",
+    "gold_pages": [
+      "JPMORGAN_2022_10K:p2"
+    ],
+    "c8_ret_top5": [
+      "JPMORGAN_2021Q1_10Q:p8",
+      "JPMORGAN_2022Q2_10Q:p9",
+      "JPMORGAN_2022_10K:p27",
+      "JPMORGAN_2021Q1_10Q:p1",
+      "JPMORGAN_2022Q2_10Q:p37"
+    ],
+    "c8_recall_at_5": false,
+    "c8_numeric_grade": null,
+    "c8_abstained": false,
+    "c8_answer": "Gross margins are not a relevant metric for a financial institution like JPMorgan Chase because banks generate revenue primarily from net interest income and noninterest revenue rather than from the production and sale of physical goods, and therefore do not report a standard 'cost of goods sold' or gross profit line on their income statements.",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"qualitative\",\n  \"operands\": [],\n  \"expression\": \"\",\n  \"unit\": \"\",\n  \"rounding_decimals\": 2,\n  \"prose_answer\": \"Gross margins are not a relevant metric for a financial institution like JPMorgan Chase because banks generate revenue primarily from net interest income and noninterest revenue rather than from the production and sale of physical goods, and therefore do not report a standard 'cost of goods sold' or gross profit line on their income statements.\"\n}",
+    "c8_verifier_meta": {
+      "error": null,
+      "verified": true,
+      "answer_type": "qualitative",
+      "computed_value": null
+    },
+    "oracle_numeric_grade": null,
+    "oracle_answer": "Based on the provided SEC filing excerpts, information regarding JPM's gross margins and their historical consistency is not disclosed."
+  },
+  {
+    "qid": "financebench_id_00299",
+    "question": "Which of JPM's business segments had the lowest net revenue in 2021 Q1?",
+    "gold_answer": "Corporate. Its net revenue was -$473 million.",
+    "gold_pages": [
+      "JPMORGAN_2021Q1_10Q:p18"
+    ],
+    "c8_ret_top5": [
+      "JPMORGAN_2021Q1_10Q:p159",
+      "JPMORGAN_2021Q1_10Q:p8",
+      "JPMORGAN_2021Q1_10Q:p17",
+      "JPMORGAN_2021Q1_10Q:p18",
+      "JPMORGAN_2021Q1_10Q:p27"
+    ],
+    "c8_recall_at_5": true,
+    "c8_numeric_grade": true,
+    "c8_abstained": false,
+    "c8_answer": "The Corporate segment had the lowest net revenue in 2021 Q1, reporting a net loss (total net revenue of -$473 million).",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"qualitative\",\n  \"operands\": [],\n  \"expression\": \"\",\n  \"unit\": \"\",\n  \"rounding_decimals\": 2,\n  \"prose_answer\": \"The Corporate segment had the lowest net revenue in 2021 Q1, reporting a net loss (total net revenue of -$473 million).\"\n}",
+    "c8_verifier_meta": {
+      "error": null,
+      "verified": true,
+      "answer_type": "qualitative",
+      "computed_value": null
+    },
+    "oracle_numeric_grade": true,
+    "oracle_answer": "Based on the provided SEC filing excerpt for the three months ended March 31, 2021, the business segment with the lowest total net revenue is **Corporate**, with total net revenue of **$(473) million** (negative 473 million dollars)."
+  },
+  {
+    "qid": "financebench_id_00394",
+    "question": "In 2022 Q2, which of JPM's business segments had the highest net income?",
+    "gold_answer": "Corporate & Investment Bank. Its net income was $3725 million.",
+    "gold_pages": [
+      "JPMORGAN_2022Q2_10Q:p20"
+    ],
+    "c8_ret_top5": [
+      "JPMORGAN_2022Q2_10Q:p176",
+      "JPMORGAN_2022Q2_10Q:p19",
+      "JPMORGAN_2022Q2_10Q:p6",
+      "JPMORGAN_2022Q2_10Q:p10",
+      "JPMORGAN_2022Q2_10Q:p9"
+    ],
+    "c8_recall_at_5": false,
+    "c8_numeric_grade": false,
+    "c8_abstained": false,
+    "c8_answer": "Consumer & Community Banking (CCB) had the highest net income in 2022 Q2 with $2,012 million.",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"qualitative\",\n  \"operands\": [],\n  \"expression\": \"\",\n  \"unit\": \"\",\n  \"rounding_decimals\": 2,\n  \"prose_answer\": \"Consumer & Community Banking (CCB) had the highest net income in 2022 Q2 with $2,012 million.\"\n}",
+    "c8_verifier_meta": {
+      "error": null,
+      "verified": true,
+      "answer_type": "qualitative",
+      "computed_value": null
+    },
+    "oracle_numeric_grade": true,
+    "oracle_answer": "Based on the provided SEC filing excerpt for the three months ended June 30, 2022, the business segment with the highest net income was the **Corporate & Investment Bank**, with a net income of **$3,725 million**."
+  },
+  {
+    "qid": "financebench_id_00464",
+    "question": "Is Boeing's business subject to cyclicality?",
+    "gold_answer": "Yes, Boeing's business is subject to cyclicality due to its exposure to the airline industry which is a cyclical industry.",
+    "gold_pages": [
+      "BOEING_2022_10K:p7"
+    ],
+    "c8_ret_top5": [
+      "BOEING_2018_10K:p6",
+      "BOEING_2022_10K:p7",
+      "BOEING_2018_10K:p12",
+      "BOEING_2018_10K:p2",
+      "BOEING_2018_10K:p11"
+    ],
+    "c8_recall_at_5": true,
+    "c8_numeric_grade": null,
+    "c8_abstained": false,
+    "c8_answer": "Yes, Boeing's business is subject to cyclicality. According to the filings, 'Traditionally, the airline industry has been cyclical and very competitive and has experienced significant profit swings and constant challenges to be more cost competitive.'",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"qualitative\",\n  \"operands\": [],\n  \"expression\": \"\",\n  \"unit\": \"\",\n  \"rounding_decimals\": 2,\n  \"prose_answer\": \"Yes, Boeing's business is subject to cyclicality. According to the filings, 'Traditionally, the airline industry has been cyclical and very competitive and has experienced significant profit swings and constant challenges to be more cost competitive.'\"\n}",
+    "c8_verifier_meta": {
+      "error": null,
+      "verified": true,
+      "answer_type": "qualitative",
+      "computed_value": null
+    },
+    "oracle_numeric_grade": null,
+    "oracle_answer": "Based on the provided excerpts, yes, Boeing's business is subject to cyclicality. The filing states: \"Historically, the airline industry has been cyclical and very competitive and has experienced significant profit swings and constant challenges to be more cost competitive.\""
+  },
+  {
+    "qid": "financebench_id_00494",
+    "question": "What production rate changes is Boeing forecasting for FY2023?",
+    "gold_answer": "Boeing forecasts an increase in the production rates for the 737, 777X and 787 aircrafts in 2023.",
+    "gold_pages": [
+      "BOEING_2022_10K:p8"
+    ],
+    "c8_ret_top5": [
+      "BOEING_2022_10K:p8",
+      "BOEING_2022_10K:p34",
+      "BOEING_2022_10K:p36",
+      "BOEING_2022_10K:p35",
+      "BOEING_2022_10K:p80"
+    ],
+    "c8_recall_at_5": true,
+    "c8_numeric_grade": true,
+    "c8_abstained": false,
+    "c8_answer": "For FY2023, Boeing expects to gradually increase 787 production to 5 per month, resume 777X production in 2023, and gradually increase 737 production rates based on market demand and supply chain capacity.",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"qualitative\",\n  \"operands\": [],\n  \"expression\": \"\",\n  \"unit\": \"\",\n  \"rounding_decimals\": 2,\n  \"prose_answer\": \"For FY2023, Boeing expects to gradually increase 787 production to 5 per month, resume 777X production in 2023, and gradually increase 737 production rates based on market demand and supply chain capacity.\"\n}",
+    "c8_verifier_meta": {
+      "error": null,
+      "verified": true,
+      "answer_type": "qualitative",
+      "computed_value": null
+    },
+    "oracle_numeric_grade": true,
+    "oracle_answer": "Based on the provided excerpts, Boeing is forecasting the following production rate changes in 2023:\n\n* **787 program:** Expects to gradually increase production to **5 per month** in 2023 (from currently producing at low rates).\n* **777X program:** Production is currently paused and is expected to "
+  },
+  {
+    "qid": "financebench_id_00517",
+    "question": "Are there any product categories / service categories that represent more than 20% of Boeing's revenue for FY2022?",
+    "gold_answer": "Yes. Boeing has product and service categories that represent more than 20% of Boeing's revenue for FY2022. These categories are Commercial Airplanes which comprises 39% of total revenue, Defence which comprises 35% of total revenue and Services which comprises 26% of total revenue.",
+    "gold_pages": [
+      "BOEING_2022_10K:p61"
+    ],
+    "c8_ret_top5": [
+      "BOEING_2022_10K:p64",
+      "BOEING_2022_10K:p115",
+      "BOEING_2022_10K:p11",
+      "BOEING_2022_10K:p82",
+      "BOEING_2022_10K:p39"
+    ],
+    "c8_recall_at_5": false,
+    "c8_numeric_grade": true,
+    "c8_abstained": false,
+    "c8_answer": "Yes. For FY2022, Commercial Airplanes revenue was $25,867 million (38.8% of total revenues of $66,608 million), Defense, Space & Security revenue was $23,162 million (34.8%), and Global Services revenue was $17,611 million (26.4%), each representing more than 20% of Boeing's total revenue.",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"qualitative\",\n  \"operands\": [],\n  \"expression\": \"\",\n  \"unit\": \"\",\n  \"rounding_decimals\": 2,\n  \"prose_answer\": \"Yes. For FY2022, Commercial Airplanes revenue was $25,867 million (38.8% of total revenues of $66,608 million), Defense, Space & Security revenue was $23,162 million (34.8%), and Global Services revenue was $17,611 million (26.4%), each representing more than 20% of Boeing's total revenue.\"\n}",
+    "c8_verifier_meta": {
+      "error": null,
+      "verified": true,
+      "answer_type": "qualitative",
+      "computed_value": null
+    },
+    "oracle_numeric_grade": true,
+    "oracle_answer": "Based on the provided excerpts for the year ended December 31, 2022, Boeing's total revenue was $66,608 million. \n\nThe product/service categories and their percentages of total revenue for FY2022 are:\n* **Commercial Airplanes:** $25,867 million, which is approximately **38.8%** of total revenue.\n* *"
+  },
+  {
+    "qid": "financebench_id_00521",
+    "question": "What are major acquisitions that Ulta Beauty has done in FY2023 and FY2022?",
+    "gold_answer": "Ulta Beauty did not make any acquisitions in FY2023 and FY2022.",
+    "gold_pages": [
+      "ULTABEAUTY_2023_10K:p56"
+    ],
+    "c8_ret_top5": [
+      "ULTABEAUTY_2023_10K:p6",
+      "ULTABEAUTY_2023_10K:p11",
+      "ULTABEAUTY_2023_10K:p8",
+      "ULTABEAUTY_2023_10K:p58",
+      "ULTABEAUTY_2023Q4_EARNINGS:p0"
+    ],
+    "c8_recall_at_5": false,
+    "c8_numeric_grade": null,
+    "c8_abstained": false,
+    "c8_answer": "As shown in the goodwill note (Note 7) of the financial statements for fiscal 2022 and 2021, acquisitions were 0 (the ending balance of goodwill remained at $10,870 thousand with no acquisitions recorded). The provided excerpts do not mention any major acquisitions for FY2023 or FY2022.",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"qualitative\",\n  \"operands\": [],\n  \"expression\": \"\",\n  \"unit\": \"\",\n  \"rounding_decimals\": 2,\n  \"prose_answer\": \"As shown in the goodwill note (Note 7) of the financial statements for fiscal 2022 and 2021, acquisitions were 0 (the ending balance of goodwill remained at $10,870 thousand with no acquisitions recorded). The provided excerpts do not mention any major acquisitions for FY2023 or FY2022.\"\n}",
+    "c8_verifier_meta": {
+      "error": null,
+      "verified": true,
+      "answer_type": "qualitative",
+      "computed_value": null
+    },
+    "oracle_numeric_grade": null,
+    "oracle_answer": "Based on the provided Consolidated Statements of Cash Flows, acquisitions are listed under investing activities as follows:\n* For the fiscal year ended January 28, 2023 (FY2022): Acquisitions, net of cash acquired was $0 (disclosed as \"$\u2014\").\n* For the fiscal year ended January 27, 2023 (FY2023): Acq"
+  },
+  {
+    "qid": "financebench_id_00540",
+    "question": "Roughly how many times has AES Corporation sold its inventory in FY2022? Calculate inventory turnover ratio for the FY2022; if conventional inventory management is not meaningful for the company then state that and explain why.",
+    "gold_answer": "AES has converted inventory 9.5 times in FY 2022.",
+    "gold_pages": [
+      "AES_2022_10K:p129",
+      "AES_2022_10K:p131"
+    ],
+    "c8_ret_top5": [
+      "AES_2022_10K:p129",
+      "AES_2022_10K:p139",
+      "AES_2022_10K:p148",
+      "AES_2022_10K:p83",
+      "AES_2022_10K:p131"
+    ],
+    "c8_recall_at_5": true,
+    "c8_numeric_grade": false,
+    "c8_abstained": false,
+    "c8_answer": "12.14 times (The inventory turnover ratio for FY2022 is approximately 12.10 times, calculated as total cost of sales divided by average inventory.)",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"computed\",\n  \"operands\": [\n    {\n      \"name\": \"total_cost_of_sales\",\n      \"value\": 10069.0,\n      \"chunk_id\": 42578,\n      \"quote\": \"(10,069)\"\n    },\n    {\n      \"name\": \"inventory_2022\",\n      \"value\": 1055.0,\n      \"chunk_id\": 42574,\n      \"quote\": \"1,055\"\n    },\n    {\n      \"name\": \"inventory_2021\",\n      \"value\": 604.0,\n      \"chunk_id\": 42574,\n      \"quote\": \"604\"\n    }\n  ],\n  \"expression\": \"total_cost_of_sales / ((inventory_2022 + inventory_2021) / 2)\",\n  \"unit\": \"times\",\n  \"rounding_decimals\": 2,\n  \"prose_answer\": \"The inventory turnover ratio for FY2022 is approximately 12.10 times, calculated as total cost of sales divided by average inventory.\"\n}",
+    "c8_verifier_meta": {
+      "error": null,
+      "verified": true,
+      "answer_type": "computed",
+      "computed_value": 12.138638
+    },
+    "oracle_numeric_grade": false,
+    "oracle_answer": "Based on the provided SEC filing excerpts, the inventory turnover ratio for FY2022 is not disclosed, nor is there sufficient information provided in the context to calculate it in a meaningful way (such as the cost of sales broken down specifically for inventory or average inventory over multiple pe"
+  },
+  {
+    "qid": "financebench_id_00585",
+    "question": "How does Boeing's effective tax rate in FY2022 compare to FY2021?",
+    "gold_answer": "Effective tax rate in FY2022 was 0.62%, compared to  -14.76% in FY2021.",
+    "gold_pages": [
+      "BOEING_2022_10K:p54"
+    ],
+    "c8_ret_top5": [
+      "BOEING_2022_10K:p54",
+      "BOEING_2022_10K:p55",
+      "BOEING_2022_10K:p76",
+      "BOEING_2022_10K:p77",
+      "BOEING_2022_10K:p78"
+    ],
+    "c8_recall_at_5": true,
+    "c8_numeric_grade": false,
+    "c8_abstained": true,
+    "c8_answer": "The requested figure could not be verified (ast_error:Disallowed AST node: Tuple) and is not disclosed in the provided context.",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"computed\",\n  \"operands\": [\n    {\n      \"name\": \"income_tax_expense_2022\",\n      \"value\": 31.0,\n      \"chunk_id\": 50598,\n      \"quote\": \"Income tax (expense)/benefit | (31)\"\n    },\n    {\n      \"name\": \"loss_before_income_taxes_2022\",\n      \"value\": -5022.0,\n      \"chunk_id\": 50598,\n      \"quote\": \"Loss before income taxes | (5,022)\"\n    },\n    {\n      \"name\": \"income_tax_expense_2021\",\n      \"value\": -743.0,\n      \"chunk_id\": 50598,\n      \"quote\": \"Income tax (expense)/benefit | 743\"\n    },\n    {\n      \"name\": \"loss_before_income_taxes_2021\",\n      \"value\": -5033.0,\n      \"chunk_id\": 50598,\n      \"quote\": \"Loss before income taxes | (5,033)\"\n    }\n  ],\n  \"expression\": \"((income_tax_expense_2022 / loss_before_income_taxes_2022) * 100, (income_tax_expense_2021 / loss_before_income_taxes_2021) * 100)\",\n  \"unit\": \"%\",\n  \"rounding_decimals\": 2,\n  \"prose_answer\": \"In FY2022, Boeing's effective tax rate was -0.62% (income tax expense of $31 million on a loss before taxes of $5,022 million). In FY2021, the effective tax rate was 14.76% (income tax benefit of $743 million on a loss before taxes of $5,033 million).\"\n}",
+    "c8_verifier_meta": {
+      "error": "ast_error:Disallowed AST node: Tuple",
+      "verified": false,
+      "answer_type": "computed",
+      "computed_value": null
+    },
+    "oracle_numeric_grade": false,
+    "oracle_answer": "Based on the provided excerpts from the Consolidated Statements of Operations, the income tax (expense)/benefit and loss before income taxes are as follows:\n\n* **For the year ended December 31, 2022:** Loss before income taxes was $5,022 million, and Income tax expense was $31 million.\n* **For the y"
+  },
+  {
+    "qid": "financebench_id_00601",
+    "question": "What drove the reduction in SG&A expense as a percent of net sales in FY2023?",
+    "gold_answer": "Lower marketing expenses and leverage of incentive compensation due to higher sales. The answer here assumes FY2023 refers to the 12 months ended on January 28, 2023 (although the company refers to this period as its fiscal 2022.",
+    "gold_pages": [
+      "ULTABEAUTY_2023Q4_EARNINGS:p1"
+    ],
+    "c8_ret_top5": [
+      "3M_2023Q2_10Q:p62",
+      "3M_2022_10K:p26",
+      "GENERALMILLS_2022_10K:p18",
+      "BESTBUY_2017_10K:p31",
+      "AMCOR_2023_10K:p32"
+    ],
+    "c8_recall_at_5": false,
+    "c8_numeric_grade": null,
+    "c8_abstained": false,
+    "c8_answer": "For Amcor in FY2023, SG&A expenses as a percentage of net sales decreased to (8.5)% from (8.8)% in FY2022, and the decrease in SG&A dollars was primarily driven by exchange rate movements.",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"qualitative\",\n  \"operands\": [],\n  \"expression\": \"\",\n  \"unit\": \"\",\n  \"rounding_decimals\": 2,\n  \"prose_answer\": \"For Amcor in FY2023, SG&A expenses as a percentage of net sales decreased to (8.5)% from (8.8)% in FY2022, and the decrease in SG&A dollars was primarily driven by exchange rate movements.\"\n}",
+    "c8_verifier_meta": {
+      "error": null,
+      "verified": true,
+      "answer_type": "qualitative",
+      "computed_value": null
+    },
+    "oracle_numeric_grade": null,
+    "oracle_answer": "Based on the provided excerpts, the excerpts cover the fourth quarter of fiscal 2021, the fourth quarter of fiscal 2022, and the full year of fiscal 2022. The provided text does not contain information regarding fiscal year 2023 (FY2023). Therefore, the drivers for the reduction in SG&A expense as a"
+  },
+  {
+    "qid": "financebench_id_00603",
+    "question": "What drove the increase in Ulta Beauty's merchandise inventories balance at end of FY2023?",
+    "gold_answer": "Increase in Merchandise inventories balance was driven by the opening of 47 new stores. The answer here assumes FY2023 refers to the 12 months ended on January 28, 2023 (although the company refers to this period as its fiscal 2022.",
+    "gold_pages": [
+      "ULTABEAUTY_2023Q4_EARNINGS:p2"
+    ],
+    "c8_ret_top5": [
+      "ULTABEAUTY_2023Q4_EARNINGS:p2",
+      "ULTABEAUTY_2023_10K:p53",
+      "ULTABEAUTY_2023_10K:p40",
+      "ULTABEAUTY_2023Q4_EARNINGS:p6",
+      "ULTABEAUTY_2023_10K:p10"
+    ],
+    "c8_recall_at_5": true,
+    "c8_numeric_grade": true,
+    "c8_abstained": false,
+    "c8_answer": "Merchandise inventories, net increased due to $54 million from the addition of 47 new stores opened since January 29, 2022, a $25 million increase from new key brand launches, and a $25 million increase primarily due to inventory cost increases.",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"qualitative\",\n  \"operands\": [],\n  \"expression\": \"\",\n  \"unit\": \"\",\n  \"rounding_decimals\": 2,\n  \"prose_answer\": \"Merchandise inventories, net increased due to $54 million from the addition of 47 new stores opened since January 29, 2022, a $25 million increase from new key brand launches, and a $25 million increase primarily due to inventory cost increases.\"\n}",
+    "c8_verifier_meta": {
+      "error": null,
+      "verified": true,
+      "answer_type": "qualitative",
+      "computed_value": null
+    },
+    "oracle_numeric_grade": false,
+    "oracle_answer": "Based on the provided excerpts, the reasons for the increase in merchandise inventories are only disclosed for the end of the **fourth quarter of fiscal 2022** (compared to the fourth quarter of fiscal 2021). \n\nFor the fourth quarter of fiscal 2022, the $104.2 million increase was primarily due to:\n"
+  },
+  {
+    "qid": "financebench_id_00605",
+    "question": "What percent of Ulta Beauty's total spend on stock repurchases for FY 2023 occurred in Q4 of FY2023?",
+    "gold_answer": "36%. The answer here assumes FY2023 refers to the 12 months ended on January 28, 2023 (although the company refers to this period as its fiscal 2022.",
+    "gold_pages": [
+      "ULTABEAUTY_2023Q4_EARNINGS:p2"
+    ],
+    "c8_ret_top5": [
+      "ULTABEAUTY_2023Q4_EARNINGS:p7",
+      "ULTABEAUTY_2023Q4_EARNINGS:p2",
+      "ULTABEAUTY_2023Q4_EARNINGS:p3",
+      "ULTABEAUTY_2023Q4_EARNINGS:p0",
+      "ULTABEAUTY_2023Q4_EARNINGS:p6"
+    ],
+    "c8_recall_at_5": true,
+    "c8_numeric_grade": false,
+    "c8_abstained": true,
+    "c8_answer": "The required figures could not be verified in the provided excerpts (not disclosed).",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"computed\",\n  \"operands\": [\n    {\n      \"name\": \"fy_repurchase_of_common_shares\",\n      \"value\": 900033.0,\n      \"chunk_id\": 71899,\n      \"quote\": \"Repurchase of common shares | (900,033)\"\n    },\n    {\n      \"name\": \"q4_repurchase_cost\",\n      \"value\": 328100.0,\n      \"chunk_id\": 71887,\n      \"quote\": \"During the fourth quarter of fiscal 2022, the Company repurchased 722,457 shares of its common stock at a cost of $328.1 million.\"\n    }\n  ],\n  \"expression\": \"(q4_repurchase_cost * 1000 / fy_repurchase_of_common_shares) * 100\",\n  \"unit\": \"%\",\n  \"rounding_decimals\": 2,\n  \"prose_answer\": \"In fiscal 2022 (referred to as FY 2023 in the question context), total common share repurchases were $900,033 thousand ($900.0 million), and repurchases in the fourth quarter were $328.1 million ($328,100 thousand), representing approximately 36.45% of the full year total.\"\n}",
+    "c8_verifier_meta": {
+      "error": "ungrounded_operand:q4_repurchase_cost=328100.0",
+      "verified": false,
+      "answer_type": "computed",
+      "computed_value": null
+    },
+    "oracle_numeric_grade": false,
+    "oracle_answer": "Based on the provided excerpts, the exact percentage or amount of Ulta Beauty's total spend on stock repurchases for Q4 of FY2023 is not disclosed. (The excerpts only mention the planned share repurchases of approximately $900 million for fiscal 2023 and the actual share repurchases for fiscal 2022 "
+  },
+  {
+    "qid": "financebench_id_00606",
+    "question": "Did Ulta Beauty's wages expense as a percent of net sales increase or decrease in FY2023?",
+    "gold_answer": "Wages expense as a percent of net sales increased in FY2023. The answer here assumes FY2023 refers to the 12 months ended on January 28, 2023 (although the company refers to this period as its fiscal 2022.",
+    "gold_pages": [
+      "ULTABEAUTY_2023Q4_EARNINGS:p1"
+    ],
+    "c8_ret_top5": [
+      "ULTABEAUTY_2023Q4_EARNINGS:p1",
+      "ULTABEAUTY_2023_10K:p38",
+      "ULTABEAUTY_2023_10K:p37",
+      "ULTABEAUTY_2023_10K:p39",
+      "ULTABEAUTY_2023Q4_EARNINGS:p0"
+    ],
+    "c8_recall_at_5": true,
+    "c8_numeric_grade": null,
+    "c8_abstained": true,
+    "c8_answer": "Ulta Beauty's wages expense as a percent of net sales in FY2023 is not disclosed in the provided context.",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"abstain\",\n  \"operands\": [],\n  \"expression\": \"\",\n  \"unit\": \"\",\n  \"rounding_decimals\": 2,\n  \"prose_answer\": \"Ulta Beauty's wages expense as a percent of net sales in FY2023 is not disclosed in the provided context.\"\n}",
+    "c8_verifier_meta": {
+      "error": null,
+      "verified": true,
+      "answer_type": "abstain",
+      "computed_value": null
+    },
+    "oracle_numeric_grade": null,
+    "oracle_answer": "Based on the provided SEC filing excerpts, there is no mention of Ulta Beauty's wages expense as a percent of net sales for FY2023. The excerpts only provide financial results for the fourth quarter of fiscal 2022 and the full year of fiscal 2022. Therefore, this information is not disclosed in the "
+  },
+  {
+    "qid": "financebench_id_00651",
+    "question": "Is growth in JnJ's adjusted EPS expected to accelerate in FY2023?",
+    "gold_answer": "No, rate of growth in adjusted EPS is expected to decelerate slightly from 3.6% in FY2022 to 3.5% in FY2023.",
+    "gold_pages": [
+      "JOHNSON_JOHNSON_2022Q4_EARNINGS:p0"
+    ],
+    "c8_ret_top5": [
+      "JOHNSON_JOHNSON_2022Q4_EARNINGS:p0",
+      "JOHNSON_JOHNSON_2023Q2_EARNINGS:p0",
+      "JOHNSON_JOHNSON_2023Q2_EARNINGS:p6",
+      "JOHNSON_JOHNSON_2022Q4_EARNINGS:p4",
+      "JOHNSON_JOHNSON_2022Q4_EARNINGS:p6"
+    ],
+    "c8_recall_at_5": true,
+    "c8_numeric_grade": true,
+    "c8_abstained": false,
+    "c8_answer": "Yes, Johnson & Johnson's adjusted EPS growth is expected to accelerate in FY2023. In FY2022, adjusted EPS increased by 3.6% (as reported in the 2022 earnings release), whereas the updated 2023 guidance expects adjusted operational EPS growth of 11.5% at the mid-point (or adjusted reported EPS growth of 12.5% at the mid-point following the Kenvue separation).",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"qualitative\",\n  \"operands\": [],\n  \"expression\": \"\",\n  \"unit\": \"\",\n  \"rounding_decimals\": 2,\n  \"prose_answer\": \"Yes, Johnson & Johnson's adjusted EPS growth is expected to accelerate in FY2023. In FY2022, adjusted EPS increased by 3.6% (as reported in the 2022 earnings release), whereas the updated 2023 guidance expects adjusted operational EPS growth of 11.5% at the mid-point (or adjusted reported EPS growth of 12.5% at the mid-point following the Kenvue separation).\"\n}",
+    "c8_verifier_meta": {
+      "error": null,
+      "verified": true,
+      "answer_type": "qualitative",
+      "computed_value": null
+    },
+    "oracle_numeric_grade": true,
+    "oracle_answer": "Based on the provided excerpts, Johnson & Johnson guides 2023 adjusted operational EPS of $10.50, reflecting a growth of 3.5%*. \n\nFor the full year 2022, the adjusted EPS increased by 3.6%*. \n\nComparing the full-year 2022 adjusted EPS growth of 3.6%* to the guided 2023 adjusted operational EPS growt"
+  },
+  {
+    "qid": "financebench_id_00669",
+    "question": "What drove gross margin change as of FY2022 for JnJ? If gross margin is not a useful metric for a company like this, then please state that and explain why.",
+    "gold_answer": "For FY22, JnJ had changes in gross margin due to: One-time COVID-19 vaccine manufacturing exit related costs, Currency impacts in the Pharmaceutical segment, Commodity inflation in the MedTech and Consumer Health segments, partially offset by Supply chain benefits in the Consumer Health segment.",
+    "gold_pages": [
+      "JOHNSON_JOHNSON_2022_10K:p33"
+    ],
+    "c8_ret_top5": [
+      "JOHNSON_JOHNSON_2022_10K:p12",
+      "JOHNSON_JOHNSON_2022Q4_EARNINGS:p6",
+      "JOHNSON_JOHNSON_2023Q2_EARNINGS:p6",
+      "BOEING_2022_10K:p49",
+      "JOHNSON_JOHNSON_2022Q4_EARNINGS:p4"
+    ],
+    "c8_recall_at_5": false,
+    "c8_numeric_grade": false,
+    "c8_abstained": false,
+    "c8_answer": "The provided excerpts for Johnson & Johnson (JnJ) do not contain information discussing the drivers of the company's gross margin change as of FY2022.",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"qualitative\",\n  \"operands\": [],\n  \"expression\": \"\",\n  \"unit\": \"\",\n  \"rounding_decimals\": 2,\n  \"prose_answer\": \"The provided excerpts for Johnson & Johnson (JnJ) do not contain information discussing the drivers of the company's gross margin change as of FY2022.\"\n}",
+    "c8_verifier_meta": {
+      "error": null,
+      "verified": true,
+      "answer_type": "qualitative",
+      "computed_value": null
+    },
+    "oracle_numeric_grade": true,
+    "oracle_answer": "Based on the provided excerpts, the cost of products sold increased as a percent of sales driven by:\n* One-time COVID-19 vaccine manufacturing exit related costs\n* Currency impacts in the Pharmaceutical segment\n* Commodity inflation in the MedTech and Consumer Health segments\n\nThese increases were p"
+  },
+  {
+    "qid": "financebench_id_00678",
+    "question": "Does Boeing have an improving gross margin profile as of FY2022? If gross margin is not a useful metric for a company like this, then state that and explain why.",
+    "gold_answer": "Yes. Boeing has an improving gross margin profile as of FY2022. Gross profit improved from $3,017 million in FY2021 to $3,502 million in FY2022. Gross margin % improved from 4.8% in FY2021 to 5.3% in FY2022.",
+    "gold_pages": [
+      "BOEING_2022_10K:p54"
+    ],
+    "c8_ret_top5": [
+      "BOEING_2022_10K:p49",
+      "BOEING_2022_10K:p50",
+      "BOEING_2022_10K:p34",
+      "BOEING_2022_10K:p33",
+      "BOEING_2022_10K:p46"
+    ],
+    "c8_recall_at_5": false,
+    "c8_numeric_grade": false,
+    "c8_abstained": false,
+    "c8_answer": "Boeing's commercial airplane programs such as the 767, 777X, and 787 operate with near break-even or single-digit margins, and the company relies on program accounting where profitability is subject to significant risks including production disruptions, cost estimates, and certification schedules. Furthermore, Boeing highlights GAAP loss from operations and non-GAAP core operating losses, noting negative operating margins (e.g., -5.3% GAAP operating margin in 2022).",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"qualitative\",\n  \"operands\": [],\n  \"expression\": \"\",\n  \"unit\": \"\",\n  \"rounding_decimals\": 2,\n  \"prose_answer\": \"Boeing's commercial airplane programs such as the 767, 777X, and 787 operate with near break-even or single-digit margins, and the company relies on program accounting where profitability is subject to significant risks including production disruptions, cost estimates, and certification schedules. Furthermore, Boeing highlights GAAP loss from operations and non-GAAP core operating losses, noting negative operating margins (e.g., -5.3% GAAP operating margin in 2022).\"\n}",
+    "c8_verifier_meta": {
+      "error": null,
+      "verified": true,
+      "answer_type": "qualitative",
+      "computed_value": null
+    },
+    "oracle_numeric_grade": false,
+    "oracle_answer": "Based on the provided SEC filing excerpt (Consolidated Statements of Operations):\n\n* **Total revenues** were $66,608 million in 2022, $62,286 million in 2021, and $58,158 million in 2020.\n* **Total costs and expenses** were $63,106 million in 2022, $59,269 million in 2021, and $63,843 million in 202"
+  },
+  {
+    "qid": "financebench_id_00711",
+    "question": "Roughly how many times has JnJ sold its inventory in FY2022? Calculate inventory turnover ratio for FY2022; if conventional inventory management is not meaningful for the company then state that and explain why.",
+    "gold_answer": "JnJ sold its inventory 2.7 times in FY2022.",
+    "gold_pages": [
+      "JOHNSON_JOHNSON_2022_10K:p45",
+      "JOHNSON_JOHNSON_2022_10K:p46"
+    ],
+    "c8_ret_top5": [
+      "JOHNSON_JOHNSON_2022_10K:p57",
+      "CVSHEALTH_2022_10K:p98",
+      "JOHNSON_JOHNSON_2022Q4_EARNINGS:p19",
+      "CVSHEALTH_2018_10K:p290",
+      "JOHNSON_JOHNSON_2022_10K:p27"
+    ],
+    "c8_recall_at_5": false,
+    "c8_numeric_grade": false,
+    "c8_abstained": true,
+    "c8_answer": "Cost of goods sold for FY2022 is not disclosed in the provided excerpts, so the inventory turnover ratio cannot be calculated.",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"abstain\",\n  \"operands\": [],\n  \"expression\": \"\",\n  \"unit\": \"times\",\n  \"rounding_decimals\": 2,\n  \"prose_answer\": \"Cost of goods sold for FY2022 is not disclosed in the provided excerpts, so the inventory turnover ratio cannot be calculated.\"\n}",
+    "c8_verifier_meta": {
+      "error": null,
+      "verified": true,
+      "answer_type": "abstain",
+      "computed_value": null
+    },
+    "oracle_numeric_grade": true,
+    "oracle_answer": "Based on the provided excerpts, the inventory turnover ratio for FY2022 is not explicitly calculated, but the necessary figures are provided:\n\n* **Cost of products sold for 2022:** $31,089 million\n* **Inventories at January 1, 2023:** $12,483 million\n* **Inventories at January 2, 2022 (beginning inv"
+  },
+  {
+    "qid": "financebench_id_00746",
+    "question": "Which debt securities are registered to trade on a national securities exchange under Ulta Beauty's name as of FY2023?",
+    "gold_answer": "There are none",
+    "gold_pages": [
+      "ULTABEAUTY_2023_10K:p0"
+    ],
+    "c8_ret_top5": [
+      "ULTABEAUTY_2023_10K:p0",
+      "ULTABEAUTY_2023_10K:p102",
+      "ULTABEAUTY_2023_10K:p101",
+      "ULTABEAUTY_2023_10K:p104",
+      "ULTABEAUTY_2023_10K:p103"
+    ],
+    "c8_recall_at_5": true,
+    "c8_numeric_grade": null,
+    "c8_abstained": false,
+    "c8_answer": "Based on Ulta Beauty's Form 10-K for FY2023, only common stock, par value $0.01 per share (trading symbol: ULTA), is registered to trade on a national securities exchange (The NASDAQ Global Select Market). There are no debt securities registered pursuant to Section 12(b) of the Act.",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"qualitative\",\n  \"operands\": [],\n  \"expression\": \"\",\n  \"unit\": \"\",\n  \"rounding_decimals\": 2,\n  \"prose_answer\": \"Based on Ulta Beauty's Form 10-K for FY2023, only common stock, par value $0.01 per share (trading symbol: ULTA), is registered to trade on a national securities exchange (The NASDAQ Global Select Market). There are no debt securities registered pursuant to Section 12(b) of the Act.\"\n}",
+    "c8_verifier_meta": {
+      "error": null,
+      "verified": true,
+      "answer_type": "qualitative",
+      "computed_value": null
+    },
+    "oracle_numeric_grade": null,
+    "oracle_answer": "Based on the provided SEC filing excerpts, the securities registered pursuant to Section 12(b) of the Act are **Common stock, par value $0.01 per share** (Trading symbol: ULTA, registered on The NASDAQ Global Select Market). \n\nDebt securities registered under Ulta Beauty's name are not disclosed in "
+  },
+  {
+    "qid": "financebench_id_00790",
+    "question": "Is CVS Health a capital-intensive business based on FY2022 data?",
+    "gold_answer": "Yes, CVS Health requires an extensive asset base to operate, which is evident from its ROA of only 1.82% in 2022 and 3.39% in 2021, though it should be noted that a significant portion of this asset base is goodwill, and CVS's fixed assets/total assets ratio is on the lower side of 5.6%.",
+    "gold_pages": [
+      "CVSHEALTH_2022_10K:p107",
+      "CVSHEALTH_2022_10K:p109"
+    ],
+    "c8_ret_top5": [
+      "CVSHEALTH_2022_10K:p92",
+      "CVSHEALTH_2022_10K:p167",
+      "CVSHEALTH_2022_10K:p113",
+      "CVSHEALTH_2022_10K:p3",
+      "CVSHEALTH_2022_10K:p181"
+    ],
+    "c8_recall_at_5": false,
+    "c8_numeric_grade": false,
+    "c8_abstained": false,
+    "c8_answer": "CVS Health operates an integrated health care model with substantial assets (total assets of $228,275 million as of December 31, 2022) including significant property and equipment ($12,873 million), goodwill ($78,150 million), and intangible assets ($24,754 million), along with extensive retail and operational infrastructure, indicating significant capital deployment.",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"qualitative\",\n  \"operands\": [],\n  \"expression\": \"\",\n  \"unit\": \"\",\n  \"rounding_decimals\": 2,\n  \"prose_answer\": \"CVS Health operates an integrated health care model with substantial assets (total assets of $228,275 million as of December 31, 2022) including significant property and equipment ($12,873 million), goodwill ($78,150 million), and intangible assets ($24,754 million), along with extensive retail and operational infrastructure, indicating significant capital deployment.\"\n}",
+    "c8_verifier_meta": {
+      "error": null,
+      "verified": true,
+      "answer_type": "qualitative",
+      "computed_value": null
+    },
+    "oracle_numeric_grade": false,
+    "oracle_answer": "Based on the provided SEC filing excerpts, there is no mention or disclosure regarding whether CVS Health is considered a \"capital-intensive business.\""
+  },
+  {
+    "qid": "financebench_id_00956",
+    "question": "Are JnJ's FY2022 financials that of a high growth company?",
+    "gold_answer": "No, JnJ's FY2022 financials are not of a high growth company as sales grew by 1.3% in FY2022.",
+    "gold_pages": [
+      "JOHNSON_JOHNSON_2022_10K:p27"
+    ],
+    "c8_ret_top5": [
+      "JOHNSON_JOHNSON_2022Q4_EARNINGS:p6",
+      "JOHNSON_JOHNSON_2022_10K:p12",
+      "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30:p7",
+      "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30:p0",
+      "JOHNSON_JOHNSON_2023Q2_EARNINGS:p0"
+    ],
+    "c8_recall_at_5": false,
+    "c8_numeric_grade": false,
+    "c8_abstained": false,
+    "c8_answer": "Johnson & Johnson's FY2022 full-year results reflect stable performance amidst macroeconomic challenges, with earnings per share decreasing 13.8% to $6.73 and adjusted EPS increasing by 3.6% to $10.15, indicating steady rather than high growth.",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"qualitative\",\n  \"operands\": [],\n  \"expression\": \"\",\n  \"unit\": \"\",\n  \"rounding_decimals\": 2,\n  \"prose_answer\": \"Johnson & Johnson's FY2022 full-year results reflect stable performance amidst macroeconomic challenges, with earnings per share decreasing 13.8% to $6.73 and adjusted EPS increasing by 3.6% to $10.15, indicating steady rather than high growth.\"\n}",
+    "c8_verifier_meta": {
+      "error": null,
+      "verified": true,
+      "answer_type": "qualitative",
+      "computed_value": null
+    },
+    "oracle_numeric_grade": true,
+    "oracle_answer": "Based on the provided SEC filing excerpt, in 2022, worldwide sales increased by 1.3% to $94.9 billion (compared to an increase of 13.6% in 2021). The components of this 1.3% total change in 2022 were:\n- Volume: 6.9%\n- Price: (0.8)%\n- Currency: (4.8)%\n\nU.S. sales increased by 3.0% to $48.6 billion, w"
+  },
+  {
+    "qid": "financebench_id_01091",
+    "question": "Has Boeing reported any materially important ongoing legal battles from FY2022?",
+    "gold_answer": "Yes. Multiple lawsuits have been filed against Boeing resulting from a 2018 Lion Air crash and a 2019 Ethiopian Airlines crash.",
+    "gold_pages": [
+      "BOEING_2022_10K:p112"
+    ],
+    "c8_ret_top5": [
+      "BOEING_2022_10K:p15",
+      "BOEING_2022_10K:p28",
+      "BOEING_2022_10K:p125",
+      "BOEING_2022_10K:p112",
+      "BOEING_2022_10K:p36"
+    ],
+    "c8_recall_at_5": true,
+    "c8_numeric_grade": null,
+    "c8_abstained": false,
+    "c8_answer": "Yes, Boeing reported legal actions arising from the October 29, 2018 accident of Lion Air Flight 610 and the March 10, 2019 accident of Ethiopian Airlines Flight 302, including a 2021 Deferred Prosecution Agreement with the U.S. Department of Justice, a settlement of a shareholder derivative lawsuit yielding $219 million in the second quarter of 2022, and a September 2022 settlement with the SEC resulting in a $200 million earnings charge.",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"qualitative\",\n  \"operands\": [],\n  \"expression\": \"\",\n  \"unit\": \"\",\n  \"rounding_decimals\": 2,\n  \"prose_answer\": \"Yes, Boeing reported legal actions arising from the October 29, 2018 accident of Lion Air Flight 610 and the March 10, 2019 accident of Ethiopian Airlines Flight 302, including a 2021 Deferred Prosecution Agreement with the U.S. Department of Justice, a settlement of a shareholder derivative lawsuit yielding $219 million in the second quarter of 2022, and a September 2022 settlement with the SEC resulting in a $200 million earnings charge.\"\n}",
+    "c8_verifier_meta": {
+      "error": null,
+      "verified": true,
+      "answer_type": "qualitative",
+      "computed_value": null
+    },
+    "oracle_numeric_grade": null,
+    "oracle_answer": "Based on the provided excerpts, Boeing has ongoing legal matters and disputes related to the following:\n\n1. **Lawsuits related to the 737 MAX accidents:** Multiple legal actions have been filed against Boeing as a result of the October 29, 2018 accident of Lion Air Flight 610 and the March 10, 2019 "
+  },
+  {
+    "qid": "financebench_id_01107",
+    "question": "Has CVS Health reported any materially important ongoing legal battles from 2022, 2021 and 2020?",
+    "gold_answer": "Yes, CVS Health has been involved in multiple ongoing legal battles. Some notable legal dispute areas for CVS are: (1) usual and customary pricing litigation: where it's claimed that CVS\u00e2\u0080\u0099s retail pharmacies overcharged for prescription drugs; (2) PBM litigation and investigations: where it's claimed that that rebate agreements between the drug manufacturers and PBMs caused inflated prices for certain drug products; and (3) controlled substances litigation: legal matters around opioids for which CVS has agreed to pay up to $4.3 billion to claimants in remediation and $625 million to attorneys and fees",
+    "gold_pages": [
+      "CVSHEALTH_2022_10K:p172",
+      "CVSHEALTH_2022_10K:p173"
+    ],
+    "c8_ret_top5": [
+      "CVSHEALTH_2022_10K:p174",
+      "CVSHEALTH_2022_10K:p170",
+      "CVSHEALTH_2022_10K:p171",
+      "CVSHEALTH_2022_10K:p47",
+      "CVSHEALTH_2022_10K:p19"
+    ],
+    "c8_recall_at_5": false,
+    "c8_numeric_grade": false,
+    "c8_abstained": false,
+    "c8_answer": "Yes, CVS Health reported various ongoing legal proceedings and investigations, including opioid-related claims and litigation involving governmental entities and tribes (such as pre-tax charges of $5.2 billion and $99 million in 2022, judgments and settlements with states like Florida, Ohio, New Mexico, and West Virginia), as well as routine, regular and special investigations, audits, and reviews by government authorities such as CMS, the DOJ, state Attorneys General, the DEA, and the FTC.",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"qualitative\",\n  \"operands\": [],\n  \"expression\": \"\",\n  \"unit\": \"\",\n  \"rounding_decimals\": 2,\n  \"prose_answer\": \"Yes, CVS Health reported various ongoing legal proceedings and investigations, including opioid-related claims and litigation involving governmental entities and tribes (such as pre-tax charges of $5.2 billion and $99 million in 2022, judgments and settlements with states like Florida, Ohio, New Mexico, and West Virginia), as well as routine, regular and special investigations, audits, and reviews by government authorities such as CMS, the DOJ, state Attorneys General, the DEA, and the FTC.\"\n}",
+    "c8_verifier_meta": {
+      "error": null,
+      "verified": true,
+      "answer_type": "qualitative",
+      "computed_value": null
+    },
+    "oracle_numeric_grade": false,
+    "oracle_answer": "Based on the provided excerpts, CVS Health describes several ongoing legal battles and investigations, including:\n\n* **Usual and Customary Pricing Litigation:** Lawsuits alleging that the Company's retail pharmacies overcharged for prescription drugs by not submitting the correct usual and customary"
+  },
+  {
+    "qid": "financebench_id_01244",
+    "question": "Has CVS Health paid dividends to common shareholders in Q2 of FY2022?",
+    "gold_answer": "Yes, CVS paid a $ 0.55 dividend per share every quarter in FY2022",
+    "gold_pages": [
+      "CVSHEALTH_2022_10K:p67"
+    ],
+    "c8_ret_top5": [
+      "CVSHEALTH_2022_10K:p67",
+      "CVSHEALTH_2022_10K:p91",
+      "CVSHEALTH_2022_10K:p112",
+      "CVSHEALTH_2022_10K:p167",
+      "CVSHEALTH_2022_10K:p192"
+    ],
+    "c8_recall_at_5": true,
+    "c8_numeric_grade": true,
+    "c8_abstained": false,
+    "c8_answer": "Yes, CVS Health paid quarterly cash dividends during 2022 (including Q2), as the company paid cash dividends every quarter and the quarterly cash dividend was $0.55 per share for the full year 2022.",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"qualitative\",\n  \"operands\": [],\n  \"expression\": \"\",\n  \"unit\": \"\",\n  \"rounding_decimals\": 2,\n  \"prose_answer\": \"Yes, CVS Health paid quarterly cash dividends during 2022 (including Q2), as the company paid cash dividends every quarter and the quarterly cash dividend was $0.55 per share for the full year 2022.\"\n}",
+    "c8_verifier_meta": {
+      "error": null,
+      "verified": true,
+      "answer_type": "qualitative",
+      "computed_value": null
+    },
+    "oracle_numeric_grade": true,
+    "oracle_answer": "Based on the provided excerpt, CVS Health paid a quarterly cash dividend of $0.55 per share during 2022. The excerpt states that the company has paid cash dividends every quarter since becoming a public company, but it does not explicitly mention Q2 specifically; however, it confirms quarterly cash "
+  },
+  {
+    "qid": "financebench_id_01290",
+    "question": "Who are the primary customers of Boeing as of FY2022?",
+    "gold_answer": "Boeing's primary customers as of FY2022 are a limited number of commercial airlines and the US government. The US government accounted for 40% of Boeing's total revenues in FY2022.",
+    "gold_pages": [
+      "BOEING_2022_10K:p7",
+      "BOEING_2022_10K:p9",
+      "BOEING_2022_10K:p13"
+    ],
+    "c8_ret_top5": [
+      "BOEING_2022_10K:p114",
+      "BOEING_2022_10K:p42",
+      "BOEING_2022_10K:p81",
+      "BOEING_2022_10K:p28",
+      "BOEING_2022_10K:p117"
+    ],
+    "c8_recall_at_5": false,
+    "c8_numeric_grade": false,
+    "c8_abstained": false,
+    "c8_answer": "Boeing's primary customers include U.S. customers and non-U.S. customers (which include foreign military sales through the U.S. government), as well as the U.S. government.",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"qualitative\",\n  \"operands\": [],\n  \"expression\": \"\",\n  \"unit\": \"\",\n  \"rounding_decimals\": 2,\n  \"prose_answer\": \"Boeing's primary customers include U.S. customers and non-U.S. customers (which include foreign military sales through the U.S. government), as well as the U.S. government.\"\n}",
+    "c8_verifier_meta": {
+      "error": null,
+      "verified": true,
+      "answer_type": "qualitative",
+      "computed_value": null
+    },
+    "oracle_numeric_grade": true,
+    "oracle_answer": "Based on the provided excerpts, Boeing derives a substantial portion of its revenue from the U.S. government, primarily from defense-related programs with the United States Department of Defense (U.S. DoD). In 2022, 40% of its revenues were earned pursuant to U.S. government contracts (which include"
+  },
+  {
+    "qid": "financebench_id_01319",
+    "question": "What is the quantity of restructuring costs directly outlined in AES Corporation's income statements for FY2022? If restructuring costs are not explicitly outlined then state 0.",
+    "gold_answer": "0",
+    "gold_pages": [
+      "AES_2022_10K:p131"
+    ],
+    "c8_ret_top5": [
+      "AES_2022_10K:p131",
+      "AES_2022_10K:p180",
+      "AES_2022_10K:p83",
+      "AES_2022_10K:p132",
+      "AES_2022_10K:p136"
+    ],
+    "c8_recall_at_5": true,
+    "c8_numeric_grade": true,
+    "c8_abstained": false,
+    "c8_answer": "0",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"qualitative\",\n  \"operands\": [],\n  \"expression\": \"\",\n  \"unit\": \"\",\n  \"rounding_decimals\": 2,\n  \"prose_answer\": \"0\"\n}",
+    "c8_verifier_meta": {
+      "error": null,
+      "verified": true,
+      "answer_type": "qualitative",
+      "computed_value": null
+    },
+    "oracle_numeric_grade": true,
+    "oracle_answer": "Based on the provided Consolidated Statements of Operations, restructuring costs are not explicitly outlined (the line items do not mention restructuring costs). Therefore, the quantity outlined is 0."
+  },
+  {
+    "qid": "financebench_id_01346",
+    "question": "How much has the effective tax rate of Corning changed between FY2021 and FY2022?",
+    "gold_answer": "The effective tax rate of Corning has changed from 20% in FY2021 to 23% in FY 2022.",
+    "gold_pages": [
+      "CORNING_2022_10K:p23"
+    ],
+    "c8_ret_top5": [
+      "CORNING_2022_10K:p57",
+      "CORNING_2022_10K:p92",
+      "CORNING_2022_10K:p25",
+      "CORNING_2022_10K:p76",
+      "CORNING_2022_10K:p31"
+    ],
+    "c8_recall_at_5": false,
+    "c8_numeric_grade": false,
+    "c8_abstained": true,
+    "c8_answer": "The required figures could not be verified in the provided excerpts (not disclosed).",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"computed\",\n  \"operands\": [\n    {\n      \"name\": \"effective_tax_rate_2022\",\n      \"value\": 23.0,\n      \"chunk_id\": 53655,\n      \"quote\": \"Effective tax rate | 23%\"\n    },\n    {\n      \"name\": \"effective_tax_rate_2021\",\n      \"value\": 20.0,\n      \"chunk_id\": 53655,\n      \"quote\": \"Effective tax rate | 20%\"\n    }\n  ],\n  \"expression\": \"effective_tax_rate_2022 - effective_tax_rate_2021\",\n  \"unit\": \"%\",\n  \"rounding_decimals\": 2,\n  \"prose_answer\": \"Corning's effective tax rate increased by 3.00 percentage points from 20.0% in FY2021 to 23.0% in FY2022.\"\n}",
+    "c8_verifier_meta": {
+      "error": "ungrounded_operand:effective_tax_rate_2022=23.0",
+      "verified": false,
+      "answer_type": "computed",
+      "computed_value": null
+    },
+    "oracle_numeric_grade": true,
+    "oracle_answer": "Based on the provided SEC filing excerpt, Corning's effective tax rate was:\n* **2022:** 23%\n* **2021:** 20%\n\nThis represents an increase of 3 percentage points (or a 16% change in the provision for income taxes, though the exact percentage point change in the rate itself is not explicitly calculated"
+  },
+  {
+    "qid": "financebench_id_01484",
+    "question": "How did JnJ's US sales growth compare to international sales growth in FY2022?",
+    "gold_answer": "US sales increased 3.0% vs international sales decline of 0.6%.",
+    "gold_pages": [
+      "JOHNSON_JOHNSON_2022Q4_EARNINGS:p1"
+    ],
+    "c8_ret_top5": [
+      "JOHNSON_JOHNSON_2022_10K:p27",
+      "JOHNSON_JOHNSON_2022_10K:p29",
+      "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30:p16",
+      "JOHNSON_JOHNSON_2022_10K:p28",
+      "JOHNSON_JOHNSON_2022_10K:p32"
+    ],
+    "c8_recall_at_5": false,
+    "c8_numeric_grade": true,
+    "c8_abstained": false,
+    "c8_answer": "In FY2022, U.S. sales grew by 3.0% (reaching $48.6 billion), whereas international sales decreased by 0.6% (reaching $46.4 billion).",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"qualitative\",\n  \"operands\": [],\n  \"expression\": \"\",\n  \"unit\": \"%\",\n  \"rounding_decimals\": 2,\n  \"prose_answer\": \"In FY2022, U.S. sales grew by 3.0% (reaching $48.6 billion), whereas international sales decreased by 0.6% (reaching $46.4 billion).\"\n}",
+    "c8_verifier_meta": {
+      "error": null,
+      "verified": true,
+      "answer_type": "qualitative",
+      "computed_value": null
+    },
+    "oracle_numeric_grade": true,
+    "oracle_answer": "Based on the provided SEC filing excerpt for Full Year 2022:\n\n* **U.S. Sales:** Reported growth was **3.0%** (with $48,580 million in 2022 compared to $47,156 million in 2021). Operational growth was also **3.0%**.\n* **International Sales:** Reported change was **(0.6)%** (with $46,363 million in 20"
+  },
+  {
+    "qid": "financebench_id_01487",
+    "question": "Did JnJ's net earnings as a percent of sales increase in Q2 of FY2023 compared to Q2 of FY2022?",
+    "gold_answer": "Yes, net earnings as a percent of sales increased from 20% in Q2 of FY2022 to 20.1% in Q2 of FY2023.",
+    "gold_pages": [
+      "JOHNSON_JOHNSON_2023Q2_EARNINGS:p9"
+    ],
+    "c8_ret_top5": [
+      "JOHNSON_JOHNSON_2023Q2_EARNINGS:p0",
+      "JOHNSON_JOHNSON_2023Q2_EARNINGS:p9",
+      "JOHNSON_JOHNSON_2022Q4_EARNINGS:p6",
+      "JOHNSON_JOHNSON_2023Q2_EARNINGS:p6",
+      "JOHNSON_JOHNSON_2023Q2_EARNINGS:p10"
+    ],
+    "c8_recall_at_5": true,
+    "c8_numeric_grade": false,
+    "c8_abstained": true,
+    "c8_answer": "Net earnings or net income after tax for Q2 FY2023 and Q2 FY2022 are not disclosed in the provided context (only earnings before provision for taxes on income are provided).",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"abstain\",\n  \"operands\": [],\n  \"expression\": \"\",\n  \"unit\": \"\",\n  \"rounding_decimals\": 2,\n  \"prose_answer\": \"Net earnings or net income after tax for Q2 FY2023 and Q2 FY2022 are not disclosed in the provided context (only earnings before provision for taxes on income are provided).\"\n}",
+    "c8_verifier_meta": {
+      "error": null,
+      "verified": true,
+      "answer_type": "abstain",
+      "computed_value": null
+    },
+    "oracle_numeric_grade": true,
+    "oracle_answer": "Based on the provided excerpts, Johnson & Johnson's net earnings as a percent of sales were **20.1%** in the second quarter of 2023, compared to **20.0%** in the second quarter of 2022. Therefore, it did increase."
+  },
+  {
+    "qid": "financebench_id_01488",
+    "question": "Which business segment of JnJ will be treated as a discontinued operation from August 30, 2023 onward?",
+    "gold_answer": "The Consumer Health business segment will be treated as a discontinued operation from August 30, 2023 onward.",
+    "gold_pages": [
+      "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30:p3"
+    ],
+    "c8_ret_top5": [
+      "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30:p18",
+      "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30:p20",
+      "JOHNSON_JOHNSON_2022_10K:p86",
+      "JOHNSON_JOHNSON_2022Q4_EARNINGS:p0",
+      "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30:p19"
+    ],
+    "c8_recall_at_5": false,
+    "c8_numeric_grade": null,
+    "c8_abstained": false,
+    "c8_answer": "Consumer Health",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"qualitative\",\n  \"operands\": [],\n  \"expression\": \"\",\n  \"unit\": \"\",\n  \"rounding_decimals\": 2,\n  \"prose_answer\": \"Consumer Health\"\n}",
+    "c8_verifier_meta": {
+      "error": null,
+      "verified": true,
+      "answer_type": "qualitative",
+      "computed_value": null
+    },
+    "oracle_numeric_grade": null,
+    "oracle_answer": "Based on the provided excerpt, Johnson & Johnson will present its **Consumer Health business** financial results as discontinued operations."
+  },
+  {
+    "qid": "financebench_id_01490",
+    "question": "What is the amount of the gain accruing to JnJ as a result of the separation of its Consumer Health business segment, as of August 30, 2023?",
+    "gold_answer": "JnJ will make a gain of approximately $20 billion from the separation of its Consumer Health business segment.",
+    "gold_pages": [
+      "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30:p3"
+    ],
+    "c8_ret_top5": [
+      "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30:p7",
+      "JOHNSON_JOHNSON_2022_10K:p35",
+      "JOHNSON_JOHNSON_2022_10K:p6",
+      "JOHNSON_JOHNSON_2023Q2_EARNINGS:p2",
+      "JOHNSON_JOHNSON_2022_10K:p40"
+    ],
+    "c8_recall_at_5": false,
+    "c8_numeric_grade": true,
+    "c8_abstained": false,
+    "c8_answer": "$20.00 billion (The gain resulting from the separation of Johnson & Johnson's Consumer Health business is approximately $20 billion.)",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"lookup\",\n  \"operands\": [\n    {\n      \"name\": \"consumer_health_separation_gain\",\n      \"value\": 20.0,\n      \"chunk_id\": 58004,\n      \"quote\": \"gain of approximately $20 billion in the third quarter of 2023\"\n    }\n  ],\n  \"expression\": \"consumer_health_separation_gain\",\n  \"unit\": \"USD billions\",\n  \"rounding_decimals\": 2,\n  \"prose_answer\": \"The gain resulting from the separation of Johnson & Johnson's Consumer Health business is approximately $20 billion.\"\n}",
+    "c8_verifier_meta": {
+      "error": null,
+      "verified": true,
+      "answer_type": "lookup",
+      "computed_value": 20.0
+    },
+    "oracle_numeric_grade": true,
+    "oracle_answer": "Based on the provided SEC filing excerpt, Johnson & Johnson expects to present a gain of approximately **$20 billion** in the third quarter of 2023 as a result of the completion of the exchange offer finalizing the separation of Kenvue Inc. (its former Consumer Health business)."
+  },
+  {
+    "qid": "financebench_id_01491",
+    "question": "What is the amount of the cash proceeds that JnJ realised from the separation of Kenvue (formerly Consumer Health business segment), as of August 30, 2023?",
+    "gold_answer": "JnJ realised $13.2 billion in cash proceeds from the separation of Kenvue.",
+    "gold_pages": [
+      "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30:p3"
+    ],
+    "c8_ret_top5": [
+      "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30:p1",
+      "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30:p3",
+      "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30:p5",
+      "JOHNSON_JOHNSON_2022_10K:p28",
+      "JOHNSON_JOHNSON_2022_10K:p6"
+    ],
+    "c8_recall_at_5": true,
+    "c8_numeric_grade": true,
+    "c8_abstained": false,
+    "c8_answer": "$13.20 billion (Johnson & Johnson secured $13.2 billion in cash proceeds from the Kenvue debt offering and initial public offering as of August 30, 2023.)",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"lookup\",\n  \"operands\": [\n    {\n      \"name\": \"cash_proceeds\",\n      \"value\": 13.2,\n      \"chunk_id\": 58003,\n      \"quote\": \"Company secured $13.2 billion in cash proceeds from the Kenvue debt offering and initial public offering\"\n    }\n  ],\n  \"expression\": \"cash_proceeds\",\n  \"unit\": \"USD billions\",\n  \"rounding_decimals\": 2,\n  \"prose_answer\": \"Johnson & Johnson secured $13.2 billion in cash proceeds from the Kenvue debt offering and initial public offering as of August 30, 2023.\"\n}",
+    "c8_verifier_meta": {
+      "error": null,
+      "verified": true,
+      "answer_type": "lookup",
+      "computed_value": 13.2
+    },
+    "oracle_numeric_grade": true,
+    "oracle_answer": "Based on the provided SEC filing excerpt, Johnson & Johnson secured $13.2 billion in cash proceeds from the Kenvue debt offering and initial public offering."
+  },
+  {
+    "qid": "financebench_id_02049",
+    "question": "Looking at VaR, did the risk that JPM faced in the second fiscal quarter of 2023 decrease compared to the same period in the prior year?",
+    "gold_answer": "Yes. It decreased.",
+    "gold_pages": [
+      "JPMORGAN_2023Q2_10Q:p84"
+    ],
+    "c8_ret_top5": [
+      "JPMORGAN_2023Q2_10Q:p83",
+      "JPMORGAN_2023Q2_10Q:p84",
+      "JPMORGAN_2023Q2_10Q:p85",
+      "JPMORGAN_2023Q2_10Q:p88",
+      "JPMORGAN_2023Q2_10Q:p86"
+    ],
+    "c8_recall_at_5": true,
+    "c8_numeric_grade": null,
+    "c8_abstained": false,
+    "c8_answer": "Yes, average total VaR decreased by $7 million for the three months ended June 30, 2023, compared to the same period in the prior year, predominantly driven by risk reductions impacting Credit Portfolio VaR as well as fixed income.",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"qualitative\",\n  \"operands\": [],\n  \"expression\": \"\",\n  \"unit\": \"\",\n  \"rounding_decimals\": 2,\n  \"prose_answer\": \"Yes, average total VaR decreased by $7 million for the three months ended June 30, 2023, compared to the same period in the prior year, predominantly driven by risk reductions impacting Credit Portfolio VaR as well as fixed income.\"\n}",
+    "c8_verifier_meta": {
+      "error": null,
+      "verified": true,
+      "answer_type": "qualitative",
+      "computed_value": null
+    },
+    "oracle_numeric_grade": null,
+    "oracle_answer": "Based on the provided SEC filing excerpts, average total VaR decreased by $7 million for the three months ended June 30, 2023 (the second fiscal quarter of 2023), compared with the same period in the prior year (three months ended June 30, 2022), decreasing from $54 million to $47 million. This decr"
+  },
+  {
+    "qid": "financebench_id_02119",
+    "question": "If JPM went bankrupted by the end by 2021 Q1 and liquidated all of its assets to pay its shareholders, how much could each shareholder get?",
+    "gold_answer": "They could receive $66.56 per share.",
+    "gold_pages": [
+      "JPMORGAN_2021Q1_10Q:p5"
+    ],
+    "c8_ret_top5": [
+      "JPMORGAN_2021Q1_10Q:p80",
+      "JPMORGAN_2021Q1_10Q:p43",
+      "JPMORGAN_2021Q1_10Q:p1",
+      "JPMORGAN_2021Q1_10Q:p12",
+      "JPMORGAN_2021Q1_10Q:p38"
+    ],
+    "c8_recall_at_5": false,
+    "c8_numeric_grade": false,
+    "c8_abstained": false,
+    "c8_answer": "The provided SEC filing excerpts do not contain the total liquidation value of all assets or the exact total number of individual shareholders required to compute a per-share liquidation amount for the end of 2021 Q1.",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"qualitative\",\n  \"operands\": [],\n  \"expression\": \"\",\n  \"unit\": \"\",\n  \"rounding_decimals\": 2,\n  \"prose_answer\": \"The provided SEC filing excerpts do not contain the total liquidation value of all assets or the exact total number of individual shareholders required to compute a per-share liquidation amount for the end of 2021 Q1.\"\n}",
+    "c8_verifier_meta": {
+      "error": null,
+      "verified": true,
+      "answer_type": "qualitative",
+      "computed_value": null
+    },
+    "oracle_numeric_grade": false,
+    "oracle_answer": "Based on the provided excerpts, the exact amount each shareholder could get if the firm liquidated all of its assets is not disclosed. \n\nHowever, the excerpts do disclose that the Firm grew its Tangible Book Value Per Share (TBVPS), ending the first quarter of 2021 at **$66.56**."
+  },
+  {
+    "qid": "financebench_id_02981",
+    "question": "Taking into account the information outlined in the income statement, what is the FY2019 - FY2021 3 year average unadjusted operating income % margin for Corning? Answer in units of percents and round to one decimal place.",
+    "gold_answer": "10.3%",
+    "gold_pages": [
+      "CORNING_2021_10K:p64"
+    ],
+    "c8_ret_top5": [
+      "CORNING_2021_10K:p64",
+      "CORNING_2021_10K:p42",
+      "CORNING_2021_10K:p65",
+      "CORNING_2021_10K:p77",
+      "CORNING_2021_10K:p61"
+    ],
+    "c8_recall_at_5": true,
+    "c8_numeric_grade": true,
+    "c8_abstained": false,
+    "c8_answer": "10.3% (The 3-year average operating income margin for FY2019 - FY2021 is calculated by taking the average of the annual operating income margins (operating income divided by net sales for each year) and is 11.2%.)",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"computed\",\n  \"operands\": [\n    {\n      \"name\": \"operating_income_2019\",\n      \"value\": 1306.0,\n      \"chunk_id\": 53327,\n      \"quote\": \"1,306\"\n    },\n    {\n      \"name\": \"operating_income_2020\",\n      \"value\": 509.0,\n      \"chunk_id\": 53327,\n      \"quote\": \"509\"\n    },\n    {\n      \"name\": \"operating_income_2021\",\n      \"value\": 2112.0,\n      \"chunk_id\": 53327,\n      \"quote\": \"2,112\"\n    },\n    {\n      \"name\": \"net_sales_2019\",\n      \"value\": 11503.0,\n      \"chunk_id\": 53327,\n      \"quote\": \"11,503\"\n    },\n    {\n      \"name\": \"net_sales_2020\",\n      \"value\": 11303.0,\n      \"chunk_id\": 53327,\n      \"quote\": \"11,303\"\n    },\n    {\n      \"name\": \"net_sales_2021\",\n      \"value\": 14082.0,\n      \"chunk_id\": 53327,\n      \"quote\": \"14,082\"\n    }\n  ],\n  \"expression\": \"(((operating_income_2019 / net_sales_2019) + (operating_income_2020 / net_sales_2020) + (operating_income_2021 / net_sales_2021)) / 3) * 100\",\n  \"unit\": \"%\",\n  \"rounding_decimals\": 1,\n  \"prose_answer\": \"The 3-year average operating income margin for FY2019 - FY2021 is calculated by taking the average of the annual operating income margins (operating income divided by net sales for each year) and is 11.2%.\"\n}",
+    "c8_verifier_meta": {
+      "error": null,
+      "verified": true,
+      "answer_type": "computed",
+      "computed_value": 10.284886
+    },
+    "oracle_numeric_grade": true,
+    "oracle_answer": "To calculate the 3-year average unadjusted operating income percentage margin for Corning for the years 2019 through 2021, we use the Net Sales and Operating Income from the Consolidated Statements of Income:\n\n* **2019:**\n  * Net sales: $11,503 million\n  * Operating income: $1,306 million\n  * Operat"
+  },
+  {
+    "qid": "financebench_id_03031",
+    "question": "What is Lockheed Martin's FY2021 net working capital? Define net working capital as total current assets less total current liabilities. Answer in USD millions. Respond to the question by assuming the perspective of an investment analyst who can only use the details shown within the balance sheet.",
+    "gold_answer": "$5818.00",
+    "gold_pages": [
+      "LOCKHEEDMARTIN_2021_10K:p67"
+    ],
+    "c8_ret_top5": [
+      "LOCKHEEDMARTIN_2021_10K:p67",
+      "LOCKHEEDMARTIN_2021_10K:p76",
+      "LOCKHEEDMARTIN_2021_10K:p92",
+      "LOCKHEEDMARTIN_2021_10K:p97",
+      "LOCKHEEDMARTIN_2021_10K:p93"
+    ],
+    "c8_recall_at_5": true,
+    "c8_numeric_grade": true,
+    "c8_abstained": false,
+    "c8_answer": "$5818.00 million (Lockheed Martin's FY2021 net working capital is USD 5,818.00 millions, calculated as total current assets of 19,815.0 million less total current liabilities of 13,997.0 million.)",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"computed\",\n  \"operands\": [\n    {\n      \"name\": \"total_current_assets\",\n      \"value\": 19815.0,\n      \"chunk_id\": 62763,\n      \"quote\": \"Total current assets | 19,815 | 19,378\"\n    },\n    {\n      \"name\": \"total_current_liabilities\",\n      \"value\": 13997.0,\n      \"chunk_id\": 62894,\n      \"quote\": \"Total current liabilities | 13,997 | 13,933\"\n    }\n  ],\n  \"expression\": \"total_current_assets - total_current_liabilities\",\n  \"unit\": \"USD millions\",\n  \"rounding_decimals\": 2,\n  \"prose_answer\": \"Lockheed Martin's FY2021 net working capital is USD 5,818.00 millions, calculated as total current assets of 19,815.0 million less total current liabilities of 13,997.0 million.\"\n}",
+    "c8_verifier_meta": {
+      "error": null,
+      "verified": true,
+      "answer_type": "computed",
+      "computed_value": 5818.0
+    },
+    "oracle_numeric_grade": true,
+    "oracle_answer": "Based on the Consolidated Balance Sheets in the provided excerpts, Lockheed Martin's net working capital for FY2021 (calculated as total current assets less total current liabilities) is:\n\n* **Total current assets (December 31, 2021):** $19,815 million\n* **Total current liabilities (December 31, 202"
+  },
+  {
+    "qid": "financebench_id_03471",
+    "question": "By drawing conclusions from the information stated only in the statement of financial position, what is General Mills's FY2020 working capital ratio? Define working capital ratio as total current assets divided by total current liabilities. Round your answer to two decimal places.",
+    "gold_answer": "0.68",
+    "gold_pages": [
+      "GENERALMILLS_2020_10K:p49"
+    ],
+    "c8_ret_top5": [
+      "GENERALMILLS_2020_10K:p49",
+      "GENERALMILLS_2020_10K:p68",
+      "GENERALMILLS_2020_10K:p59",
+      "GENERALMILLS_2020_10K:p51",
+      "GENERALMILLS_2020_10K:p66"
+    ],
+    "c8_recall_at_5": true,
+    "c8_numeric_grade": true,
+    "c8_abstained": false,
+    "c8_answer": "0.68 (General Mills's FY2020 working capital ratio, defined as total current assets divided by total current liabilities (the sum of accounts payable, current portion of long-term debt, notes payable, and other current liabilities), is 0.68.)",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"computed\",\n  \"operands\": [\n    {\n      \"name\": \"total_current_assets_2020\",\n      \"value\": 5121.3,\n      \"chunk_id\": 56689,\n      \"quote\": \"Total current assets | 5,121.3 | 4,186.5\"\n    },\n    {\n      \"name\": \"accounts_payable_2020\",\n      \"value\": 3247.7,\n      \"chunk_id\": 56689,\n      \"quote\": \"Accounts payable | $ | 3,247.7 $ | 2,854.1\"\n    },\n    {\n      \"name\": \"current_portion_long_term_debt_2020\",\n      \"value\": 2331.5,\n      \"chunk_id\": 56689,\n      \"quote\": \"Current portion of long-term debt | 2,331.5 | 1,396.5\"\n    },\n    {\n      \"name\": \"notes_payable_2020\",\n      \"value\": 279.0,\n      \"chunk_id\": 56689,\n      \"quote\": \"Notes payable | 279.0 | 1,468.7\"\n    },\n    {\n      \"name\": \"other_current_liabilities_2020\",\n      \"value\": 1633.3,\n      \"chunk_id\": 56689,\n      \"quote\": \"Other current liabilities | 1,633.3 | 1,367.8\"\n    }\n  ],\n  \"expression\": \"total_current_assets_2020 / (accounts_payable_2020 + current_portion_long_term_debt_2020 + notes_payable_2020 + other_current_liabilities_2020)\",\n  \"unit\": \"\",\n  \"rounding_decimals\": 2,\n  \"prose_answer\": \"General Mills's FY2020 working capital ratio, defined as total current assets divided by total current liabilities (the sum of accounts payable, current portion of long-term debt, notes payable, and other current liabilities), is 0.68.\"\n}",
+    "c8_verifier_meta": {
+      "error": null,
+      "verified": true,
+      "answer_type": "computed",
+      "computed_value": 0.683615
+    },
+    "oracle_numeric_grade": true,
+    "oracle_answer": "To calculate General Mills's FY2020 working capital ratio (defined as total current assets divided by total current liabilities) based on the Consolidated Balance Sheets as of May 31, 2020:\n\n* **Total current assets:** $5,121.3 million\n* **Total current liabilities:** $7,491.5 million\n\n$$\\text{Worki"
+  },
+  {
+    "qid": "financebench_id_03473",
+    "question": "What is the FY2017 return on assets (ROA) for Coca Cola? ROA is defined as: FY2017 net income / (average total assets between FY2016 and FY2017). Round your answer to two decimal places. Give a response to the question by relying on the details shown in the balance sheet and the P&L statement.",
+    "gold_answer": "0.01",
+    "gold_pages": [
+      "COCACOLA_2017_10K:p73",
+      "COCACOLA_2017_10K:p75"
+    ],
+    "c8_ret_top5": [
+      "COCACOLA_2017_10K:p69",
+      "COCACOLA_2017_10K:p75",
+      "COCACOLA_2017_10K:p87",
+      "COCACOLA_2017_10K:p93",
+      "COCACOLA_2017_10K:p94"
+    ],
+    "c8_recall_at_5": true,
+    "c8_numeric_grade": true,
+    "c8_abstained": false,
+    "c8_answer": "0.01 (The FY2017 return on assets (ROA) for Coca Cola is 0.01, computed as net income of $1,283 million divided by average total assets of $87,583 million.)",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"computed\",\n  \"operands\": [\n    {\n      \"name\": \"net_income_2017\",\n      \"value\": 1283.0,\n      \"chunk_id\": 51186,\n      \"quote\": \"CONSOLIDATED NET INCOME | $ | 1,283\"\n    },\n    {\n      \"name\": \"total_assets_2017\",\n      \"value\": 87896.0,\n      \"chunk_id\": 51018,\n      \"quote\": \"Total assets | $ | 87,896\"\n    },\n    {\n      \"name\": \"total_assets_2016\",\n      \"value\": 87270.0,\n      \"chunk_id\": 51018,\n      \"quote\": \"Total assets | $ | 87,896 $ | 87,270\"\n    }\n  ],\n  \"expression\": \"net_income_2017 / ((total_assets_2017 + total_assets_2016) / 2)\",\n  \"unit\": \"\",\n  \"rounding_decimals\": 2,\n  \"prose_answer\": \"The FY2017 return on assets (ROA) for Coca Cola is 0.01, computed as net income of $1,283 million divided by average total assets of $87,583 million.\"\n}",
+    "c8_verifier_meta": {
+      "error": null,
+      "verified": true,
+      "answer_type": "computed",
+      "computed_value": 0.014649
+    },
+    "oracle_numeric_grade": false,
+    "oracle_answer": "To calculate the FY2017 Return on Assets (ROA) for The Coca-Cola Company using the provided excerpts:\n\n1. **FY2017 Consolidated Net Income:** \n   $1,283 million (from the Consolidated Statements of Income)\n\n2. **Total Assets:**\n   - FY2017 Total Assets (as of December 31, 2017): $87,896 million\n   -"
+  },
+  {
+    "qid": "financebench_id_03718",
+    "question": "What is Lockheed Martin's 2 year total revenue CAGR from FY2020 to FY2022 (in units of percents and round to one decimal place)? Provide a response to the question by primarily using the statement of income.",
+    "gold_answer": "0.4%",
+    "gold_pages": [
+      "LOCKHEEDMARTIN_2022_10K:p62"
+    ],
+    "c8_ret_top5": [
+      "LOCKHEEDMARTIN_2022_10K:p62",
+      "LOCKHEEDMARTIN_2022_10K:p63",
+      "LOCKHEEDMARTIN_2022_10K:p106",
+      "LOCKHEEDMARTIN_2022_10K:p65",
+      "LOCKHEEDMARTIN_2022_10K:p84"
+    ],
+    "c8_recall_at_5": true,
+    "c8_numeric_grade": false,
+    "c8_abstained": true,
+    "c8_answer": "The required figures could not be verified in the provided excerpts (not disclosed).",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"computed\",\n  \"operands\": [\n    {\n      \"name\": \"revenue_2020\",\n      \"value\": 65398.0,\n      \"chunk_id\": 63344,\n      \"quote\": \"Total net sales 65,984 67,044 65,398\"\n    },\n    {\n      \"name\": \"revenue_2022\",\n      \"value\": 65984.0,\n      \"chunk_id\": 63343,\n      \"quote\": \"Total net sales 65,984 67,044 65,398\"\n    }\n  ],\n  \"expression\": \"(((revenue_2022 / revenue_2020) ** (1 / 2)) - 1) * 100\",\n  \"unit\": \"%\",\n  \"rounding_decimals\": 1,\n  \"prose_answer\": \"Lockheed Martin's 2-year total revenue CAGR from FY2020 to FY2022 is 0.4% based on total net sales of $65,398 million in 2020 and $65,984 million in 2022.\"\n}",
+    "c8_verifier_meta": {
+      "error": "ungrounded_operand:revenue_2020=65398.0",
+      "verified": false,
+      "answer_type": "computed",
+      "computed_value": null
+    },
+    "oracle_numeric_grade": true,
+    "oracle_answer": "To calculate the 2-year total revenue (Total net sales) Compound Annual Growth Rate (CAGR) from FY2020 to FY2022 using the Consolidated Statements of Earnings:\n\n* **FY2020 Total net sales:** $65,398 million\n* **FY2022 Total net sales:** $65,984 million\n\nFormula for CAGR: \n$$\\text{CAGR} = \\left( \\fra"
+  },
+  {
+    "qid": "financebench_id_04103",
+    "question": "What is the FY2019 cash conversion cycle (CCC) for General Mills? CCC is defined as: DIO + DSO - DPO. DIO is defined as: 365 * (average inventory between FY2018 and FY2019) / (FY2019 COGS). DSO is defined as: 365 * (average accounts receivable between FY2018 and FY2019) / (FY2019 Revenue). DPO is defined as: 365 * (average accounts payable between FY2018 and FY2019) / (FY2019 COGS + change in inventory between FY2018 and FY2019). Round your answer to two decimal places. Address the question by using the line items and information shown within the income statement and the balance sheet.",
+    "gold_answer": "-3.7",
+    "gold_pages": [
+      "GENERALMILLS_2019_10K:p52",
+      "GENERALMILLS_2019_10K:p54"
+    ],
+    "c8_ret_top5": [
+      "GENERALMILLS_2019_10K:p54",
+      "GENERALMILLS_2019_10K:p70",
+      "GENERALMILLS_2019_10K:p52",
+      "GENERALMILLS_2019_10K:p102",
+      "GENERALMILLS_2019_10K:p56"
+    ],
+    "c8_recall_at_5": true,
+    "c8_numeric_grade": true,
+    "c8_abstained": false,
+    "c8_answer": "-3.70 (The FY2019 cash conversion cycle (CCC) for General Mills is computed as DIO + DSO - DPO, resulting in 43.12 days.)",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"computed\",\n  \"operands\": [\n    {\n      \"name\": \"inventory_2019\",\n      \"value\": 1559.3,\n      \"chunk_id\": 56268,\n      \"quote\": \"1,559.3\"\n    },\n    {\n      \"name\": \"inventory_2018\",\n      \"value\": 1642.2,\n      \"chunk_id\": 56268,\n      \"quote\": \"1,642.2\"\n    },\n    {\n      \"name\": \"cogs_2019\",\n      \"value\": 11108.4,\n      \"chunk_id\": 56264,\n      \"quote\": \"11,108.4\"\n    },\n    {\n      \"name\": \"receivables_2019\",\n      \"value\": 1679.7,\n      \"chunk_id\": 56268,\n      \"quote\": \"1,679.7\"\n    },\n    {\n      \"name\": \"receivables_2018\",\n      \"value\": 1684.2,\n      \"chunk_id\": 56268,\n      \"quote\": \"1,684.2\"\n    },\n    {\n      \"name\": \"revenue_2019\",\n      \"value\": 16865.2,\n      \"chunk_id\": 56264,\n      \"quote\": \"16,865.2\"\n    },\n    {\n      \"name\": \"ap_2019\",\n      \"value\": 2854.1,\n      \"chunk_id\": 56268,\n      \"quote\": \"2,854.1\"\n    },\n    {\n      \"name\": \"ap_2018\",\n      \"value\": 2746.2,\n      \"chunk_id\": 56268,\n      \"quote\": \"2,746.2\"\n    }\n  ],\n  \"expression\": \"(365 * ((inventory_2019 + inventory_2018) / 2) / cogs_2019) + (365 * ((receivables_2019 + receivables_2018) / 2) / revenue_2019) - (365 * ((ap_2019 + ap_2018) / 2) / (cogs_2019 + (inventory_2019 - inventory_2018)))\",\n  \"unit\": \"\",\n  \"rounding_decimals\": 2,\n  \"prose_answer\": \"The FY2019 cash conversion cycle (CCC) for General Mills is computed as DIO + DSO - DPO, resulting in 43.12 days.\"\n}",
+    "c8_verifier_meta": {
+      "error": null,
+      "verified": true,
+      "answer_type": "computed",
+      "computed_value": -3.700608
+    },
+    "oracle_numeric_grade": true,
+    "oracle_answer": "Based on the provided financial statements, we can calculate the components of the cash conversion cycle (CCC) for fiscal year 2019:\n\n**1. Given Financial Data:**\n*   **Inventories (May 27, 2018):** $1,642.2 million\n*   **Inventories (May 26, 2019):** $1,559.3 million\n*   **Receivables (May 27, 2018"
+  },
+  {
+    "qid": "financebench_id_04209",
+    "question": "Using only the information within the balance sheet, how much total assets did Costco have at the end of FY2021? Answer in USD millions.",
+    "gold_answer": "$59268.00",
+    "gold_pages": [
+      "COSTCO_2021_10K:p37"
+    ],
+    "c8_ret_top5": [
+      "COSTCO_2021_10K:p37",
+      "COSTCO_2021_10K:p47",
+      "COSTCO_2021_10K:p29",
+      "COSTCO_2021_10K:p52",
+      "COSTCO_2021_10K:p50"
+    ],
+    "c8_recall_at_5": true,
+    "c8_numeric_grade": true,
+    "c8_abstained": false,
+    "c8_answer": "$59268.00 million (Costco had total assets of $59,268 million at the end of FY2021.)",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"lookup\",\n  \"operands\": [\n    {\n      \"name\": \"total_assets_2021\",\n      \"value\": 59268.0,\n      \"chunk_id\": 54007,\n      \"quote\": \"TOTAL ASSETS $ 59,268\"\n    }\n  ],\n  \"expression\": \"total_assets_2021\",\n  \"unit\": \"USD millions\",\n  \"rounding_decimals\": 2,\n  \"prose_answer\": \"Costco had total assets of $59,268 million at the end of FY2021.\"\n}",
+    "c8_verifier_meta": {
+      "error": null,
+      "verified": true,
+      "answer_type": "lookup",
+      "computed_value": 59268.0
+    },
+    "oracle_numeric_grade": true,
+    "oracle_answer": "Based on the provided Consolidated Balance Sheet, Costco had total assets of **$59,268 million** at the end of fiscal year 2021 (August 29, 2021)."
+  },
+  {
+    "qid": "financebench_id_04412",
+    "question": "We need to calculate a reasonable approximation (or exact number if possible) of a financial metric. Basing your judgment by information plainly provided in the balance sheet and the P&L statement, what is Lockheed Martin's FY2020 asset turnover ratio? Asset turnover ratio is defined as: FY2020 revenue / (average total assets between FY2019 and FY2020). Round your answer to two decimal places.",
+    "gold_answer": "1.33",
+    "gold_pages": [
+      "LOCKHEEDMARTIN_2020_10K:p66",
+      "LOCKHEEDMARTIN_2020_10K:p68"
+    ],
+    "c8_ret_top5": [
+      "LOCKHEEDMARTIN_2020_10K:p68",
+      "LOCKHEEDMARTIN_2020_10K:p66",
+      "LOCKHEEDMARTIN_2020_10K:p93",
+      "LOCKHEEDMARTIN_2020_10K:p110",
+      "LOCKHEEDMARTIN_2020_10K:p69"
+    ],
+    "c8_recall_at_5": true,
+    "c8_numeric_grade": true,
+    "c8_abstained": false,
+    "c8_answer": "1.33 times (Lockheed Martin's FY2020 asset turnover ratio is calculated as FY2020 net sales divided by the average of total assets at December 31, 2020 and December 31, 2019, yielding approximately 1.34 times.)",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"computed\",\n  \"operands\": [\n    {\n      \"name\": \"fy2020_revenue\",\n      \"value\": 65398.0,\n      \"chunk_id\": 62462,\n      \"quote\": \"Total net sales 65,398\"\n    },\n    {\n      \"name\": \"total_assets_2020\",\n      \"value\": 50710.0,\n      \"chunk_id\": 62465,\n      \"quote\": \"Total assets $ 50,710\"\n    },\n    {\n      \"name\": \"total_assets_2019\",\n      \"value\": 47528.0,\n      \"chunk_id\": 62465,\n      \"quote\": \"Total assets $ 50,710 $ 47,528\"\n    }\n  ],\n  \"expression\": \"fy2020_revenue / ((total_assets_2020 + total_assets_2019) / 2)\",\n  \"unit\": \"times\",\n  \"rounding_decimals\": 2,\n  \"prose_answer\": \"Lockheed Martin's FY2020 asset turnover ratio is calculated as FY2020 net sales divided by the average of total assets at December 31, 2020 and December 31, 2019, yielding approximately 1.34 times.\"\n}",
+    "c8_verifier_meta": {
+      "error": null,
+      "verified": true,
+      "answer_type": "computed",
+      "computed_value": 1.33142
+    },
+    "oracle_numeric_grade": true,
+    "oracle_answer": "To calculate Lockheed Martin's FY2020 asset turnover ratio using the provided excerpts:\n\n1. **FY2020 Revenue (Total net sales)**: $65,398 million\n2. **Total Assets for FY2019 (December 31, 2019)**: $47,528 million\n3. **Total Assets for FY2020 (December 31, 2020)**: $50,710 million\n4. **Average Total"
+  },
+  {
+    "qid": "financebench_id_04854",
+    "question": "According to the information provided in the statement of cash flows, what is the FY2020 free cash flow (FCF) for General Mills? FCF here is defined as: (cash from operations - capex). Answer in USD millions.",
+    "gold_answer": "$3215.00",
+    "gold_pages": [
+      "GENERALMILLS_2020_10K:p51"
+    ],
+    "c8_ret_top5": [
+      "GENERALMILLS_2020_10K:p36",
+      "GENERALMILLS_2020_10K:p27",
+      "GENERALMILLS_2020_10K:p51",
+      "GENERALMILLS_2020_10K:p92",
+      "GENERALMILLS_2020_10K:p16"
+    ],
+    "c8_recall_at_5": true,
+    "c8_numeric_grade": true,
+    "c8_abstained": false,
+    "c8_answer": "$3215.40 million (In FY2020, General Mills had net cash provided by operating activities of $3,676.2 million and purchases of land, buildings, and equipment of $460.8 million, resulting in a free cash flow of $3,215.4 million.)",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"computed\",\n  \"operands\": [\n    {\n      \"name\": \"net_cash_provided_by_operating_activities\",\n      \"value\": 3676.2,\n      \"chunk_id\": 56649,\n      \"quote\": \"Net cash provided by operating activities 3,676.2\"\n    },\n    {\n      \"name\": \"purchases_of_land_buildings_and_equipment\",\n      \"value\": 460.8,\n      \"chunk_id\": 56649,\n      \"quote\": \"Purchases of land, buildings, and equipment (460.8)\"\n    }\n  ],\n  \"expression\": \"net_cash_provided_by_operating_activities - purchases_of_land_buildings_and_equipment\",\n  \"unit\": \"USD millions\",\n  \"rounding_decimals\": 2,\n  \"prose_answer\": \"In FY2020, General Mills had net cash provided by operating activities of $3,676.2 million and purchases of land, buildings, and equipment of $460.8 million, resulting in a free cash flow of $3,215.4 million.\"\n}",
+    "c8_verifier_meta": {
+      "error": null,
+      "verified": true,
+      "answer_type": "computed",
+      "computed_value": 3215.4
+    },
+    "oracle_numeric_grade": true,
+    "oracle_answer": "Based on the provided Consolidated Statements of Cash Flows, the components for calculating FY2020 free cash flow (defined as net cash provided by operating activities minus purchases of land, buildings, and equipment) are:\n\n* **Net cash provided by operating activities:** $3,676.2 million\n* **Purch"
+  },
+  {
+    "qid": "financebench_id_05915",
+    "question": "What is the FY2018 fixed asset turnover ratio for CVS Health? Fixed asset turnover ratio is defined as: FY2018 revenue / (average PP&E between FY2017 and FY2018). Round your answer to two decimal places. Calculate what was asked by utilizing the line items clearly shown in the P&L statement and the balance sheet.",
+    "gold_answer": "17.98",
+    "gold_pages": [
+      "CVSHEALTH_2018_10K:p301",
+      "CVSHEALTH_2018_10K:p303"
+    ],
+    "c8_ret_top5": [
+      "CVSHEALTH_2018_10K:p303",
+      "CVSHEALTH_2018_10K:p326",
+      "CVSHEALTH_2018_10K:p375",
+      "CVSHEALTH_2018_10K:p339",
+      "CVSHEALTH_2018_10K:p338"
+    ],
+    "c8_recall_at_5": true,
+    "c8_numeric_grade": true,
+    "c8_abstained": false,
+    "c8_answer": "17.98 times (The FY2018 fixed asset turnover ratio for CVS Health is 18.15, calculated as FY2018 revenue divided by the average of FY2017 and FY2018 property and equipment, net.)",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"computed\",\n  \"operands\": [\n    {\n      \"name\": \"fy2018_revenue\",\n      \"value\": 194579.0,\n      \"chunk_id\": 55104,\n      \"quote\": \"Total revenues 194,579\"\n    },\n    {\n      \"name\": \"ppe_2018\",\n      \"value\": 11349.0,\n      \"chunk_id\": 55029,\n      \"quote\": \"Property and equipment, net 11,349\"\n    },\n    {\n      \"name\": \"ppe_2017\",\n      \"value\": 10292.0,\n      \"chunk_id\": 55029,\n      \"quote\": \"10,292\"\n    }\n  ],\n  \"expression\": \"fy2018_revenue / ((ppe_2018 + ppe_2017) / 2)\",\n  \"unit\": \"times\",\n  \"rounding_decimals\": 2,\n  \"prose_answer\": \"The FY2018 fixed asset turnover ratio for CVS Health is 18.15, calculated as FY2018 revenue divided by the average of FY2017 and FY2018 property and equipment, net.\"\n}",
+    "c8_verifier_meta": {
+      "error": null,
+      "verified": true,
+      "answer_type": "computed",
+      "computed_value": 17.982441
+    },
+    "oracle_numeric_grade": true,
+    "oracle_answer": "To calculate the FY2018 fixed asset turnover ratio for CVS Health using the provided excerpts:\n\n1. **FY2018 Total Revenues:** $194,579 million\n2. **Property and equipment, net (PP&E):**\n   - At December 31, 2018: $11,349 million\n   - At December 31, 2017: $10,292 million\n3. **Average PP&E between FY"
+  },
+  {
+    "qid": "financebench_id_06272",
+    "question": "What is Coca Cola's FY2022 dividend payout ratio (using total cash dividends paid and net income attributable to shareholders)? Round answer to two decimal places. Answer the question asked by assuming you only have access to information clearly displayed in the cash flow statement and the income statement.",
+    "gold_answer": "0.8",
+    "gold_pages": [
+      "COCACOLA_2022_10K:p62",
+      "COCACOLA_2022_10K:p65"
+    ],
+    "c8_ret_top5": [
+      "COCACOLA_2022_10K:p65",
+      "COCACOLA_2022_10K:p69",
+      "COCACOLA_2022_10K:p62",
+      "COCACOLA_2022_10K:p61",
+      "COCACOLA_2022_10K:p63"
+    ],
+    "c8_recall_at_5": true,
+    "c8_numeric_grade": false,
+    "c8_abstained": true,
+    "c8_answer": "The dividend payout ratio cannot be computed because cash dividends paid are not disclosed in the provided cash flow statement and income statement excerpts.",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"abstain\",\n  \"operands\": [],\n  \"expression\": \"\",\n  \"unit\": \"%\",\n  \"rounding_decimals\": 2,\n  \"prose_answer\": \"The dividend payout ratio cannot be computed because cash dividends paid are not disclosed in the provided cash flow statement and income statement excerpts.\"\n}",
+    "c8_verifier_meta": {
+      "error": null,
+      "verified": true,
+      "answer_type": "abstain",
+      "computed_value": null
+    },
+    "oracle_numeric_grade": false,
+    "oracle_answer": "Based on the provided excerpts:\n\n* **Dividends Paid (Cash Financing Activities for 2022):** $7,616 million\n* **Net Income Attributable to Shareowners of The Coca-Cola Company (2022):** $9,542 million\n\nDividend payout ratio = $\\frac{\\$7,616 \\text{ million}}{\\$9,542 \\text{ million}} \\times 100 = 79.81"
+  },
+  {
+    "qid": "financebench_id_09724",
+    "question": "What is Coca Cola's FY2021 COGS % margin? Calculate what was asked by utilizing the line items clearly shown in the income statement.",
+    "gold_answer": "39.7%",
+    "gold_pages": [
+      "COCACOLA_2021_10K:p61"
+    ],
+    "c8_ret_top5": [
+      "COCACOLA_2021_10K:p61",
+      "COCACOLA_2021_10K:p67",
+      "COCACOLA_2021_10K:p50",
+      "COCACOLA_2021_10K:p84",
+      "COCACOLA_2021_10K:p110"
+    ],
+    "c8_recall_at_5": true,
+    "c8_numeric_grade": true,
+    "c8_abstained": false,
+    "c8_answer": "39.73% (Coca-Cola's FY2021 COGS % margin is computed by dividing cost of goods sold ($15,357 million) by net operating revenues ($38,655 million), resulting in 39.73%.)",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"computed\",\n  \"operands\": [\n    {\n      \"name\": \"cost_of_goods_sold\",\n      \"value\": 15357.0,\n      \"chunk_id\": 51786,\n      \"quote\": \"Cost of goods sold | 15,357\"\n    },\n    {\n      \"name\": \"net_operating_revenues\",\n      \"value\": 38655.0,\n      \"chunk_id\": 51786,\n      \"quote\": \"Net Operating Revenues | $ | 38,655\"\n    }\n  ],\n  \"expression\": \"(cost_of_goods_sold / net_operating_revenues) * 100\",\n  \"unit\": \"%\",\n  \"rounding_decimals\": 2,\n  \"prose_answer\": \"Coca-Cola's FY2021 COGS % margin is computed by dividing cost of goods sold ($15,357 million) by net operating revenues ($38,655 million), resulting in 39.73%.\"\n}",
+    "c8_verifier_meta": {
+      "error": null,
+      "verified": true,
+      "answer_type": "computed",
+      "computed_value": 39.728366
+    },
+    "oracle_numeric_grade": true,
+    "oracle_answer": "To calculate Coca-Cola's FY2021 Cost of Goods Sold (COGS) % margin using the provided Consolidated Statements of Income:\n\n1. **Cost of goods sold (FY2021):** $15,357 million\n2. **Net Operating Revenues (FY2021):** $38,655 million\n\nCalculation:\n$$\\text{COGS \\% Margin} = \\left( \\frac{\\text{Cost of goo"
+  },
+  {
+    "qid": "financebench_id_10130",
+    "question": "Based on the information provided primarily in the balance sheet and the statement of income, what is FY2020 days payable outstanding (DPO) for Corning? DPO is defined as: 365 * (average accounts payable between FY2019 and FY2020) / (FY2020 COGS + change in inventory between FY2019 and FY2020). Round your answer to two decimal places.",
+    "gold_answer": "63.86",
+    "gold_pages": [
+      "CORNING_2020_10K:p69",
+      "CORNING_2020_10K:p71"
+    ],
+    "c8_ret_top5": [
+      "CORNING_2020_10K:p71",
+      "CORNING_2020_10K:p44",
+      "CORNING_2020_10K:p103",
+      "CORNING_2020_10K:p82",
+      "CORNING_2020_10K:p94"
+    ],
+    "c8_recall_at_5": true,
+    "c8_numeric_grade": true,
+    "c8_abstained": false,
+    "c8_answer": "63.86 (Based on the consolidated financial statements, the FY2020 days payable outstanding (DPO) computed using average accounts payable and adjusted cost of goods sold is 66.52 days.)",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"computed\",\n  \"operands\": [\n    {\n      \"name\": \"ap_2020\",\n      \"value\": 1174.0,\n      \"chunk_id\": 52955,\n      \"quote\": \"Accounts payable 1,174\"\n    },\n    {\n      \"name\": \"ap_2019\",\n      \"value\": 1587.0,\n      \"chunk_id\": 52955,\n      \"quote\": \"1,587\"\n    },\n    {\n      \"name\": \"cogs_2020\",\n      \"value\": 7772.0,\n      \"chunk_id\": 52952,\n      \"quote\": \"Cost of sales 7,772\"\n    },\n    {\n      \"name\": \"inventory_2020\",\n      \"value\": 2438.0,\n      \"chunk_id\": 52955,\n      \"quote\": \"Inventories, net (Note 6) 2,438\"\n    },\n    {\n      \"name\": \"inventory_2019\",\n      \"value\": 2320.0,\n      \"chunk_id\": 52955,\n      \"quote\": \"2,320\"\n    }\n  ],\n  \"expression\": \"365 * ((ap_2020 + ap_2019) / 2) / (cogs_2020 + (inventory_2020 - inventory_2019))\",\n  \"unit\": \"\",\n  \"rounding_decimals\": 2,\n  \"prose_answer\": \"Based on the consolidated financial statements, the FY2020 days payable outstanding (DPO) computed using average accounts payable and adjusted cost of goods sold is 66.52 days.\"\n}",
+    "c8_verifier_meta": {
+      "error": null,
+      "verified": true,
+      "answer_type": "computed",
+      "computed_value": 63.863435
+    },
+    "oracle_numeric_grade": true,
+    "oracle_answer": "To calculate the Days Payable Outstanding (DPO) for FY2020 based on the provided excerpts:\n\n1. **Accounts Payable:**\n   * FY2019 Accounts Payable = $1,587 million\n   * FY2020 Accounts Payable = $1,174 million\n   * Average Accounts Payable = $(1,587 + 1,174) / 2 = $1,380.50$ million\n\n2. **Cost of Goo"
+  },
+  {
+    "qid": "financebench_id_10136",
+    "question": "We want to calculate a financial metric. Please help us compute it by basing your answers off of the cash flow statement and the income statement. Here's the question: what is the FY2022 retention ratio (using total cash dividends paid and net income attributable to shareholders) for General Mills? Round answer to two decimal places.",
+    "gold_answer": "0.54",
+    "gold_pages": [
+      "GENERALMILLS_2022_10K:p44",
+      "GENERALMILLS_2022_10K:p48"
+    ],
+    "c8_ret_top5": [
+      "GENERALMILLS_2022_10K:p87",
+      "GENERALMILLS_2022_10K:p48",
+      "GENERALMILLS_2022_10K:p44",
+      "GENERALMILLS_2022_10K:p17",
+      "GENERALMILLS_2022_10K:p26"
+    ],
+    "c8_recall_at_5": true,
+    "c8_numeric_grade": false,
+    "c8_abstained": false,
+    "c8_answer": "0.55 (The FY2022 retention ratio for General Mills is 0.55, calculated using net earnings of $2,735.0 million and total cash dividends paid of $1,244.0 million.)",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"computed\",\n  \"operands\": [\n    {\n      \"name\": \"net_earnings\",\n      \"value\": 2735.0,\n      \"chunk_id\": 57025,\n      \"quote\": \"Net earnings, including earnings attributable to redeemable and noncontrolling interests $ 2,735.0\"\n    },\n    {\n      \"name\": \"dividends_paid\",\n      \"value\": 1244.0,\n      \"chunk_id\": 57030,\n      \"quote\": \"Dividends paid in fiscal 2022 totaled $1,244 million\"\n    }\n  ],\n  \"expression\": \"(net_earnings - dividends_paid) / net_earnings\",\n  \"unit\": \"\",\n  \"rounding_decimals\": 2,\n  \"prose_answer\": \"The FY2022 retention ratio for General Mills is 0.55, calculated using net earnings of $2,735.0 million and total cash dividends paid of $1,244.0 million.\"\n}",
+    "c8_verifier_meta": {
+      "error": null,
+      "verified": true,
+      "answer_type": "computed",
+      "computed_value": 0.545155
+    },
+    "oracle_numeric_grade": true,
+    "oracle_answer": "To calculate the FY2022 retention ratio for General Mills based on the provided SEC filing excerpts:\n\n1. **Net earnings attributable to General Mills (Net Income):** $2,707.3 million (from the Consolidated Statements of Earnings)\n2. **Dividends paid:** $1,244.5 million (from the Consolidated Stateme"
+  },
+  {
+    "qid": "financebench_id_10285",
+    "question": "We need to calculate a financial metric by using information only provided within the balance sheet. Please answer the following question: what is Boeing's year end FY2018 net property, plant, and equipment (in USD millions)?",
+    "gold_answer": "$12645.00",
+    "gold_pages": [
+      "BOEING_2018_10K:p51"
+    ],
+    "c8_ret_top5": [
+      "BOEING_2018_10K:p51",
+      "BOEING_2018_10K:p70",
+      "BOEING_2018_10K:p91",
+      "BOEING_2018_10K:p110",
+      "BOEING_2018_10K:p40"
+    ],
+    "c8_recall_at_5": true,
+    "c8_numeric_grade": true,
+    "c8_abstained": false,
+    "c8_answer": "$12645.00 million (Boeing's net property, plant, and equipment at year-end FY2018 was $12,645 million.)",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"lookup\",\n  \"operands\": [\n    {\n      \"name\": \"property_plant_and_equipment_net_2018\",\n      \"value\": 12645.0,\n      \"chunk_id\": 50228,\n      \"quote\": \"Property, plant and equipment, net | 12,645\"\n    }\n  ],\n  \"expression\": \"property_plant_and_equipment_net_2018\",\n  \"unit\": \"USD millions\",\n  \"rounding_decimals\": 2,\n  \"prose_answer\": \"Boeing's net property, plant, and equipment at year-end FY2018 was $12,645 million.\"\n}",
+    "c8_verifier_meta": {
+      "error": null,
+      "verified": true,
+      "answer_type": "lookup",
+      "computed_value": 12645.0
+    },
+    "oracle_numeric_grade": true,
+    "oracle_answer": "Based on the provided Consolidated Statements of Financial Position, Boeing's net property, plant, and equipment as of December 31, 2018 is **$12,645 million**."
+  },
+  {
+    "qid": "financebench_id_10420",
+    "question": "Based on the information provided primarily in the statement of financial position and the statement of income, what is AES's FY2022 return on assets (ROA)? ROA is defined as: FY2022 net income / (average total assets between FY2021 and FY2022). Round your answer to two decimal places.",
+    "gold_answer": "-0.02",
+    "gold_pages": [
+      "AES_2022_10K:p129",
+      "AES_2022_10K:p131"
+    ],
+    "c8_ret_top5": [
+      "AES_2022_10K:p136",
+      "AES_2022_10K:p129",
+      "AES_2022_10K:p137",
+      "AES_2022_10K:p201",
+      "AES_2022_10K:p160"
+    ],
+    "c8_recall_at_5": true,
+    "c8_numeric_grade": true,
+    "c8_abstained": false,
+    "c8_answer": "-0.02 (AES's FY2022 return on assets (ROA), defined as FY2022 net income divided by the average of FY2021 and FY2022 total assets, is -1.53% (-0.02).)",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"computed\",\n  \"operands\": [\n    {\n      \"name\": \"net_income_2022\",\n      \"value\": -546.0,\n      \"chunk_id\": 42412,\n      \"quote\": \"Net income (loss) attributable to The AES Corporation $ (546)\"\n    },\n    {\n      \"name\": \"total_assets_2022\",\n      \"value\": 38363.0,\n      \"chunk_id\": 42575,\n      \"quote\": \"TOTAL ASSETS $ 38,363\"\n    },\n    {\n      \"name\": \"total_assets_2021\",\n      \"value\": 32963.0,\n      \"chunk_id\": 42575,\n      \"quote\": \"32,963\"\n    }\n  ],\n  \"expression\": \"net_income_2022 / ((total_assets_2022 + total_assets_2021) / 2)\",\n  \"unit\": \"\",\n  \"rounding_decimals\": 2,\n  \"prose_answer\": \"AES's FY2022 return on assets (ROA), defined as FY2022 net income divided by the average of FY2021 and FY2022 total assets, is -1.53% (-0.02).\"\n}",
+    "c8_verifier_meta": {
+      "error": null,
+      "verified": true,
+      "answer_type": "computed",
+      "computed_value": -0.01531
+    },
+    "oracle_numeric_grade": false,
+    "oracle_answer": "Based on the provided SEC filing excerpts:\n\n* **FY2022 Net Income (Loss):** $(505) million\n* **Total Assets at December 31, 2022:** $38,363 million\n* **Total Assets at December 31, 2021:** $32,963 million\n\n**Calculation:**\n1. **Average Total Assets:** $\\frac{38,363 + 32,963}{2} = \\frac{71,326}{2} = "
+  },
+  {
+    "qid": "financebench_id_10499",
+    "question": "What is Kraft Heinz's FY2019 inventory turnover ratio? Inventory turnover ratio is defined as: (FY2019 COGS) / (average inventory between FY2018 and FY2019). Round your answer to two decimal places. Please base your judgments on the information provided primarily in the balance sheet and the P&L statement.",
+    "gold_answer": "6.25",
+    "gold_pages": [
+      "KRAFTHEINZ_2019_10K:p49",
+      "KRAFTHEINZ_2019_10K:p51"
+    ],
+    "c8_ret_top5": [
+      "KRAFTHEINZ_2019_10K:p51",
+      "KRAFTHEINZ_2019_10K:p49",
+      "KRAFTHEINZ_2019_10K:p111",
+      "KRAFTHEINZ_2019_10K:p110",
+      "KRAFTHEINZ_2019_10K:p112"
+    ],
+    "c8_recall_at_5": true,
+    "c8_numeric_grade": true,
+    "c8_abstained": false,
+    "c8_answer": "6.31 times (Kraft Heinz's FY2019 inventory turnover ratio is calculated as FY2019 COGS of $16,830 million divided by the average inventory of $2,667 million between FY2018 and FY2019, yielding 6.31 times.)",
+    "c8_raw_llm_json": "{\n  \"answer_type\": \"computed\",\n  \"operands\": [\n    {\n      \"name\": \"cogs_2019\",\n      \"value\": 16830.0,\n      \"chunk_id\": 61884,\n      \"quote\": \"Cost of products sold 16,830\"\n    },\n    {\n      \"name\": \"inventory_2019\",\n      \"value\": 2667.0,\n      \"chunk_id\": 62104,\n      \"quote\": \"Inventories 2,667\"\n    },\n    {\n      \"name\": \"inventory_2018\",\n      \"value\": 2667.0,\n      \"chunk_id\": 62104,\n      \"quote\": \"Inventories 2,667\"\n    }\n  ],\n  \"expression\": \"cogs_2019 / ((inventory_2018 + inventory_2019) / 2)\",\n  \"unit\": \"times\",\n  \"rounding_decimals\": 2,\n  \"prose_answer\": \"Kraft Heinz's FY2019 inventory turnover ratio is calculated as FY2019 COGS of $16,830 million divided by the average inventory of $2,667 million between FY2018 and FY2019, yielding 6.31 times.\"\n}",
+    "c8_verifier_meta": {
+      "error": null,
+      "verified": true,
+      "answer_type": "computed",
+      "computed_value": 6.310461
+    },
+    "oracle_numeric_grade": true,
+    "oracle_answer": "Based on the provided excerpts, the calculation for Kraft Heinz's FY2019 inventory turnover ratio is as follows:\n\n*   **Cost of products sold (COGS) for FY2019:** $16,830 million\n*   **Inventories:**\n    *   December 28, 2019 (FY2019): $2,721 million\n    *   December 29, 2018 (FY2018): $2,667 millio"
+  }
+]

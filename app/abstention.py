@@ -1,7 +1,7 @@
 import re
 from dataclasses import dataclass
 
-from app.retriever import COMPANY_ALIASES
+from app.retriever import COMPANY_ALIASES, doc_company_prefix
 
 CORP_SUFFIX_RE = re.compile(
     r"\b([A-Z][A-Za-z0-9&\.\-]+(?:\s+[A-Z][A-Za-z0-9&\.\-]+){0,3})\s+"
@@ -57,7 +57,7 @@ def _matched_tenant_prefixes(
     docs_meta: list[tuple[str, str, int, list[int], str]],
 ) -> set[str]:
     low = question.lower()
-    tenant_prefixes = {d[0].split("_")[0].upper() for d in docs_meta}
+    tenant_prefixes = {doc_company_prefix(d[0]) for d in docs_meta}
     matched: set[str] = set()
 
     for prefix, aliases in COMPANY_ALIASES.items():
@@ -71,7 +71,7 @@ def _matched_tenant_prefixes(
     for doc_id, company, _, _, _ in docs_meta:
         comp_clean = company.lower().strip()
         if len(comp_clean) >= 3 and _has_phrase(low, comp_clean):
-            matched.add(doc_id.split("_")[0].upper())
+            matched.add(doc_company_prefix(doc_id))
     return matched
 
 def check_pre_llm_abstention(
@@ -112,7 +112,7 @@ def check_pre_llm_abstention(
         if req_years:
             covered: set[int] = set()
             for doc_id, _, fy, yrs_cov, _ in docs_meta:
-                if doc_id.split("_")[0].upper() in matched_prefixes:
+                if doc_company_prefix(doc_id) in matched_prefixes:
                     covered.add(fy)
                     covered.update(yrs_cov or [])
             buffered = set(covered)

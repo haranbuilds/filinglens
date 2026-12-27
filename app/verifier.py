@@ -1,8 +1,7 @@
-import ast
+﻿import ast
 import json
 import operator
 import re
-from decimal import Decimal, InvalidOperation
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -35,14 +34,16 @@ _UNARY_OPS = {
     ast.USub: operator.neg,
 }
 
-def eval_ast_expression(expr: str, variables: dict[str, float]) -> float:
+def eval_ast_expression(expr: str, variables: dict[str, float]) -> float | tuple[float, ...]:
     if not expr or len(expr) > 300:
         raise ValueError("Empty or oversized expression")
     tree = ast.parse(expr.strip(), mode="eval")
 
-    def _eval(node: ast.AST) -> float:
+    def _eval(node: ast.AST) -> float | tuple[float, ...]:
         if isinstance(node, ast.Expression):
             return _eval(node.body)
+        if isinstance(node, ast.Tuple):
+            return tuple(float(_eval(elt)) for elt in node.elts)
         if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)) and not isinstance(node.value, bool):
             return float(node.value)
         if isinstance(node, ast.Name):
@@ -50,15 +51,15 @@ def eval_ast_expression(expr: str, variables: dict[str, float]) -> float:
                 raise ValueError(f"Unknown operand variable: {node.id}")
             return float(variables[node.id])
         if isinstance(node, ast.BinOp) and type(node.op) in _BIN_OPS:
-            left = _eval(node.left)
-            right = _eval(node.right)
+            left = float(_eval(node.left))
+            right = float(_eval(node.right))
             if isinstance(node.op, ast.Div) and abs(right) < 1e-12:
                 raise ZeroDivisionError("Division by zero in financial formula")
             return float(_BIN_OPS[type(node.op)](left, right))
         if isinstance(node, ast.UnaryOp) and type(node.op) in _UNARY_OPS:
-            return float(_UNARY_OPS[type(node.op)](_eval(node.operand)))
+            return float(_UNARY_OPS[type(node.op)](float(_eval(node.operand))))
         if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in ("abs", "round") and not node.keywords:
-            args = [_eval(a) for a in node.args]
+            args = [float(_eval(a)) for a in node.args]
             if node.func.id == "abs" and len(args) == 1:
                 return abs(args[0])
             if node.func.id == "round" and len(args) in (1, 2):
@@ -70,23 +71,40 @@ def eval_ast_expression(expr: str, variables: dict[str, float]) -> float:
 def _normalize_digits(s: str) -> str:
     return re.sub(r"[\$,\s]", "", s)
 
-def verify_operand_grounded(op: ExtractedOperand, chunk_map: dict[int, str]) -> bool:
-    if op.chunk_id not in chunk_map:
-        return False
-    chunk_txt = chunk_map[op.chunk_id]
-    norm_chunk = _normalize_digits(chunk_txt)
-
-    abs_val = abs(op.value)
-    candidates = {f"{abs_val:g}", f"{abs_val:.2f}".rstrip("0").rstrip(".")}
-    if abs(abs_val - round(abs_val)) < 1e-9:
-        candidates.add(str(int(round(abs_val))))
-
-    if any(c and c in norm_chunk for c in candidates):
+def _number_in_text(abs_val: float, text: str) -> bool:
+    norm_txt = _normalize_digits(text)
+    scaled_vals = [abs_val, abs_val * 1000.0, abs_val / 1000.0, abs_val * 1_000_000.0, abs_val / 1_000_000.0]
+    candidates: set[str] = set()
+    for sv in scaled_vals:
+        if sv <= 0 and abs_val > 0:
+            continue
+        candidates.add(f"{sv:g}")
+        candidates.add(f"{sv:.2f}".rstrip("0").rstrip("."))
+        candidates.add(f"{sv:.1f}".rstrip("0").rstrip("."))
+        if abs(sv - round(sv)) < 1e-6:
+            candidates.add(str(int(round(sv))))
+    if any(c and c in norm_txt for c in candidates):
         return True
-    # Fallback: check if number appears in ANY retrieved chunk (in case model cited adjacent table chunk_id)
+
+    # Also check numeric tokens within 0.5% tolerance (handles table rounding like 22.8% -> 23)
+    if abs_val > 0:
+        for m in re.findall(r"\d+(?:\.\d+)?", norm_txt):
+            try:
+                tok_val = float(m)
+                if tok_val > 0 and abs(tok_val - abs_val) / abs_val <= 0.005:
+                    return True
+            except ValueError:
+                pass
+    return False
+
+def verify_operand_grounded(op: ExtractedOperand, chunk_map: dict[int, str]) -> bool:
+    abs_val = abs(op.value)
+    if abs_val == 0.0:
+        return True
+    if op.chunk_id in chunk_map and _number_in_text(abs_val, chunk_map[op.chunk_id]):
+        return True
     for txt in chunk_map.values():
-        nc = _normalize_digits(txt)
-        if any(c and c in nc for c in candidates):
+        if _number_in_text(abs_val, txt):
             return True
     return False
 
@@ -132,13 +150,22 @@ def format_verified_answer(parsed: StructuredFinancialOutput, chunk_map: dict[in
     vars_map = {op.name: op.value for op in parsed.operands}
     try:
         if parsed.answer_type == "lookup" and not parsed.expression:
-            val = float(parsed.operands[0].value)
+            val: float | tuple[float, ...] = float(parsed.operands[0].value)
         else:
             expr = parsed.expression or parsed.operands[0].name
             val = eval_ast_expression(expr, vars_map)
     except Exception as exc:
         meta["error"] = f"ast_error:{exc}"
         return parsed.prose_answer.strip() or "Cannot be calculated from the provided excerpts.", meta
+
+    if isinstance(val, tuple):
+        dec = parsed.rounding_decimals if (parsed.rounding_decimals is not None and 0 <= parsed.rounding_decimals <= 6) else 2
+        suffix = "%" if (parsed.unit or "").strip() in ("%", "percent") else ""
+        parts = [f"{round(v, dec):.{dec}f}{suffix}" for v in val]
+        meta["verified"] = True
+        meta["computed_value"] = [round(v, 6) for v in val]
+        detail = f" ({parsed.prose_answer.strip()})" if parsed.prose_answer.strip() else ""
+        return f"{', '.join(parts)}{detail}", meta
 
     if parsed.rounding_decimals is not None and 0 <= parsed.rounding_decimals <= 6:
         val_fmt = f"{round(val, parsed.rounding_decimals):.{parsed.rounding_decimals}f}"

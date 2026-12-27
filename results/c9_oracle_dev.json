@@ -1,0 +1,28 @@
+{
+  "tag": "c9_oracle_dev",
+  "split": "dev",
+  "oracle": true,
+  "git_sha": "5490c4b215bff1804f92a69c8b8e415f8735a999",
+  "llm_model_id": "gemini-3.5-flash-lite",
+  "embedding_model_id": "BAAI/bge-base-en-v1.5",
+  "temperature": 0.0,
+  "prompt_hash": "ee5b95781edf27aaf46038a02f93357762d56b4f27a3c6212c186ceba6c46d66",
+  "chunk_config": {
+    "max_tokens": 384,
+    "embed_cap": 512
+  },
+  "counts": {
+    "total_answerable": 51,
+    "numeric_answerable": 42,
+    "non_numeric_answerable": 9,
+    "page_recall_at_5": "51/51 (100.0%)",
+    "page_mrr": 1.0,
+    "numeric_accuracy": "32/42 (76.2%)",
+    "false_abstention_rate": "5/51 (9.8%)",
+    "abstention_recall": "N/A"
+  },
+  "latency_ms": {
+    "p50": 2062.5,
+    "p95": 17577.6
+  }
+}

@@ -1,4 +1,4 @@
-﻿from evals.grader import compute_retrieval_metrics, grade_numeric_answer
+from evals.grader import compute_retrieval_metrics, grade_numeric_answer
 
 def test_numeric_grader_units_and_scale():
     assert grade_numeric_answer("Total revenue was $5,005 million in FY22.", "$5005 million") is True
