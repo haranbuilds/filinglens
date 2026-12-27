@@ -12,6 +12,17 @@ c10 = {
     for l in Path("results/.ckpt_c10_final_test.jsonl").read_text("utf-8").splitlines() if l.strip()
 }
 
+def _load_trace_pages() -> dict[str, list[tuple[str, int]]]:
+    import psycopg
+    from app.config import settings
+    with psycopg.connect(settings.database_url) as conn:
+        cmap = {int(r[0]): (str(r[1]), int(r[2])) for r in conn.execute("SELECT chunk_id, doc_id, page FROM chunks").fetchall()}
+        tmap = {}
+        for tid, cids in conn.execute("SELECT trace_id, retrieved_ids FROM traces").fetchall():
+            tmap[tid] = [cmap[c] for c in (cids or []) if c in cmap]
+    return tmap
+
+trace_pages = _load_trace_pages()
 correct, wrong_confident, refused = 0, 0, 0
 wrong_with_r5, wrong_without_r5 = 0, 0
 refused_with_r5, refused_without_r5 = 0, 0
@@ -25,7 +36,7 @@ for qid in test_ids:
     if abst:
         all_ans_refused += 1
     gold = {(ev["doc_name"], int(ev["evidence_page_num"])) for ev in q.get("evidence", [])}
-    ret_p = [(x[0], int(x[1])) for x in rec.get("ret_pages", [])]
+    ret_p = [(x[0], int(x[1])) for x in rec.get("ret_pages", [])] or trace_pages.get(rec.get("trace_id", ""), [])
     hit5, _ = compute_retrieval_metrics(ret_p, gold, k=5)
 
     g = grade_numeric_answer(pred, q["answer"], q["question"])

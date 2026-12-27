@@ -22,7 +22,18 @@ def _boot_paired(a: np.ndarray, b: np.ndarray, n_boot: int = 10000, seed: int = 
     d_lo, d_hi = np.percentile(d_means, [2.5, 97.5])
     return f"[{b_lo:.3f}, {b_hi:.3f}]", f"[{d_lo:+.3f}, {d_hi:+.3f}]"
 
+def _load_trace_pages() -> dict[str, list[tuple[str, int]]]:
+    import psycopg
+    from app.config import settings
+    with psycopg.connect(settings.database_url) as conn:
+        cmap = {int(r[0]): (str(r[1]), int(r[2])) for r in conn.execute("SELECT chunk_id, doc_id, page FROM chunks").fetchall()}
+        tmap = {}
+        for tid, cids in conn.execute("SELECT trace_id, retrieved_ids FROM traces").fetchall():
+            tmap[tid] = [cmap[c] for c in (cids or []) if c in cmap]
+    return tmap
+
 def main() -> None:
+    trace_pages = _load_trace_pages()
     test_ids = json.loads(Path("evals/test_ids.json").read_text("utf-8"))["question_ids"]
     all_qs = {
         json.loads(l)["financebench_id"]: json.loads(l)
@@ -45,8 +56,8 @@ def main() -> None:
         rec2 = c2[f"q:{qid}"]
         rec10 = c10[f"q:{qid}"]
 
-        p2 = [(x[0], int(x[1])) for x in rec2.get("ret_pages", [])]
-        p10 = [(x[0], int(x[1])) for x in rec10.get("ret_pages", [])]
+        p2 = [(x[0], int(x[1])) for x in rec2.get("ret_pages", [])] or trace_pages.get(rec2.get("trace_id", ""), [])
+        p10 = [(x[0], int(x[1])) for x in rec10.get("ret_pages", [])] or trace_pages.get(rec10.get("trace_id", ""), [])
         h2, rr2 = compute_retrieval_metrics(p2, gold, k=5)
         h10, rr10 = compute_retrieval_metrics(p10, gold, k=5)
         r5_2.append(float(h2))
