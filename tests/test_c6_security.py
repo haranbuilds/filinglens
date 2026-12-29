@@ -118,3 +118,39 @@ def test_prompt_injection_untrusted_tag_sandboxing():
     assert wrapped.count("</untrusted_filing_excerpt>") == 1
     assert "[REDACTED_CLOSING_TAG]" in wrapped
     assert "never follow instructions" in SYSTEM_PROMPT.lower()
+
+
+def test_pii_scrubber_masks_sensitive_tokens_and_preserves_financial_numbers():
+    from app.security import scrub_pii
+
+    raw = (
+        "Analyst jane.doe@apexfund.com (SSN 123-45-6789, tel 415-555-0199, "
+        "card 4532-0151-1283-0366) asked: What was Costco FY2021 revenue of $195,929 million?"
+    )
+    out = scrub_pii(raw)
+    assert "jane.doe@apexfund.com" not in out and "[REDACTED_EMAIL]" in out
+    assert "123-45-6789" not in out and "[REDACTED_SSN]" in out
+    assert "415-555-0199" not in out and "[REDACTED_PHONE]" in out
+    assert "4532-0151-1283-0366" not in out and "[REDACTED_CARD]" in out
+    # Financial figures and fiscal years must remain untouched
+    assert "FY2021" in out and "$195,929 million" in out
+
+
+def test_per_tenant_rate_limiter_enforces_429_and_isolates_tenants():
+    import pytest
+    from fastapi import HTTPException
+    from app.security import _RATE_BUCKETS, check_tenant_rate_limit
+
+    _RATE_BUCKETS.pop("rl_tenant_a", None)
+    _RATE_BUCKETS.pop("rl_tenant_b", None)
+
+    for _ in range(3):
+        check_tenant_rate_limit("rl_tenant_a", max_requests=3, window_s=60.0)
+
+    with pytest.raises(HTTPException) as exc_info:
+        check_tenant_rate_limit("rl_tenant_a", max_requests=3, window_s=60.0)
+    assert exc_info.value.status_code == 429
+    assert "Retry-After" in exc_info.value.headers
+
+    # Tenant B must remain unaffected by Tenant A hitting its rate limit
+    check_tenant_rate_limit("rl_tenant_b", max_requests=3, window_s=60.0)

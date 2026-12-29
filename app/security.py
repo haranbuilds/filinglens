@@ -99,3 +99,36 @@ def format_untrusted_context(rows: list[RetrievedChunkRow]) -> str:
             f"</untrusted_filing_excerpt>"
         )
     return "\n\n".join(blocks)
+
+# Financial-safe PII patterns (non-alphanumeric boundaries, zero touch on GAAP figures/years)
+_PII_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
+    (re.compile(r"(?<![A-Za-z0-9._%+\-])[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}(?![A-Za-z0-9])"), "[REDACTED_EMAIL]"),
+    (re.compile(r"(?<!\d)\d{3}-\d{2}-\d{4}(?!\d)"), "[REDACTED_SSN]"),
+    (re.compile(r"(?<!\d)(?:\+1[\s.\-]?)?\(?\d{3}\)?[\s.\-]\d{3}[\s.\-]\d{4}(?!\d)"), "[REDACTED_PHONE]"),
+    (re.compile(r"(?<!\d)(?:\d{4}[\s\-]){3}\d{4}(?!\d)"), "[REDACTED_CARD]"),
+)
+
+
+def scrub_pii(text: str) -> str:
+    """Redact emails, SSNs, phone numbers, and payment cards before external LLM calls or trace logging."""
+    cleaned = text
+    for pattern, placeholder in _PII_PATTERNS:
+        cleaned = pattern.sub(placeholder, cleaned)
+    return cleaned
+
+_RATE_BUCKETS: dict[str, list[float]] = {}
+
+def check_tenant_rate_limit(tenant_id: str, max_requests: int = 120, window_s: float = 60.0) -> None:
+    """Enforce per-tenant sliding-window rate limiting (raises 429 Too Many Requests with Retry-After)."""
+    now = time.monotonic()
+    cutoff = now - window_s
+    hits = [t for t in _RATE_BUCKETS.get(tenant_id, []) if t > cutoff]
+    if len(hits) >= max_requests:
+        retry_after = max(1, int(window_s - (now - hits[0])) + 1)
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail=f"Rate limit exceeded for tenant {tenant_id}.",
+            headers={"Retry-After": str(retry_after)},
+        )
+    hits.append(now)
+    _RATE_BUCKETS[tenant_id] = hits

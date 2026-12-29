@@ -22,7 +22,7 @@ from app.abstention import check_pre_llm_abstention, enforce_post_verifier_gate
 from app.chunker import DualTokenizerChunker
 from app.config import settings
 from app.retriever import HybridRetriever, doc_company_prefix
-from app.security import RetrievedChunkRow, format_untrusted_context, require_tenant_id
+from app.security import RetrievedChunkRow, format_untrusted_context, check_tenant_rate_limit, require_tenant_id, scrub_pii
 from app.verifier import format_verified_answer, parse_structured_json
 from app.xbrl import format_xbrl_reference
 
@@ -114,7 +114,7 @@ async def lifespan(_: FastAPI):
 app = FastAPI(title="FilingLens", version="2.0.0", lifespan=lifespan)
 
 
-async def _call_llm_json(http_client: httpx.AsyncClient, user_prompt: str) -> str:
+async def _call_llm_json(http_client: httpx.AsyncClient, user_prompt: str) -> tuple[str, dict[str, Any]]:
     """Invoke LLM chat completions in deterministic JSON mode with retry/backoff."""
     url = f"{settings.llm_base_url.rstrip('/')}/chat/completions"
     headers = {"Authorization": f"Bearer {settings.llm_api_key}"}
@@ -147,9 +147,15 @@ async def _call_llm_json(http_client: httpx.AsyncClient, user_prompt: str) -> st
             continue
 
         resp.raise_for_status()
-        choices = resp.json().get("choices") or []
+        body_json = resp.json()
+        choices = body_json.get("choices") or []
         msg = choices[0].get("message", {}) if choices else {}
-        return msg.get("content") or ""
+        usage = body_json.get("usage") or {}
+        p_tok = int(usage.get("prompt_tokens") or 0)
+        c_tok = int(usage.get("completion_tokens") or 0)
+        # Flash-Lite reference pricing ($0.10 / 1M input, $0.40 / 1M output)
+        cost_usd = round((p_tok * 0.10 + c_tok * 0.40) / 1_000_000.0, 7)
+        return (msg.get("content") or ""), {"prompt_tokens": p_tok, "completion_tokens": c_tok, "est_cost_usd": cost_usd}
 
     raise HTTPException(
         status_code=status.HTTP_502_BAD_GATEWAY,
@@ -197,13 +203,13 @@ async def _extract_and_verify(
     ctx_rows = state.retriever.expand_with_page_siblings(
         tenant_id, cand_rows, max_pages=6, max_total_chunks=12
     )
-    untrusted_ctx = format_untrusted_context(ctx_rows)
+    untrusted_ctx = scrub_pii(format_untrusted_context(ctx_rows))
     if xbrl_ref:
         untrusted_ctx = f"{untrusted_ctx}\n\n{xbrl_ref}"
     user_prompt = f"Excerpts:\n\n{untrusted_ctx}\n\nQuestion: {question}"
 
     t_llm = time.perf_counter()
-    raw_output = await _call_llm_json(state.http, user_prompt)
+    raw_output, tok_usage = await _call_llm_json(state.http, user_prompt)
     llm_ms = round((time.perf_counter() - t_llm) * 1000, 2)
 
     t_ver = time.perf_counter()
@@ -214,16 +220,23 @@ async def _extract_and_verify(
     parsed = parse_structured_json(raw_output)
     if parsed is not None:
         cand_answer, verify_meta = format_verified_answer(parsed, chunk_map)
+        verify_meta['usage'] = tok_usage
     else:
         cand_answer = "Not disclosed in the provided context (structured verification failed)."
         verify_meta = {"verified": False, "error": "json_parse_failed"}
+    verify_meta["usage"] = tok_usage
     verify_ms = round((time.perf_counter() - t_ver) * 1000, 2)
     return cand_answer, verify_meta, user_prompt, raw_output, llm_ms, verify_ms
 
 
 @app.get("/health")
 async def health() -> dict[str, str]:
-    return {"status": "ok"}
+    try:
+        async with state.pool.connection() as conn:
+            await conn.execute("SELECT 1")
+        return {"status": "ok", "db": "connected"}
+    except Exception as exc:
+        raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail="Database unreachable") from exc
 
 
 @app.post("/query", response_model=QueryResponse)
@@ -231,7 +244,9 @@ async def query_filings(
     req: QueryRequest,
     tenant_id: Annotated[str, Depends(require_tenant_id)],
 ) -> QueryResponse:
+    check_tenant_rate_limit(tenant_id)
     t_start = time.perf_counter()
+    req.question = scrub_pii(req.question)
     context_k = max(req.top_k, 10)
 
     # 1. RLS-scoped hybrid retrieval (connection released immediately before network LLM I/O)
