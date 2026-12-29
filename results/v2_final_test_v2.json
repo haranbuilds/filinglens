@@ -30,7 +30,7 @@
     "Page Recall@5 (n=175)": {
       "baseline": "107/175 (61.1%)",
       "final_v2": "145/175 (82.9%)",
-      "delta": "+21.7%",
+      "delta": "+21.7 pp",
       "final_ci95": "[0.771, 0.880]",
       "delta_ci95": "[+0.149, +0.286]"
     },
@@ -66,8 +66,9 @@
       "baseline": "N/A",
       "final_v2": "25/25 (100.0%)",
       "delta": "N/A",
-      "final_ci95": "[1.000, 1.000]",
+      "final_ci95": "[0.863, 1.000] (exact binomial)",
       "delta_ci95": "N/A"
     }
-  }
+  },
+  "non_numeric_judge_model": "gemini-3.5-flash-lite"
 }

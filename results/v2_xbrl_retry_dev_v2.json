@@ -19,10 +19,12 @@
     "page_mrr": 0.5625,
     "numeric_accuracy": "36/71 (50.7%)",
     "abstention_recall": "24/25 (96.0%)",
-    "false_abstention_rate": "15/99 (15.2%)"
+    "false_abstention_rate": "15/99 (15.2%)",
+    "non_numeric_accuracy": "20/28 (71.4%)"
   },
   "latency_ms": {
     "p50": 1651.6,
     "p95": 6382.3
-  }
+  },
+  "non_numeric_judge_model": "gemini-3.5-flash-lite"
 }

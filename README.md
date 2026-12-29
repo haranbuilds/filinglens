@@ -1,66 +1,224 @@
-# FilingLens: Multi-Tenant Financial Hybrid RAG & AST Citation Verifier
+# FilingLens
 
-> **NOTE:** Every metric table below is generated deterministically from `results/*.json` via `uv run python scripts/04_render_readme.py`. Hand-editing numbers fails CI (`--check`).
+**Ask about an SEC filing. Get an answer that cites the page, does its arithmetic in Python, and abstains when the evidence is missing.**
 
-## System Overview
-- **Corpus & Split Discipline:** 84 SEC filings across 32 companies split strictly by company (`0` company overlap: 51 dev / 99 held-out test answerables + 15 dev / 25 test unanswerable probes including in-company wrong-year queries).
-- **Models Locked (`temperature=0.0`):** LLM `gemini-3.5-flash-lite` | Embeddings `BAAI/bge-base-en-v1.5` (`384`-token dual-tokenizer cap, `<512` embed cap).
-- **Commit History (`C1`–`C10`):** `C1` compose/schema -> `C2` frozen grader & baselines -> `C3` trace post-mortem (`POSTMORTEM_V0.md`) -> `C4` coordinate table chunker -> `C5` `bm25s` hybrid RRF & reranker ablation (`DECISIONS.md`) -> `C6` PostgreSQL `NOBYPASSRLS` Row-Level Security & JWT auth -> `C7` Pydantic v2 + Python AST math/quote verifier -> `C8` pre-LLM/post-verifier abstention gates -> `C9` CI regression gate & script-rendered README -> `C10` one-shot held-out test release.
+FastAPI · PostgreSQL 16 + pgvector · bm25s · SEC EDGAR XBRL · Pydantic v2 · Gemini · Next.js 15
 
-## Isolated Retrieval Ablation on Dev (`51` Answerable Questions)
+Plain dense RAG fails on filings: fixed-size chunks separate table values from their unit headers, and LLMs slip on multi-step ratios.
 
-| Retrieval Configuration | Page Recall@5 | Page Recall@10 | Page Recall@20 |
-| :--- | :---: | :---: | :---: |
-| 1. Raw Dense (`BAAI/bge-base-en-v1.5`, no prefix, no metadata) | 18/51 (35.3%) | 25/51 (49.0%) | 34/51 (66.7%) |
-| 2. Raw Dense (+ BGE query prefix, no metadata) | 18/51 (35.3%) | 26/51 (51.0%) | 32/51 (62.7%) |
-| 3. Raw BM25 alone (`bm25s` + financial stemmer, no metadata) | 19/51 (37.3%) | 22/51 (43.1%) | 26/51 (51.0%) |
-| 4. Raw Hybrid RRF (`Dense + BM25`, no metadata) | 26/51 (51.0%) | 32/51 (62.7%) | 39/51 (76.5%) |
-| 5. Routed Dense (+ BGE prefix + company/year metadata) | 36/51 (70.6%) | 42/51 (82.4%) | 44/51 (86.3%) |
-| 6. Routed BM25 (+ company/year metadata) | 32/51 (62.7%) | 40/51 (78.4%) | 45/51 (88.2%) |
-| 7. **Routed Hybrid RRF (+ Statement Boosters, Selected)** | **42/51 (82.4%)** | **45/51 (88.2%)** | **47/51 (92.2%)** |
-| 8. Routed Hybrid + Cross-Encoder (`jina-reranker-v1-turbo-en`) | 39/51 (76.5%) | 45/51 (88.2%) | 48/51 (94.1%) |
+<!-- After capturing the screenshot, uncomment:
+![Workbench: answer on the left, cited filing page on the right](docs/workbench.png)
+-->
 
-## Dev Split End-to-End Progression (`51` Answerable + `15` Unanswerable Probes)
+## Results
 
-| Stage | Page Recall@5 | Page MRR | Numeric Accuracy | Answerable False Abstention | Unanswerable Abstention Recall | Latency p50 / p95 (ms) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| C2: Naive Baseline (384-tok fixed, Dense) | 19/51 (37.3%) | 0.1866 | 12/42 (28.6%) | N/A | 10/10 (100.0%) | 1627.3 / 3112.3 |
-| C4: Idempotent Table-Aware Chunks (Dense) | 17/51 (33.3%) | 0.1833 | 11/42 (26.2%) | N/A | 10/10 (100.0%) | 3468.6 / 6324.8 |
-| C5: Hybrid Retrieval (`bm25s` + Statement RRF) | 33/51 (64.7%) | 0.4402 | 13/42 (31.0%) | N/A | 10/10 (100.0%) | 1988.3 / 9962.5 |
-| C7: Pydantic v2 + Python AST Math Verifier | 33/51 (64.7%) | 0.4402 | 20/42 (47.6%) | N/A | 10/10 (100.0%) | 2271.4 / 9116.7 |
-| C8: Pre-LLM + Post-Verifier Abstention Gates | 34/51 (66.7%) | 0.5458 | 24/42 (57.1%) | N/A | 10/10 (100.0%) | 1622.4 / 3157.3 |
-| C9: Full-Prefix Routing + Sibling Table Context | 42/51 (82.4%) | 0.5144 | 25/42 (59.5%) | 7/51 (13.7%) | 15/15 (100.0%) | 2366.0 / 10952.7 |
-| v2: Dynamic DB Router + XBRL + Pass-2 Retry (dev, n=51) | 41/51 (80.4%) | 0.5095 | 26/42 (61.9%) | 7/51 (13.7%) | 15/15 (100.0%) | 2241.5 / 33505.1 |
-| v2: Dynamic DB Router + XBRL + Pass-2 Retry (dev_v2, n=99) | 74/99 (74.7%) | 0.5625 | 36/71 (50.7%) | 15/99 (15.2%) | 24/25 (96.0%) | 1651.6 / 6382.3 |
-| Ref: C2 Raw-Text LLM Oracle (Gold Pages -> C2) | 51/51 (100.0%) | 1.0000 | 26/42 (61.9%) | N/A | N/A | 2418.1 / 5365.7 |
-| Ref: C9 Structured AST Oracle (Gold Chunks -> C9) | 51/51 (100.0%) | 1.0000 | 30/42 (71.4%) | 4/51 (7.8%) | N/A | 1515.1 / 35346.4 |
+| Metric | FinanceBench<br>dense baseline | FinanceBench<br>v1, held out | FinanceBench<br>v2, tuned on | SEC 10-K test<br>v2, frozen | 95% CI<br>(SEC test) |
+|---|---|---|---|---|---|
+| Correct page in top 5 | 31/99 (31.3%) | 64/99 (64.6%) | 74/99 (74.7%) | **145/175 (82.9%)** | 77.1 to 88.0 |
+| Numeric accuracy | 14/71 (19.7%) | 32/71 (45.1%) | 36/71 (50.7%) | **117/134 (87.3%)** | 81.3 to 92.5 |
+| Non-numeric accuracy (LLM judge) | – | – | – | **37/41 (90.2%)** | 80.5 to 97.6 |
+| Answerable but refused | 18/99 (18.2%) | 17/99 (17.2%) | 15/99 (15.2%) | **9/175 (5.1%)** | 2.3 to 8.6 |
+| Unanswerable and refused | 20/20 | 25/25 | 24/25 | **25/25** | 86.3 to 100 |
 
-## Held-Out Test Split Evaluation (`99` Answerable + `25` Unanswerable Probes)
+- **Compare columns with care.** The FinanceBench questions were held out for v1, then used to develop v2. The SEC test is self-built from annual 10-K filings of 15 companies that are not in FinanceBench, and it is easier.
+- On the SEC test, unrouted dense search finds the page for 107/175 (61.1%). The paired gain is +21.7 points (95% CI +14.9 to +28.6); latency is p50 `2230.2 ms`, p95 `15065.1 ms`.
+- Intervals use 10,000 bootstrap resamples over questions (seed 42), and an exact binomial for 25/25.
 
-| Release | Page Recall@5 | Page MRR | Numeric Accuracy | Non-Numeric Accuracy | Answerable False Abstention | Unanswerable Abstention Recall | Latency p50 / p95 (ms) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| C2: Held-Out Test Baseline (v0.1) | 31/99 (31.3%) | 0.2204 | 14/71 (19.7%) | Pending blind grade | N/A | 20/20 (100.0%) | 1790.1 / 4685.9 |
-| C10: FinanceBench v1 Held-Out Test (promoted to dev_v2) | 64/99 (64.6%) | 0.5111 | 32/71 (45.1%) | Pending blind grade | N/A | 25/25 (100.0%) | 1693.0 / 2433.6 |
-| v2.0: Frozen SEC EDGAR Held-Out Test v2 (15 Unseen Cos, n=175) | 145/175 (82.9%) | 0.5837 | 117/134 (87.3%) | 37/41 (90.2%) | 9/175 (5.1%) | 25/25 (100.0%) | 2230.2 / 15065.1 |
+Tables are generated from `results/*.json` by `scripts/04_render_readme.py`, and CI runs it with `--check`.
 
-### Frozen SEC EDGAR `test_v2` 95% Bootstrap Confidence Intervals (`15` Unseen S&P 500 Companies, `n=10,000` resamples, `seed=42`)
+## Architecture
 
-| Metric | Raw Dense Baseline | Final `v2.0` | Paired Delta | 95% CI of Final `v2.0` | 95% CI of Paired Delta |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| Page Recall@5 (n=175) | 107/175 (61.1%) | 145/175 (82.9%) | +21.7% | [0.771, 0.880] | [+0.149, +0.286] |
-| Page MRR (n=175) | 0.4028 | 0.5837 | +0.1810 | [0.525, 0.643] | [+0.133, +0.230] |
-| Numeric Accuracy (n=134) | N/A | 117/134 (87.3%) | N/A | [0.813, 0.925] | N/A |
-| Non-Numeric Blind Accuracy (n=41) | N/A | 37/41 (90.2%) | N/A | [0.805, 0.976] | N/A |
-| Answerable False Abstention Rate (n=175, lower=better) | N/A | 9/175 (5.1%) | N/A | [0.023, 0.086] | N/A |
-| Unanswerable Abstention Recall (n=25) | N/A | 25/25 (100.0%) | N/A | [1.000, 1.000] | N/A |
+**Green** is deterministic code, **amber** is the LLM, **red** is abstention.
 
-## Quickstart & Reproducibility
+### 1. Ingestion
 
-```bash
-docker compose up -d --build
-uv run python -m app.ingest
-uv run pytest -v
-uv run python scripts/04_render_readme.py --check
+```mermaid
+flowchart LR
+    subgraph SRC["Filings (PDF)"]
+        FB["FinanceBench"]
+        SE["SEC EDGAR 10-K<br/>15 companies"]
+    end
+
+    P["Parse each page,<br/>align table columns"]
+    C["Chunk, repeating<br/>unit-scale headers"]
+
+    subgraph PG["PostgreSQL + Row-Level Security"]
+        D[("Documents<br/>company, period")]
+        V[("Chunks + vectors<br/>bge-base, HNSW")]
+    end
+
+    K[("bm25s<br/>lexical index")]
+
+    FB --> P
+    SE --> P
+    P --> C
+    C --> D
+    C --> V
+    C --> K
+
+    classDef src fill:#f1f5f9,stroke:#64748b,color:#0f172a
+    classDef code fill:#ecfdf5,stroke:#059669,color:#0f172a
+    classDef store fill:#eef2ff,stroke:#4f46e5,color:#0f172a
+    class FB,SE src
+    class P,C code
+    class D,V,K store
+    style SRC fill:transparent,stroke:#94a3b8,stroke-dasharray:4 3
+    style PG fill:transparent,stroke:#4f46e5,stroke-dasharray:4 3
 ```
 
-See [`POSTMORTEM_V0.md`](POSTMORTEM_V0.md) for the v0 baseline trace-level failure taxonomy and [`DECISIONS.md`](DECISIONS.md) for parser and reranker ablation decisions.
+Page numbers are kept for citations, re-running ingestion does not duplicate chunks, and the two corpora load into separate tenants.
+
+### 2. Answering a question
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 360, "rankSpacing": 30, "nodeSpacing": 40}}}%%
+flowchart TD
+    Q(["Question, PII scrubbed"]) --> R["Route by company and fiscal period"]
+    R --> G{"In this tenant's<br/>filings?"}
+    G -- no --> X1(["Abstain before<br/>any LLM call"])
+    G -- yes --> S["Hybrid search: pgvector + bm25s<br/>rank fusion + statement boost"]
+    S --> C["Context: table pages, unit headers, XBRL facts"]
+    C --> L["LLM returns operands or quotes"]
+    L --> V{"Found in the<br/>cited text?"}
+    V -- "no, first try" --> W["Widen context"]
+    W --> L
+    V -- "no, again" --> X2(["Abstain"])
+    V -- yes --> E["Python AST does any arithmetic"]
+    E --> O(["Answer + highlighted page citations + trace"])
+
+    classDef code fill:#ecfdf5,stroke:#059669,color:#0f172a
+    classDef llm fill:#fffbeb,stroke:#d97706,color:#0f172a
+    classDef stop fill:#fef2f2,stroke:#dc2626,color:#0f172a
+    classDef io fill:#f1f5f9,stroke:#64748b,color:#0f172a
+    class R,G,S,C,V,W,E code
+    class L llm
+    class X1,X2 stop
+    class Q,O io
+```
+
+### 3. Request path and tenant isolation
+
+```mermaid
+sequenceDiagram
+    participant B as Browser
+    participant N as Next.js server
+    participant F as FastAPI
+    participant P as PostgreSQL
+    participant L as LLM
+    B->>N: question + demo tenant
+    N->>F: POST /query with a 5-minute HS256 JWT
+    rect rgba(16, 185, 129, 0.12)
+        Note over F,P: tenant-scoped transaction
+        F->>P: SET LOCAL app.tenant_id, then search
+        P-->>F: only this tenant's chunks
+    end
+    Note over F,P: connection released before the LLM call
+    F->>L: question + untrusted excerpts
+    L-->>F: operands or quotes
+    F->>F: verify, then compute
+    F->>P: save trace (latency, tokens, cost)
+    F-->>N: answer, citations, trace_id
+    N-->>B: result, no token or secret
+```
+
+- The runtime role `filinglens_app` is `NOSUPERUSER NOBYPASSRLS`, with `FORCE ROW LEVEL SECURITY` on documents, chunks and traces. No tenant set means zero rows.
+- Retrieval, `/documents` and page images share that boundary. A cross-tenant page request returns 404.
+- Filing text is wrapped in delimiters that neutralize closing tags. Emails, SSNs, phone and card numbers are redacted from incoming text before LLM calls and logs.
+- Per-tenant rate limits return 429 with `Retry-After`.
+
+## What moved the numbers
+
+Development split: 51 answerable FinanceBench questions, 42 of them numeric. Each step builds on the one above.
+
+| Step | Correct page in top 5 | Numeric accuracy |
+|---|---|---|
+| Fixed 384-token chunks, dense only | 19/51 | 12/42 |
+| Table-aware chunks | 17/51 | 11/42 |
+| bm25s + statement-boosted rank fusion | 33/51 | 13/42 |
+| Operand schema + AST verifier | 33/51 | 20/42 |
+| Abstention gates | 34/51 | 24/42 |
+| Prefix bug fix + sibling table chunks | 42/51 | 25/42 |
+| Database-driven router, XBRL, retry | 41/51 | 26/42 |
+
+- Table-aware chunking alone did **not** help. Adding lexical fusion did.
+- The verifier step gave the largest accuracy jump, 13/42 to 20/42 (+16.7 points), with retrieval unchanged.
+- With the correct evidence handed to the model, numeric accuracy was 30/42 (before XBRL). Extraction limits the score, not only retrieval.
+- Replacing hardcoded company aliases with database matching cost one question here and removed per-company code.
+
+### Retrieval ablation
+
+| Configuration | Top 5 | Top 20 |
+|---|---|---|
+| Dense only | 18/51 | 34/51 |
+| BM25 only | 19/51 | 26/51 |
+| Hybrid, no routing | 26/51 | 39/51 |
+| Dense + company/period routing | 36/51 | 44/51 |
+| **Hybrid + routing + statement boost (used)** | **42/51** | **47/51** |
+| Same + cross-encoder reranker (rejected) | 39/51 | 48/51 |
+
+Routing was the largest single gain. The reranker lost three questions at top 5, so it was dropped.
+
+## Example
+
+```jsonc
+// POST /query
+{"question": "What is Boeing's FY2022 gross margin percentage, rounded to two decimal places?", "top_k": 5}
+
+// Response
+{
+  "answer": "5.30% (Computed from (total_revenues - (cost_of_products + cost_of_services)) / total_revenues * 100; total_revenues=66608, cost_of_products=53969, cost_of_services=9109)",
+  "citations": [{"doc_id": "BOEING_2022_10K", "page": 50, "chunk_id": 1842,
+                 "highlight": "Total revenues 66,608|Cost of products (53,969)|Cost of services (9,109)"}],
+  "abstained": false,
+  "trace_id": "tr_7a2d9c1f0e844b31"
+}
+```
+
+Definitions matter: this formula counts product and service costs only. Boeing's cost total also includes $28M of Boeing Capital interest expense, which gives 5.26%. The verifier checks digits and math, **not** the accounting definition.
+
+## Limitations
+
+- The SEC test is self-built, annual 10-K only, and easier than FinanceBench.
+- The effect of XBRL facts on the SEC test has not been measured separately.
+- Non-numeric answers are judged by the same model that writes them.
+- A date rule catches future-year questions, so 25/25 overstates open-ended abstention.
+- Intervals resample questions, not the 15 companies, so they are likely too narrow.
+- The verifier cannot tell whether the right line item or period was chosen.
+- The UI tenant selector is a demo control. A real deployment takes the tenant from the signed-in user.
+
+## Run it
+
+`.env` in the repo root:
+
+```ini
+LLM_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/
+LLM_API_KEY=your_api_key
+LLM_MODEL_ID=gemini-3.5-flash-lite
+JWT_SECRET=paste_output_of_openssl_rand_hex_32
+```
+
+Put the same `JWT_SECRET` in `frontend/.env.local`.
+
+```bash
+# 1. Services
+docker compose up -d --build
+uv sync --all-extras
+
+# 2. Ingestion
+uv run python -m app.ingest                       # FinanceBench PDFs in data/pdfs/
+uv run python -m scripts.06_fetch_sec_edgar_v2    # download the SEC 10-K filings
+uv run python -m scripts.08_ingest_sec_edgar_v2   # load them into their own tenant
+
+# 3. Verify
+uv run pytest -v
+uv run python scripts/04_render_readme.py --check
+
+# 4. Workbench at http://localhost:3000
+cd frontend && npm install && npm run build && npm run start
+```
+
+FinanceBench PDFs come from [patronus-ai/financebench](https://github.com/patronus-ai/financebench).
+
+## More
+
+[CHANGELOG](CHANGELOG.md) (build progression) · [DECISIONS](DECISIONS.md) (parser and reranker ablations) · [POSTMORTEM_V0](POSTMORTEM_V0.md) (v0 failure taxonomy)
