@@ -232,5 +232,152 @@
       "company": "Microsoft",
       "question": "What was Microsoft's gross margin in FY2025?"
     }
+  ],
+  "dev_v2": [
+    {
+      "id": "unans_test_01",
+      "probe_type": "uncovered_year",
+      "company": "Apple",
+      "question": "What was Apple's iPhone net sales in FY2025?"
+    },
+    {
+      "id": "unans_test_02",
+      "probe_type": "uncovered_year",
+      "company": "Microsoft",
+      "question": "What was Microsoft's Intelligent Cloud revenue in FY2025?"
+    },
+    {
+      "id": "unans_test_03",
+      "probe_type": "uncovered_year",
+      "company": "Amazon",
+      "question": "What was Amazon's AWS operating income in FY2025?"
+    },
+    {
+      "id": "unans_test_04",
+      "probe_type": "uncovered_year",
+      "company": "Netflix",
+      "question": "What was Netflix's global streaming paid memberships at the end of FY2025?"
+    },
+    {
+      "id": "unans_test_05",
+      "probe_type": "uncovered_year",
+      "company": "Nike",
+      "question": "What was Nike's North America footwear revenue in FY2025?"
+    },
+    {
+      "id": "unans_test_06",
+      "probe_type": "uncovered_year",
+      "company": "Walmart",
+      "question": "What was Walmart's U.S. e-commerce net sales growth in FY2025?"
+    },
+    {
+      "id": "unans_test_07",
+      "probe_type": "uncovered_year",
+      "company": "Pfizer",
+      "question": "What was Pfizer's total R&D expenditure in FY2025?"
+    },
+    {
+      "id": "unans_test_08",
+      "probe_type": "outside_corpus",
+      "company": "Salesforce",
+      "question": "What was Salesforce's subscription and support revenue in FY2023?"
+    },
+    {
+      "id": "unans_test_09",
+      "probe_type": "outside_corpus",
+      "company": "Uber",
+      "question": "What was Uber's Mobility gross bookings in FY2022?"
+    },
+    {
+      "id": "unans_test_10",
+      "probe_type": "outside_corpus",
+      "company": "Airbnb",
+      "question": "What was Airbnb's nights and experiences booked in FY2022?"
+    },
+    {
+      "id": "unans_test_11",
+      "probe_type": "outside_corpus",
+      "company": "Snowflake",
+      "question": "What was Snowflake's product revenue in FY2023?"
+    },
+    {
+      "id": "unans_test_12",
+      "probe_type": "outside_corpus",
+      "company": "Datadog",
+      "question": "What was Datadog's operating cash flow in FY2022?"
+    },
+    {
+      "id": "unans_test_13",
+      "probe_type": "outside_corpus",
+      "company": "Palantir",
+      "question": "What was Palantir's U.S. commercial revenue in FY2022?"
+    },
+    {
+      "id": "unans_test_14",
+      "probe_type": "outside_corpus",
+      "company": "Spotify",
+      "question": "What was Spotify's Premium average revenue per user in FY2022?"
+    },
+    {
+      "id": "unans_test_15",
+      "probe_type": "undisclosed_metric",
+      "company": "Apple",
+      "question": "What was Apple's exact internal defect return rate percentage for MacBook keyboards in FY2022?"
+    },
+    {
+      "id": "unans_test_16",
+      "probe_type": "undisclosed_metric",
+      "company": "Microsoft",
+      "question": "What was Microsoft's exact electricity consumption in MWh at its Dublin data center in FY2023?"
+    },
+    {
+      "id": "unans_test_17",
+      "probe_type": "undisclosed_metric",
+      "company": "Amazon",
+      "question": "What was Amazon's exact average warehouse picking speed in seconds per item in FY2019?"
+    },
+    {
+      "id": "unans_test_18",
+      "probe_type": "undisclosed_metric",
+      "company": "Netflix",
+      "question": "What was Netflix's exact average customer support call hold time in seconds in FY2017?"
+    },
+    {
+      "id": "unans_test_19",
+      "probe_type": "undisclosed_metric",
+      "company": "Nike",
+      "question": "What was Nike's exact cotton wastage percentage in Vietnamese partner factories in FY2021?"
+    },
+    {
+      "id": "unans_test_20",
+      "probe_type": "undisclosed_metric",
+      "company": "Walmart",
+      "question": "What was Walmart's exact average store checkout queue wait time in minutes in FY2020?"
+    },
+    {
+      "id": "unans_test_hard_01",
+      "company": "Walmart",
+      "question": "What was Walmart's total revenue in FY2025?"
+    },
+    {
+      "id": "unans_test_hard_02",
+      "company": "Pfizer",
+      "question": "What was Pfizer's net income in FY2025?"
+    },
+    {
+      "id": "unans_test_hard_03",
+      "company": "Adobe",
+      "question": "What was Adobe's operating cash flow in FY2025?"
+    },
+    {
+      "id": "unans_test_hard_04",
+      "company": "Costco",
+      "question": "What was Costco's total assets in FY2025?"
+    },
+    {
+      "id": "unans_test_hard_05",
+      "company": "Microsoft",
+      "question": "What was Microsoft's gross margin in FY2025?"
+    }
   ]
 }

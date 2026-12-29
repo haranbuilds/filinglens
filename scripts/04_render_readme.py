@@ -13,13 +13,16 @@ DEV_PROGRESSION = [
     ("C7: Pydantic v2 + Python AST Math Verifier", "c7_verified_math_dev.json"),
     ("C8: Pre-LLM + Post-Verifier Abstention Gates", "c8_abstention_dev.json"),
     ("C9: Full-Prefix Routing + Sibling Table Context", "c9_verified_hybrid_dev.json"),
+    ("v2: Dynamic DB Router + XBRL + Pass-2 Retry (dev, n=51)", "v2_xbrl_retry_dev.json"),
+    ("v2: Dynamic DB Router + XBRL + Pass-2 Retry (dev_v2, n=99)", "v2_xbrl_retry_dev_v2.json"),
     ("Ref: C2 Raw-Text LLM Oracle (Gold Pages -> C2)", "c2_oracle_dev.json"),
     ("Ref: C9 Structured AST Oracle (Gold Chunks -> C9)", "c9_oracle_dev.json"),
 ]
 
 TEST_RUNS = [
     ("C2: Held-Out Test Baseline (v0.1)", "c2_baseline_test.json"),
-    ("C10: Held-Out Test Final Release (v1.0)", "c10_final_test.json"),
+    ("C10: FinanceBench v1 Held-Out Test (promoted to dev_v2)", "c10_final_test.json"),
+    ("v2.0: Frozen SEC EDGAR Held-Out Test v2 (15 Unseen Cos, n=175)", "v2_final_test_v2.json"),
 ]
 
 def _load(fname: str) -> dict | None:
@@ -109,6 +112,21 @@ def build_readme() -> str:
             lines.append(
                 f"| {m_name} | {row['c2']} | {row['c10']} | {row['delta']} | "
                 f"{row['c10_ci95']} | {row['delta_ci95']} |"
+            )
+
+    v2_t = _load("v2_final_test_v2.json")
+    if v2_t and "bootstrap_95_ci" in v2_t:
+        lines.extend([
+            "",
+            "### Frozen SEC EDGAR `test_v2` 95% Bootstrap Confidence Intervals (`15` Unseen S&P 500 Companies, `n=10,000` resamples, `seed=42`)",
+            "",
+            "| Metric | Raw Dense Baseline | Final `v2.0` | Paired Delta | 95% CI of Final `v2.0` | 95% CI of Paired Delta |",
+            "| :--- | :---: | :---: | :---: | :---: | :---: |",
+        ])
+        for m_name, row in v2_t["bootstrap_95_ci"].items():
+            lines.append(
+                f"| {m_name} | {row['baseline']} | {row['final_v2']} | {row['delta']} | "
+                f"{row['final_ci95']} | {row['delta_ci95']} |"
             )
 
     lines.extend([

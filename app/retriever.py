@@ -66,6 +66,12 @@ FIN_EXPANSIONS = {
     "gross margin": "gross profit gross margin cost of sales cost of products sold net sales revenue",
     "pp&e": "property plant and equipment net consolidated balance sheets",
     "working capital": "total current assets total current liabilities consolidated balance sheets",
+    "liquidity": "total current assets total current liabilities cash and cash equivalents consolidated balance sheets",
+    "quick ratio": "cash and cash equivalents accounts receivable total current liabilities consolidated balance sheets",
+    "cashflow conversion": "operating activities free cash flow capital expenditures net income consolidated statements of cash flows",
+    "cash flow conversion": "operating activities free cash flow capital expenditures net income consolidated statements of cash flows",
+    "margin profile": "operating income gross profit net sales total revenues consolidated statements of operations",
+    "debt": "long-term debt short-term debt total liabilities consolidated balance sheets",
     "inventory turnover": "inventories merchandise inventories cost of sales cost of products sold",
     "asset turnover": "total revenue net sales total assets property plant equipment",
     "retention ratio": "dividends paid cash flows net earnings attributable",
@@ -96,6 +102,32 @@ def doc_company_prefix(doc_id: str) -> str:
     return re.split(r"_20\d{2}", doc_id, maxsplit=1)[0].upper()
 
 
+LEGAL_SUFFIX_RE = re.compile(
+    r",?\s*\b(?:inc\.?|incorporated|corp\.?|corporation|co\.?|company|ltd\.?|limited|plc|llc|holdings?|group)\b\.?",
+    re.I,
+)
+
+def build_dynamic_company_map(available_docs: list[tuple[str, str, int, list[int], str]]) -> dict[str, set[str]]:
+    """Builds prefix -> aliases purely from ingested DB documents + optional shorthand aliases (zero hardcoding needed for new tickers)."""
+    prefix_aliases: dict[str, set[str]] = {k: set(v) for k, v in COMPANY_ALIASES.items()}
+    for doc_id, company, _, _, _ in available_docs:
+        pref = doc_company_prefix(doc_id)
+        als = prefix_aliases.setdefault(pref, set())
+        if len(pref) >= 1:
+            als.add(pref.lower())
+        comp_low = company.lower().strip()
+        if len(comp_low) >= 2:
+            als.add(comp_low)
+            stripped = LEGAL_SUFFIX_RE.sub("", comp_low).strip(" ,.")
+            stripped = re.sub(r"^the\s+", "", stripped).strip()
+            if len(stripped) >= 2:
+                als.add(stripped)
+            # Also handle space-collapsed company names like "mastercard" / "homedepot" / "bestbuy"
+            collapsed = re.sub(r"[^a-z0-9]", "", stripped)
+            if len(collapsed) >= 4:
+                als.add(collapsed)
+    return prefix_aliases
+
 def _has_phrase(haystack_low: str, phrase_low: str) -> bool:
     pat = r"(?:^|[^a-z0-9])" + re.escape(phrase_low) + r"(?:$|[^a-z0-9])"
     return bool(re.search(pat, haystack_low))
@@ -119,75 +151,39 @@ def tokenize_financial(text: str, expand_query: bool = False) -> list[str]:
     return _STEMMER.stemWords(filtered)
 
 
-def extract_query_filters(
-    question: str,
-    available_docs: list[tuple[str, str, int, list[int], str]],
-) -> list[str]:
-    low = question.lower()
-    matched_prefixes: set[str] = set()
+def extract_query_filters(question: str, available_docs: list[tuple[str, str, int, list[int], str]]) -> list[str]:
+    low = question.lower().replace("’", "'").replace("'s ", " ").replace("'s?", "?").replace("'s,", ",")
+    low_clean = re.sub(r"['’]s(?![a-z0-9])", "", low)
+    dyn_aliases = build_dynamic_company_map(available_docs)
 
-    for prefix, aliases in COMPANY_ALIASES.items():
+    matched_prefixes: set[str] = set()
+    for prefix, aliases in dyn_aliases.items():
         for al in aliases:
-            if _has_phrase(low, al):
+            if _has_phrase(low_clean, al):
                 matched_prefixes.add(prefix)
                 break
-
-    for doc_id, company, _, _, _ in available_docs:
-        comp_clean = company.lower().strip()
-        if len(comp_clean) >= 3 and _has_phrase(low, comp_clean):
-            matched_prefixes.add(doc_company_prefix(doc_id))
 
     if not matched_prefixes:
         return []
 
-    cand_docs = [
-        d for d in available_docs
-        if doc_company_prefix(d[0]) in matched_prefixes
-    ]
-
+    cand_docs = [d for d in available_docs if doc_company_prefix(d[0]) in matched_prefixes]
     if not cand_docs:
         return []
 
-    years4 = {
-        int(y) for y in re.findall(r"(?:fy\s*|\b)(20\d{2})\b", low)
-    }
-    years2 = {
-        2000 + int(y) for y in re.findall(r"\bfy\s*['’]?(\d{2})\b", low)
-    }
+    # Match standalone 20XX, FY20XX, and glued Q22023 / 2023Q2
+    years4 = {int(y) for y in re.findall(r"(?:fy\s*|q[1-4]\s*|\b)(20\d{2})(?:q[1-4]|\b)", low_clean)}
+    years2 = {2000 + int(y) for y in re.findall(r"\bfy\s*['’]?(\d{2})\b", low_clean)}
     years = sorted(years4 | years2)
 
-    qtr_m = re.search(
-        r"\bq([1-4])\b|\b(first|second|third|fourth)\s+(?:fiscal\s+)?quarter\b",
-        low,
-    )
-
-    qtr_map = {
-        "first": "Q1",
-        "second": "Q2",
-        "third": "Q3",
-        "fourth": "Q4",
-    }
-
-    qtr_tag = (
-        f"Q{qtr_m.group(1)}"
-        if qtr_m and qtr_m.group(1)
-        else qtr_map.get(qtr_m.group(2), "") if qtr_m else ""
-    )
-
-    has_date = bool(
-        re.search(
-            r"\b(?:january|february|march|april|may|june|july|august|september|october|november|december)\s+\d{1,2},?\s+20\d{2}\b",
-            low,
-        )
-    )
-
-    wants_outlook = any(
-        w in low for w in ("expect", "accelerate", "guidance", "outlook")
-    )
+    qtr_m = re.search(r"(?:\b|20\d{2})q([1-4])(?:\b|20\d{2})|\b(first|second|third|fourth)\s+(?:fiscal\s+)?quarter\b", low_clean)
+    qtr_map = {"first": "Q1", "second": "Q2", "third": "Q3", "fourth": "Q4"}
+    qtr_tag = f"Q{qtr_m.group(1)}" if (qtr_m and qtr_m.group(1)) else (qtr_map.get(qtr_m.group(2), "") if qtr_m else "")
+    has_date = bool(re.search(r"\b(?:january|february|march|april|may|june|july|august|september|october|november|december)\s+\d{1,2},?\s+20\d{2}\b", low_clean))
+    wants_outlook = any(w in low_clean for w in ("expect", "accelerate", "guidance", "outlook"))
 
     if not years:
-        k_docs = [d[0] for d in cand_docs if "10K" in d[0].upper()]
-        return k_docs if k_docs else [d[0] for d in cand_docs]
+        # Keep 10-K and latest 10-Q/8-K so un-dated forward-looking 10-Q queries (e.g. spin-offs/CEO) are never dropped
+        return [d[0] for d in cand_docs]
 
     max_yr = max(years)
     scored: list[tuple[int, str]] = []
@@ -655,7 +651,7 @@ class HybridRetriever:
                     if did not in target_set:
                         continue
 
-                    if st == "cover" and pg <= 2:
+                    if st == "cover" and pg <= 5:
                         matched_cids.append(cid)
                     elif pat.search(txt[:700]):
                         matched_cids.append(cid)

@@ -1,0 +1,73 @@
+{
+  "tag": "v2_final_test_v2",
+  "split": "test_v2_frozen",
+  "num_unseen_companies": 15,
+  "git_sha": "027d3c3e0c3ed4680693f8986f2c71f1a70fd4de",
+  "llm_model_id": "gemini-3.5-flash-lite",
+  "embedding_model_id": "BAAI/bge-base-en-v1.5",
+  "temperature": 0.0,
+  "prompt_hash": "ee5b95781edf27aaf46038a02f93357762d56b4f27a3c6212c186ceba6c46d66",
+  "chunk_config": {
+    "max_tokens": 384,
+    "embed_cap": 512
+  },
+  "counts": {
+    "total_answerable": 175,
+    "numeric_answerable": 134,
+    "non_numeric_answerable": 41,
+    "page_recall_at_5": "145/175 (82.9%)",
+    "page_mrr": 0.5837,
+    "numeric_accuracy": "117/134 (87.3%)",
+    "non_numeric_accuracy": "37/41 (90.2%)",
+    "false_abstention_rate": "9/175 (5.1%)",
+    "abstention_recall": "25/25 (100.0%)"
+  },
+  "latency_ms": {
+    "p50": 2230.2,
+    "p95": 15065.1
+  },
+  "bootstrap_95_ci": {
+    "Page Recall@5 (n=175)": {
+      "baseline": "107/175 (61.1%)",
+      "final_v2": "145/175 (82.9%)",
+      "delta": "+21.7%",
+      "final_ci95": "[0.771, 0.880]",
+      "delta_ci95": "[+0.149, +0.286]"
+    },
+    "Page MRR (n=175)": {
+      "baseline": "0.4028",
+      "final_v2": "0.5837",
+      "delta": "+0.1810",
+      "final_ci95": "[0.525, 0.643]",
+      "delta_ci95": "[+0.133, +0.230]"
+    },
+    "Numeric Accuracy (n=134)": {
+      "baseline": "N/A",
+      "final_v2": "117/134 (87.3%)",
+      "delta": "N/A",
+      "final_ci95": "[0.813, 0.925]",
+      "delta_ci95": "N/A"
+    },
+    "Non-Numeric Blind Accuracy (n=41)": {
+      "baseline": "N/A",
+      "final_v2": "37/41 (90.2%)",
+      "delta": "N/A",
+      "final_ci95": "[0.805, 0.976]",
+      "delta_ci95": "N/A"
+    },
+    "Answerable False Abstention Rate (n=175, lower=better)": {
+      "baseline": "N/A",
+      "final_v2": "9/175 (5.1%)",
+      "delta": "N/A",
+      "final_ci95": "[0.023, 0.086]",
+      "delta_ci95": "N/A"
+    },
+    "Unanswerable Abstention Recall (n=25)": {
+      "baseline": "N/A",
+      "final_v2": "25/25 (100.0%)",
+      "delta": "N/A",
+      "final_ci95": "[1.000, 1.000]",
+      "delta_ci95": "N/A"
+    }
+  }
+}

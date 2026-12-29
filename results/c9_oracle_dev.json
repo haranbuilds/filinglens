@@ -2,7 +2,7 @@
   "tag": "c9_oracle_dev",
   "split": "dev",
   "oracle": true,
-  "git_sha": "5490c4b215bff1804f92a69c8b8e415f8735a999",
+  "git_sha": "027d3c3e0c3ed4680693f8986f2c71f1a70fd4de",
   "llm_model_id": "gemini-3.5-flash-lite",
   "embedding_model_id": "BAAI/bge-base-en-v1.5",
   "temperature": 0.0,
@@ -17,12 +17,12 @@
     "non_numeric_answerable": 9,
     "page_recall_at_5": "51/51 (100.0%)",
     "page_mrr": 1.0,
-    "numeric_accuracy": "32/42 (76.2%)",
-    "false_abstention_rate": "5/51 (9.8%)",
+    "numeric_accuracy": "30/42 (71.4%)",
+    "false_abstention_rate": "4/51 (7.8%)",
     "abstention_recall": "N/A"
   },
   "latency_ms": {
-    "p50": 2062.5,
-    "p95": 17577.6
+    "p50": 1515.1,
+    "p95": 35346.4
   }
 }

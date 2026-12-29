@@ -1,7 +1,7 @@
 import re
 from dataclasses import dataclass
 
-from app.retriever import COMPANY_ALIASES, doc_company_prefix
+from app.retriever import build_dynamic_company_map, doc_company_prefix
 
 CORP_SUFFIX_RE = re.compile(
     r"\b([A-Z][A-Za-z0-9&\.\-]+(?:\s+[A-Z][A-Za-z0-9&\.\-]+){0,3})\s+"
@@ -60,7 +60,7 @@ def _matched_tenant_prefixes(
     tenant_prefixes = {doc_company_prefix(d[0]) for d in docs_meta}
     matched: set[str] = set()
 
-    for prefix, aliases in COMPANY_ALIASES.items():
+    for prefix, aliases in build_dynamic_company_map(docs_meta).items():
         if prefix not in tenant_prefixes:
             continue
         for al in aliases:
@@ -91,8 +91,9 @@ def check_pre_llm_abstention(
     low = question.lower()
 
     if not matched_prefixes:
+        tenant_all_aliases = {a for als in build_dynamic_company_map(docs_meta).values() for a in als}
         for ext in KNOWN_OUTSIDE_TICKERS:
-            if _has_phrase(low, ext):
+            if ext not in tenant_all_aliases and _has_phrase(low, ext):
                 return GateDecision(
                     abstain=True,
                     reason=f"out_of_corpus_entity:{ext}",
@@ -100,7 +101,7 @@ def check_pre_llm_abstention(
                 )
         for m in CORP_SUFFIX_RE.finditer(question):
             cand = m.group(1).strip().lower()
-            if cand not in GENERIC_NON_COMPANIES and len(cand) >= 3:
+            if cand not in GENERIC_NON_COMPANIES and cand not in tenant_all_aliases and len(cand) >= 3:
                 return GateDecision(
                     abstain=True,
                     reason=f"out_of_corpus_entity:{cand}",

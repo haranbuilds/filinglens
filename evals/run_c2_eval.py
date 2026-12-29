@@ -223,7 +223,7 @@ async def run_split(split: str, api_url: str, oracle: bool = False, tag_prefix: 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--split", choices=["dev", "test"], required=True)
+    ap.add_argument("--split", choices=["dev", "dev_v2", "test"], required=True)
     ap.add_argument("--oracle", action="store_true")
     ap.add_argument("--api-url", default="http://localhost:8000")
     ap.add_argument("--tag", default="c2_baseline")

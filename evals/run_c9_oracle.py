@@ -16,7 +16,8 @@ from app.verifier import format_verified_answer, parse_structured_json
 from evals.grader import grade_numeric_answer, is_abstention
 async def call_llm_with_backoff(client: httpx.AsyncClient, messages: list[dict]) -> str:
     for attempt in range(7):
-        resp = await client.post(
+        try:
+            resp = await client.post(
             f"{settings.llm_base_url.rstrip('/')}/chat/completions",
             headers={"Authorization": f"Bearer {settings.llm_api_key}"},
             json={
@@ -26,6 +27,9 @@ async def call_llm_with_backoff(client: httpx.AsyncClient, messages: list[dict])
                 "messages": messages,
             },
         )
+        except httpx.TransportError:
+            await asyncio.sleep(min(5.0 * (attempt + 1), 30.0))
+            continue
         if resp.status_code in (429, 500, 502, 503, 504):
             await asyncio.sleep(min(15.0 * (attempt + 1), 65.0))
             continue
