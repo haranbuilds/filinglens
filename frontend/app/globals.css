@@ -1,0 +1,15 @@
+﻿@import "tailwindcss";
+
+body {
+  font-family: var(--font-plex-sans), system-ui, -apple-system, sans-serif;
+}
+
+::selection {
+  background-color: #FEF08A;
+  color: #111827;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-plex-mono), ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
