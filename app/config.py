@@ -33,7 +33,8 @@ class Settings(BaseSettings):
     llm_api_key: str = Field(default="replace_with_your_key")
     llm_model_id: str = Field(default="gemini-3.5-flash-lite")
     embedding_model_id: str = Field(default="BAAI/bge-base-en-v1.5")
-    reranker_model_id: str = Field(default="jinaai/jina-reranker-v1-turbo-en")
+    reranker_model_id: str = Field(default="ms-marco-MiniLM-L-12-v2")
+    cross_encoder_model_id: str = Field(default="jinaai/jina-reranker-v1-turbo-en")
 
     # Evaluation & Token Budget Constraints
     eval_tenant_id: str = Field(default="eval_tenant")

@@ -268,7 +268,7 @@ class HybridRetriever:
         if self._cross_encoder is None:
             MODEL_CACHE_DIR.mkdir(exist_ok=True)
             self._cross_encoder = TextCrossEncoder(
-                model_name=settings.reranker_model_id, cache_dir=str(MODEL_CACHE_DIR), threads=4
+                model_name=settings.cross_encoder_model_id, cache_dir=str(MODEL_CACHE_DIR), threads=4
             )
         return self._cross_encoder
 
