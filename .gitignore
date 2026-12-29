@@ -4,7 +4,10 @@ __pycache__/
 .pytest_cache/
 .env
 .model_cache/
+.xbrl_cache/
 data/pdfs/
-
-.env
+data/sec_edgar_pdfs/
 results/.ckpt_*.jsonl
+frontend/node_modules/
+frontend/.next/
+frontend/out/
