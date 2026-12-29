@@ -33,6 +33,8 @@ services:
     volumes:
       - model_cache:/root/.cache
       - model_cache:/tmp/flashrank
+      - ./data:/app/data:ro
+      - ./.xbrl_cache:/app/.xbrl_cache
     depends_on:
       db:
         condition: service_healthy

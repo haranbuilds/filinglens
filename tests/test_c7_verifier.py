@@ -54,3 +54,25 @@ def test_parse_structured_json_handles_markdown_fences():
     parsed = parse_structured_json(raw)
     assert parsed is not None
     assert parsed.operands[0].value == 59268.0
+
+
+def test_boeing_gross_margin_blocks_contradictory_llm_prose_math():
+    from app.verifier import ExtractedOperand, StructuredFinancialOutput, format_verified_answer
+
+    chunks = {501: "Total revenues | 66,608 | Cost of products | (53,969) | Cost of services | (9,109)"}
+    parsed = StructuredFinancialOutput(
+        answer_type="computed",
+        operands=[
+            ExtractedOperand(name="total_revenues", value=66608, chunk_id=501, quote="Total revenues 66,608"),
+            ExtractedOperand(name="cost_of_products", value=53969, chunk_id=501, quote="Cost of products (53,969)"),
+            ExtractedOperand(name="cost_of_services", value=9109, chunk_id=501, quote="Cost of services (9,109)"),
+        ],
+        expression="(total_revenues - (cost_of_products + cost_of_services)) / total_revenues * 100",
+        unit="%",
+        rounding_decimals=2,
+        prose_answer="Boeing FY2022 gross margin is computed as ..., resulting in 5.34%.",
+    )
+    ans, meta = format_verified_answer(parsed, chunks)
+    assert ans.startswith("5.30%")
+    assert "5.34" not in ans, f"Hallucinated LLM prose number leaked into verified answer: {ans}"
+    assert meta["cited_chunk_ids"] == [501, 501, 501]
