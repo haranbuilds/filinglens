@@ -11,3 +11,4 @@ results/.ckpt_*.jsonl
 frontend/node_modules/
 frontend/.next/
 frontend/out/
+frontend/.env*.local
