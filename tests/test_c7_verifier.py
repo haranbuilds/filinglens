@@ -76,3 +76,42 @@ def test_boeing_gross_margin_blocks_contradictory_llm_prose_math():
     assert ans.startswith("5.30%")
     assert "5.34" not in ans, f"Hallucinated LLM prose number leaked into verified answer: {ans}"
     assert meta["cited_chunk_ids"] == [501, 501, 501]
+
+def test_verifier_rejects_all_four_adversarial_bypasses():
+    from app.verifier import ExtractedOperand, StructuredFinancialOutput, format_verified_answer
+    chunks = {
+        10: "[DOC=AAPL_10K | PAGE=31 | SCALE=USD millions]\nTotal net sales | $391,035 | Operating income | $123,216",
+        11: "[DOC=AAPL_10K | PAGE=32 | SCALE=USD millions]\nResearch and development | $31,370",
+    }
+    # 1. Invented figure in a "qualitative" answer -> MUST REJECT
+    q_invented = StructuredFinancialOutput(
+        answer_type="qualitative",
+        prose_answer="Apple reported $999,888 million in secret off-balance-sheet revenue in FY2025.",
+    )
+    _, m1 = format_verified_answer(q_invented, chunks)
+    assert m1["verified"] is False and "ungrounded_qualitative_figure" in (m1["error"] or "")
+
+    # 2. Bare constant "123456" as the formula -> MUST REJECT
+    bare_const = StructuredFinancialOutput(
+        answer_type="computed",
+        operands=[ExtractedOperand(name="sales", value=391035, chunk_id=10)],
+        expression="123456",
+    )
+    _, m2 = format_verified_answer(bare_const, chunks)
+    assert m2["verified"] is False and "ast_error" in (m2["error"] or "")
+
+    # 3. Number credited to chunk 10 when it actually lives in chunk 11 -> MUST REJECT
+    wrong_chunk = StructuredFinancialOutput(
+        answer_type="lookup",
+        operands=[ExtractedOperand(name="rd", value=31370, chunk_id=10)],
+    )
+    _, m3 = format_verified_answer(wrong_chunk, chunks)
+    assert m3["verified"] is False and "ungrounded_operand" in (m3["error"] or "")
+
+    # 4. Random 3-digit substring ("910" or "216" inside "391,035" / "123,216") -> MUST REJECT
+    substr_3digit = StructuredFinancialOutput(
+        answer_type="lookup",
+        operands=[ExtractedOperand(name="fake", value=910, chunk_id=10)],
+    )
+    _, m4 = format_verified_answer(substr_3digit, chunks)
+    assert m4["verified"] is False, "3-digit substring inside larger number must not pass!"

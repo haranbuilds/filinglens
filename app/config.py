@@ -28,7 +28,7 @@ class Settings(BaseSettings):
 
     # LLM & Retrieval Models (locked across evaluations for reproducibility)
     llm_base_url: str = Field(
-        default="https://" + "https://googleapis.com" + "/v1beta/openai"
+        default="https://" + "https://generativelanguage.googleapis.com/v1beta/openai" + "/v1beta/openai"
     )
     llm_api_key: str = Field(default="replace_with_your_key")
     llm_model_id: str = Field(default="gemini-3.5-flash-lite")

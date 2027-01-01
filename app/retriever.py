@@ -90,7 +90,7 @@ FIN_EXPANSIONS: dict[str, str] = {
     "debt securities": "securities registered pursuant section 12b trading symbol exchange none",
     "acquisitions": "acquisitions business combinations note acquisitions",
     "legal": "legal proceedings commitments and contingencies litigation",
-    "customers": "customers u.s. government commercial airlines revenues item 1 business",
+    "customers": "major customers customer concentration revenues item 1 business",
     "liquidation": "consolidated balance sheets total stockholders equity common stock shares issued outstanding",
     "bankrupted": "consolidated balance sheets total stockholders equity common stock shares issued outstanding",
 }
@@ -107,7 +107,7 @@ PRIMARY_STMT_PATTERNS: dict[str, re.Pattern[str]] = {
     "balance": re.compile(r"(?:condensed\s+)?consolidated\s+balance\s+sheets?|statements?\s+of\s+financial\s+position|total\s+assets\s*\|.*\|", re.I),
     "cash": re.compile(r"consolidated\s+statements?\s+of\s+cash\s+flows?|operating\s+activities", re.I),
     "cover": re.compile(r"PAGE=[0-5]\b|section\s+12\(b\)|trading\s+symbol|item\s+1\.\s*business", re.I),
-    "segment": re.compile(r"segment\s+results|managed\s+basis|commercial\s+airplanes.*defense,\s+space|corporate\s+&\s+investment\s+bank", re.I),
+    "segment": re.compile(r"segment\s+results|reportable\s+segments?|segment\s+information|operating\s+segments?", re.I),
     "legal": re.compile(r"commitments\s+and\s+contingencies|legal\s+proceedings|litigation", re.I),
 }
 

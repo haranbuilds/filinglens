@@ -1,0 +1,156 @@
+{
+  "summary": {
+    "scored": 134,
+    "old_correct": 117,
+    "strict_correct": 101,
+    "strict_wrong": 26,
+    "needs_review": 7,
+    "qualitative_counted_as_numeric": 19
+  },
+  "check_by_hand": [
+    {
+      "id": "sec_edgar_v2_0003",
+      "type": "qualitative",
+      "question": "According to the Consolidated Statements of Operations, did Apple Inc.'s research and development expenses exceed $40,000 million for the fiscal year ended September 26, 2026?",
+      "gold": "Yes. Research and development expenses were $45,765 million for the fiscal year ended September 26, 2026.",
+      "pred": "Yes, Apple Inc.'s research and development expenses were $45,765 million for the fiscal year ended September 26, 2026, which exceeds $40,000 million.",
+      "old_correct": true,
+      "strict": "review"
+    },
+    {
+      "id": "sec_edgar_v2_0012",
+      "type": "qualitative",
+      "question": "Did Apple Inc.'s net sales for the iPad segment decrease from fiscal year 2025 to fiscal year 2026?",
+      "gold": "Yes. iPad net sales decreased from $28,023 million in 2025 to $27,929 million in 2026.",
+      "pred": "Yes, Apple Inc.'s net sales for the iPad segment decreased slightly from $28,023 million in fiscal year 2025 to $27,929 million in fiscal year 2026.",
+      "old_correct": true,
+      "strict": "review"
+    },
+    {
+      "id": "sec_edgar_v2_0026",
+      "type": "numeric_computed",
+      "question": "What was the year-over-year (YoY) revenue growth percentage for Meta Platforms, Inc. for fiscal year 2025 compared to fiscal year 2024, rounded to two decimal places?",
+      "gold": "22.17%",
+      "pred": "22.00% (Meta Platforms, Inc.'s year-over-year revenue growth percentage for fiscal year 2025 compared to 2024 was 22%.)",
+      "old_correct": true,
+      "strict": "wrong"
+    },
+    {
+      "id": "sec_edgar_v2_0039",
+      "type": "qualitative",
+      "question": "What specific charge partially offset the year-over-year increase in Compute & Networking segment operating income for NVIDIA Corporation in fiscal year 2026?",
+      "gold": "A $4.5 billion charge associated with H20 excess inventory and purchase obligations in the first quarter of fiscal year 2026.",
+      "pred": "The provided excerpts do not specifically discuss a charge offsetting the year-over-year increase in Compute & Networking segment operating income for fiscal year 2026, though a gross margin decrease was impacted by a $4.5 billion charge associated with H20 excess inventory and purchase obligations.",
+      "old_correct": true,
+      "strict": "review"
+    },
+    {
+      "id": "sec_edgar_v2_0044",
+      "type": "numeric_computed",
+      "question": "What was the Year-over-Year (YoY) percentage growth in Net income for NVIDIA Corporation for the fiscal year ended January 25, 2026 compared to the fiscal year ended January 26, 2025, rounded to 2 decimal places?",
+      "gold": "64.74%",
+      "pred": "64.75% (For the fiscal year ended January 25, 2026, NVIDIA's net income was $120,067 million compared to $72,880 million for the fiscal year ended January 26, 2025, representing a YoY growth of 64.75%.)",
+      "old_correct": true,
+      "strict": "wrong"
+    },
+    {
+      "id": "sec_edgar_v2_0045",
+      "type": "qualitative",
+      "question": "According to the Consolidated Statements of Cash Flows in NVIDIA Corporation's Form 10-K, did the stock-based compensation expense increase for the fiscal year ended January 25, 2026 compared to the fiscal year ended January 26, 2025?",
+      "gold": "Yes. Stock-based compensation expense increased from $4,737 million for the year ended January 26, 2025 to $6,386 million for the year ended January 25, 2026.",
+      "pred": "Yes, stock-based compensation expense increased from $4,737 million for the fiscal year ended January 26, 2025, to $6,386 million for the fiscal year ended January 25, 2026.",
+      "old_correct": true,
+      "strict": "review"
+    },
+    {
+      "id": "sec_edgar_v2_0064",
+      "type": "numeric_computed",
+      "question": "What was the year-over-year percentage decrease in Visa Inc.'s total assets from September 30, 2025 to September 30, 2026? Round your answer to two decimal places.",
+      "gold": "5.28%",
+      "pred": "-5.29% (Visa Inc.'s total assets decreased by 5.29% from September 30, 2025 to September 30, 2026.)",
+      "old_correct": true,
+      "strict": "wrong"
+    },
+    {
+      "id": "sec_edgar_v2_0069",
+      "type": "numeric_lookup",
+      "question": "What was the total payments and cash volume for Visa Inc. during fiscal year 2026, in trillions of dollars?",
+      "gold": "$18 trillion",
+      "pred": "18.00 (Visa's total payments and cash volume during fiscal year 2026 was $18 trillion.)",
+      "old_correct": true,
+      "strict": "wrong"
+    },
+    {
+      "id": "sec_edgar_v2_0104",
+      "type": "qualitative",
+      "question": "Does The Walt Disney Company include any schedules omitted pursuant to Item 601(b)(2) of Regulation S-K that require supplemental furnishing to the SEC upon request according to the Exhibit index for the fiscal year ended October 3, 2026?",
+      "gold": "Yes. Certain schedules and exhibits have been omitted pursuant to Item 601(b)(2) of Regulation S-K and will be furnished supplementally to the SEC upon request.",
+      "pred": "Yes, certain schedules and exhibits have been omitted pursuant to Item 601(b)(2) of Regulation S-K and will be furnished supplementally to the SEC upon request, as noted in the Exhibit index for the fiscal year ended October 3, 2026.",
+      "old_correct": true,
+      "strict": "review"
+    },
+    {
+      "id": "sec_edgar_v2_0109",
+      "type": "numeric_computed",
+      "question": "What was the YoY percentage growth in Total revenue for Cisco Systems, Inc. from the year ended July 26, 2025 to the year ended July 25, 2026? Round to two decimal places.",
+      "gold": "11.78%",
+      "pred": "11.77% (The year-over-year percentage growth in total revenue from fiscal 2025 to fiscal 2026 was 11.78% (or 12% as reported in the table).)",
+      "old_correct": true,
+      "strict": "wrong"
+    },
+    {
+      "id": "sec_edgar_v2_0112",
+      "type": "numeric_computed",
+      "question": "What was the percentage increase in the carrying amount of Cisco Systems, Inc.'s non-marketable equity securities from July 26, 2025 ($1.9 billion) to July 25, 2026 ($4.0 billion)? Round to 2 decimal places.",
+      "gold": "110.53%",
+      "pred": "109.79% (The carrying amount of non-marketable equity securities increased from $1,921 million as of July 26, 2025 to $4,030 million as of July 25, 2026, representing a percentage increase of 109.79%.)",
+      "old_correct": true,
+      "strict": "wrong"
+    },
+    {
+      "id": "sec_edgar_v2_0113",
+      "type": "qualitative",
+      "question": "For Cisco Systems, Inc. in fiscal 2026, did foreign currency fluctuations, net of hedging, increase combined R&D, sales and marketing, and G&A expenses compared with fiscal 2025?",
+      "gold": "Yes. Foreign currency fluctuations, net of hedging, increased combined R&D, sales and marketing, and G&A expenses by approximately $195 million, or 0.8%, in fiscal 2026 compared with fiscal 2025.",
+      "pred": "Yes, in fiscal 2026, foreign currency fluctuations, net of hedging, increased combined R&D, sales and marketing, and G&A expenses by approximately $195 million, or 0.8%, compared with fiscal 2025.",
+      "old_correct": true,
+      "strict": "review"
+    },
+    {
+      "id": "sec_edgar_v2_0135",
+      "type": "numeric_computed",
+      "question": "For fiscal year 2025, what was the total restructuring charges recognized by Intel Corporation as the sum of the 2025 restructuring charges ($2.2 billion) and the charges from the substantially completed 2024 Restructuring Plan ($348 million)?",
+      "gold": "$2.55 billion (or $2,548 million)",
+      "pred": "$2200.35 billion (The sum of the 2025 restructuring charges ($2.2 billion) and the 2024 Restructuring Plan charges recognized in 2025 ($348 million or $0.348 billion) is $2.55 billion.)",
+      "old_correct": true,
+      "strict": "wrong"
+    },
+    {
+      "id": "sec_edgar_v2_0140",
+      "type": "numeric_lookup",
+      "question": "According to the Form 10-K Cross-Reference Index for Intel Corporation in FY2025, on which pages are the Legal Proceedings under Item 3 located?",
+      "gold": "Pages 102-105",
+      "pred": "According to the Form 10-K Cross-Reference Index, Legal Proceedings (Item 3) are located on pages 102-105.",
+      "old_correct": true,
+      "strict": "review"
+    },
+    {
+      "id": "sec_edgar_v2_0150",
+      "type": "numeric_computed",
+      "question": "What is the year-over-year percentage change in 'Cash flow from operations and asset sales (Non-GAAP)' for Exxon Mobil Corporation from 2024 to 2025, rounded to 2 decimal places?",
+      "gold": "-8.14%",
+      "pred": "-8.13% (The Cash flow from operations and asset sales for Exxon Mobil Corporation changed from $60,009 million in 2024 to $55,128 million in 2025, representing a year-over-year decrease of 8.13%.)",
+      "old_correct": true,
+      "strict": "wrong"
+    },
+    {
+      "id": "sec_edgar_v2_0166",
+      "type": "numeric_computed",
+      "question": "What was the Operating Margin percentage (Operating Income divided by Net Sales) for The Procter & Gamble Company (PG) for fiscal year 2026, rounded to 2 decimal places?",
+      "gold": "22.69%",
+      "pred": "22.70% (For fiscal year 2026, The Procter & Gamble Company's operating margin was 22.70%.)",
+      "old_correct": true,
+      "strict": "wrong"
+    }
+  ]
+}

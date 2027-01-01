@@ -1,0 +1,40 @@
+{
+  "financebench_c2_dense_baseline": {
+    "scored": 71,
+    "old_lenient": "14/71 (19.7%)",
+    "strict_auto_correct": "4/71 (5.6%)",
+    "strict_wrong": 48,
+    "needs_review": 19,
+    "toc_or_page_questions_in_split": 0
+  },
+  "financebench_c10_v1_heldout": {
+    "scored": 71,
+    "old_lenient": "32/71 (45.1%)",
+    "strict_auto_correct": "21/71 (29.6%)",
+    "strict_wrong": 34,
+    "needs_review": 16,
+    "toc_or_page_questions_in_split": 0
+  },
+  "financebench_v2_dev_v2": {
+    "scored": 71,
+    "old_lenient": "36/71 (50.7%)",
+    "strict_auto_correct": "23/71 (32.4%)",
+    "strict_wrong": 29,
+    "needs_review": 19,
+    "toc_or_page_questions_in_split": 0
+  },
+  "sec_edgar_test_v2": {
+    "scored": 134,
+    "old_lenient": "117/134 (87.3%)",
+    "strict_auto_correct": "101/134 (75.4%)",
+    "strict_wrong": 26,
+    "needs_review": 7,
+    "toc_or_page_questions_in_split": 25,
+    "strict_after_hand_audit": "112/134 (83.6%)",
+    "unanswerable_breakdown": {
+      "total_refused": "25/25",
+      "pre_llm_entity_or_year_rule": 19,
+      "retrieval_or_verifier_or_llm": 6
+    }
+  }
+}
