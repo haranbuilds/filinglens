@@ -225,3 +225,6 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+def build_readme() -> str:
+    return build_docs()[0]
