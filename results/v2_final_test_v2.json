@@ -70,5 +70,17 @@
       "delta_ci95": "N/A"
     }
   },
-  "non_numeric_judge_model": "gemini-3.5-flash-lite"
+  "non_numeric_judge_model": "gemini-3.5-flash-lite",
+  "latency_breakdown_ms": {
+    "e2e_p50": 2230.2,
+    "e2e_p95_with_batch_429_backoff": 15065.1,
+    "e2e_p95_excluding_429_backoff": 7065.5,
+    "pct_requests_hitting_429_backoff": 8.0,
+    "retrieval_p50": 141.2,
+    "retrieval_p95": 204.9
+  },
+  "strict_audit": {
+    "strict_headline_only_numeric": "112/134 (83.6%)",
+    "note": "Audited via scripts/11_regrade_strict.py (headline-only half-ULP match, zero 1000x scale forgiveness)."
+  }
 }
